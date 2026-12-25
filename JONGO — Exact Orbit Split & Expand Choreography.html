@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JONGO — Exact Orbit Split & Expand Choreography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       JONGO DESIGN TOKENS — Swap these to match agents.md
+       ===================================================================== */
+    :root {
+      --bg-page: #fbfcfb;
+      --bg-card: #ffffff;
+      --ink: #023426;
+      --ink-copy: #133128;
+      --ink-muted: #556b64;
+      --line-subtle: rgba(2, 52, 38, 0.12);
+
+      /* Accent system (swap to JONGO brand colors from agents.md) */
+      --accent: #2bc57f;
+      --accent-glow: #4feca5;
+      --accent-soft: rgba(0, 255, 152, 0.2);
+      --thread-track: #b7d7c8;
+      --badge-ring: rgba(43, 197, 127, 0.35);
+      --badge-halo: 0 10px 30px -6px rgba(43, 197, 127, 0.24), 0 6px 18px -6px rgba(2, 52, 38, 0.14);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0c1210;
+      --bg-card: #16201c;
+      --ink: #f1fbf6;
+      --ink-copy: #cde0d8;
+      --ink-muted: #86a398;
+      --line-subtle: rgba(79, 236, 165, 0.16);
+
+      --accent: #32d68d;
+      --accent-glow: #4feca5;
+      --accent-soft: rgba(79, 236, 165, 0.24);
+      --thread-track: rgba(79, 236, 165, 0.24);
+      --badge-ring: rgba(79, 236, 165, 0.38);
+      --badge-halo: 0 12px 32px -6px rgba(79, 236, 165, 0.18), 0 10px 24px -8px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--ink-copy);
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    /* Compact floating control bar */
+    .demo-bar {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--bg-card) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--line-subtle);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.07);
+      max-width: calc(100vw - 24px);
+    }
+
+    .demo-logo {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg-page);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .demo-btn {
+      appearance: none;
+      border: 1px solid var(--line-subtle);
+      background: var(--bg-page);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .demo-btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .demo-btn.is-active {
+      background: var(--accent);
+      color: #032117;
+      border-color: transparent;
+    }
+
+    /* Main stage */
+    .ai-orbit-section {
+      position: relative;
+      background: var(--bg-page);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 88px 24px 104px;
+      overflow: hidden;
+    }
+
+    .ai-orbit-shell {
+      position: relative;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      align-items: center;
+      gap: clamp(48px, 6vw, 96px);
+    }
+
+    /* LEFT COLUMN */
+    .ai-orbit-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 520px;
+    }
+
+    .ai-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    .ai-eyebrow::before { content: "{"; color: var(--accent); font-weight: 700; }
+    .ai-eyebrow::after { content: "}"; color: var(--accent); font-weight: 700; }
+
+    .ai-headline {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(32px, 4.1vw, 54px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+
+    .ai-keyword-wrap {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+    }
+
+    .ai-keyword-brush {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      margin: 0 -0.45em;
+      padding: 0 0.45em 0.25em;
+      border-radius: 0.5em;
+      background-image: linear-gradient(
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 0) 34%,
+        var(--accent-soft) 34%,
+        var(--accent-soft) 100%
+      );
+      background-repeat: no-repeat;
+      background-position: 0 0;
+      background-size: 0% 100%;
+      filter: blur(0.28em);
+      transition: background-size 0.65s var(--ease-out-expo);
+    }
+
+    .ai-body {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink-copy);
+      margin-bottom: 14px;
+    }
+
+    .ai-phase-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+
+    .ai-phase-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent-glow);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    /* =====================================================================
+       RIGHT COLUMN: EXACT HEALTHUS.AI 2-STATE ORBIT CHOREOGRAPHY
+       Includes curved incoming line above (0,0) and outgoing line below!
+       ===================================================================== */
+    .orbit-viewport {
+      position: relative;
+      width: min(84vw, 396px);
+      margin: 0 auto;
+      padding-top: 120px;  /* Room for incoming curved green line */
+      padding-bottom: 72px; /* Room for outgoing vertical line */
+    }
+
+    .orbit-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      container-type: inline-size;
+    }
+
+    /* Incoming curved line (from top-left curving smoothly into top-center 198,0) */
+    .incoming-svg {
+      position: absolute;
+      left: 0;
+      top: -120px;
+      width: 100%;
+      height: 124px;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Outgoing vertical line below bottom center */
+    .outgoing-svg {
+      position: absolute;
+      left: 0;
+      bottom: -72px;
+      width: 100%;
+      height: 76px;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* 1. White mask circle behind orbit so lines split cleanly */
+    .orbit-mask {
+      position: absolute;
+      inset: 0.4%;
+      border-radius: 9999px;
+      background: var(--bg-page);
+      z-index: 1;
+      transition: background 0.35s ease;
+    }
+
+    /* 2. Rotating dashed green ring (hidden until dot arrives at top center!) */
+    .orbit-ring-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      opacity: 0;
+      transform: scale(0.42);
+      will-change: transform, opacity;
+    }
+
+    .orbit-ring-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      transform-origin: 50% 50%;
+      animation: orbitSpin 22s linear infinite;
+    }
+
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* 3. Split solid arcs + dual glowing dots at top center splitting apart */
+    .orbit-arcs-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* 4. Center text — HIDDEN until badges open up, then emerges upward cleanly */
+    .orbit-center {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      padding: 0 12%;
+      pointer-events: none;
+    }
+
+    .orbit-center-clip {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.08em;
+    }
+
+    .orbit-center-line {
+      display: block;
+      transform: translateY(108%);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .orbit-center-sub {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(16px, 6.2cqw, 25px);
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .orbit-center-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(20px, 7.6cqw, 31px);
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-top: 2px;
+    }
+
+    /* 5. Four circular white badges (siblings of rotating ring so they stay upright!) */
+    .orbit-badge-slot {
+      position: absolute;
+      width: 28.57%;
+      height: 28.57%;
+      z-index: 10;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      will-change: left, top, transform;
+    }
+
+    .orbit-badge {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      background-color: var(--bg-card);
+      opacity: 1;
+      isolation: isolate;
+      border: 1px solid var(--badge-ring);
+      box-shadow: var(--badge-halo);
+      display: grid;
+      place-items: center;
+      transition: border-color 0.25s ease, background 0.35s ease;
+    }
+
+    .orbit-badge svg {
+      width: 44%;
+      height: 44%;
+      stroke: var(--ink);
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .orbit-badge-web svg { stroke: #c4412d; }
+    .orbit-badge-mobile svg { stroke: var(--ink); }
+    .orbit-badge-ai svg { stroke: #07708e; }
+    .orbit-badge-agents svg { stroke: #137a55; }
+    [data-theme="dark"] .orbit-badge-mobile svg { stroke: #f1fbf6; }
+
+    /* Bottom scrubber control bar */
+    .scrubber-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--bg-card) 92%, transparent);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line-subtle);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.1);
+      max-width: calc(100vw - 24px);
+    }
+
+    .scrubber-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .scrubber-range {
+      width: 170px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .scrubber-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      min-width: 36px;
+      text-align: right;
+    }
+
+    /* Extra scroll height so Scroll sync works cleanly */
+    .scroll-spacer {
+      height: 120vh;
+    }
+
+    @media (max-width: 900px) {
+      .ai-orbit-shell {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .ai-orbit-copy { margin: 0 auto; }
+      .orbit-viewport { padding-top: 96px; }
+      .scrubber-range { width: 110px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orbit-ring-svg { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="demo-bar">
+    <span class="demo-logo">J</span>
+    <button type="button" class="demo-btn is-active" id="autoModeBtn">Auto loop</button>
+    <button type="button" class="demo-btn" id="scrollModeBtn">Scroll sync</button>
+    <button type="button" class="demo-btn" id="themeToggle">Dark</button>
+  </header>
+
+  <section id="ai-overview" class="ai-orbit-section" aria-labelledby="ai-overview-title">
+    <div class="ai-orbit-shell">
+      <!-- LEFT COLUMN -->
+      <div class="ai-orbit-copy">
+        <p class="ai-eyebrow">AI Overviews</p>
+
+        <h2 id="ai-overview-title" class="ai-headline">
+          Digital Systems Built<br />
+          for
+          <span class="ai-keyword-wrap">
+            <strong>JONGO</strong>
+            <span class="ai-keyword-brush" id="keywordBrush" aria-hidden="true"></span>
+          </span>
+          Scale
+        </h2>
+
+        <p class="ai-body">
+          Before the glowing dot reaches top center, the 4 badges sit tightly clustered with zero center text. The exact moment it touches down, the dot <strong>splits into two</strong>, the dashed ring expands and spins, the 4 badges glide clockwise into the 45° corners, and <strong>Think. Craft. Deliver.</strong> rises out from behind the opening cluster.
+        </p>
+
+        <div class="ai-phase-chip">
+          <span class="ai-phase-dot"></span>
+          <span id="phaseText">Phase 1 — Single dot approaching cluster</span>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: EXACT MATCH TO YOUR 2 SCREENSHOTS -->
+      <div class="orbit-viewport">
+        <div class="orbit-stage" id="orbitStage">
+          <!-- Incoming curved line leading into top center (198, 2) -->
+          <svg viewBox="0 0 396 124" class="incoming-svg" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="glow-dot">
+                <stop offset="0%" stop-color="var(--accent-glow)" stop-opacity="0.72" />
+                <stop offset="55%" stop-color="var(--accent-glow)" stop-opacity="0.24" />
+                <stop offset="100%" stop-color="var(--accent-glow)" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <!-- Faint base guide path -->
+            <path d="M128 0 C168 38 198 62 198 122" stroke="var(--thread-track)" stroke-width="1.3" />
+            <!-- Active solid green progress path -->
+            <path id="incomingPath" d="M128 0 C168 38 198 62 198 122" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" pathLength="1" stroke-dasharray="0 1" />
+            <!-- Single glowing dot traveling down incoming curve -->
+            <g id="singleDot">
+              <circle r="15" fill="url(#glow-dot)" />
+              <circle r="4.2" fill="var(--accent-glow)" />
+            </g>
+          </svg>
+
+          <!-- White circular background mask -->
+          <div class="orbit-mask" id="orbitMask" aria-hidden="true"></div>
+
+          <!-- Expanding + smoothly spinning dashed circle -->
+          <div class="orbit-ring-wrap" id="orbitRingWrap" aria-hidden="true">
+            <svg viewBox="0 0 396 396" class="orbit-ring-svg" fill="none">
+              <circle cx="198" cy="198" r="196" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="3.5 6.5" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <!-- Split solid green semicircle arcs + dual glowing dots -->
+          <svg viewBox="0 0 396 396" class="orbit-arcs-svg" fill="none" aria-hidden="true">
+            <path id="arcLeft" d="M198 2 A196 196 0 0 0 198 394" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" pathLength="1" stroke-dasharray="0 1" opacity="0" />
+            <path id="arcRight" d="M198 2 A196 196 0 0 1 198 394" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" pathLength="1" stroke-dasharray="0 1" opacity="0" />
+            <g id="dotLeft" opacity="0">
+              <circle r="13" fill="url(#glow-dot)" />
+              <circle r="3.8" fill="var(--accent-glow)" />
+            </g>
+            <g id="dotRight" opacity="0">
+              <circle r="13" fill="url(#glow-dot)" />
+              <circle r="3.8" fill="var(--accent-glow)" />
+            </g>
+          </svg>
+
+          <!-- Center text: hidden inside cluster, rises cleanly as badges expand! -->
+          <div class="orbit-center" aria-live="polite">
+            <span class="orbit-center-clip">
+              <span class="orbit-center-line orbit-center-sub" id="centerLine1">Think. Craft.</span>
+            </span>
+            <span class="orbit-center-clip">
+              <span class="orbit-center-line orbit-center-title" id="centerLine2">Deliver.</span>
+            </span>
+          </div>
+
+          <!-- 4 circular badges: start clustered in a touching diamond (matches Screenshot 1),
+               then rotate/expand outward to the 45° corners (matches Screenshot 2)! -->
+          <!-- Top (270°) -> Top-Left (225°) -->
+          <div class="orbit-badge-slot" data-badge="0" style="z-index: 13;">
+            <div class="orbit-badge orbit-badge-web" title="Web Development">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+            </div>
+          </div>
+
+          <!-- Right (0°) -> Top-Right (315°) -->
+          <div class="orbit-badge-slot" data-badge="1" style="z-index: 12;">
+            <div class="orbit-badge orbit-badge-mobile" title="Mobile Applications">
+              <svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+            </div>
+          </div>
+
+          <!-- Bottom (90°) -> Bottom-Right (45°) -->
+          <div class="orbit-badge-slot" data-badge="2" style="z-index: 11;">
+            <div class="orbit-badge orbit-badge-ai" title="AI Solutions">
+              <svg viewBox="0 0 24 24"><path d="M12 2.5l2.2 6.8a2 2 0 0 0 1.3 1.3L22 12.8l-6.5 2.2a2 2 0 0 0-1.3 1.3L12 22.8l-2.2-6.5a2 2 0 0 0-1.3-1.3L2 12.8l6.5-2.2a2 2 0 0 0 1.3-1.3L12 2.5z"/></svg>
+            </div>
+          </div>
+
+          <!-- Left (180°) -> Bottom-Left (135°) -->
+          <div class="orbit-badge-slot" data-badge="3" style="z-index: 10;">
+            <div class="orbit-badge orbit-badge-agents" title="AI Agents">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 19.5a7 7 0 0 1 14 0"/><circle cx="18.5" cy="7.5" r="1.4"/></svg>
+            </div>
+          </div>
+
+          <!-- Outgoing vertical line below bottom center -->
+          <svg viewBox="0 0 396 76" class="outgoing-svg" fill="none" aria-hidden="true">
+            <path d="M198 0 L198 76" stroke="var(--thread-track)" stroke-width="1.3" />
+            <path id="outgoingPath" d="M198 0 L198 76" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" pathLength="1" stroke-dasharray="0 1" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Only adds scroll travel when user selects Scroll sync -->
+  <div class="scroll-spacer" id="scrollSpacer" hidden></div>
+
+  <!-- Live timeline scrubber -->
+  <div class="scrubber-bar">
+    <span class="scrubber-label">Timeline</span>
+    <input type="range" min="0" max="100" value="0" class="scrubber-range" id="scrubberRange" aria-label="Scrub exact animation timeline" />
+    <span class="scrubber-val" id="scrubberVal">0%</span>
+  </div>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const incomingPath = document.getElementById('incomingPath');
+      const outgoingPath = document.getElementById('outgoingPath');
+      const singleDot = document.getElementById('singleDot');
+      const orbitRingWrap = document.getElementById('orbitRingWrap');
+      const arcLeft = document.getElementById('arcLeft');
+      const arcRight = document.getElementById('arcRight');
+      const dotLeft = document.getElementById('dotLeft');
+      const dotRight = document.getElementById('dotRight');
+      const centerLine1 = document.getElementById('centerLine1');
+      const centerLine2 = document.getElementById('centerLine2');
+      const keywordBrush = document.getElementById('keywordBrush');
+      const phaseText = document.getElementById('phaseText');
+      const badgeSlots = Array.from(document.querySelectorAll('.orbit-badge-slot'));
+      const scrubberRange = document.getElementById('scrubberRange');
+      const scrubberVal = document.getElementById('scrubberVal');
+      const autoModeBtn = document.getElementById('autoModeBtn');
+      const scrollModeBtn = document.getElementById('scrollModeBtn');
+      const scrollSpacer = document.getElementById('scrollSpacer');
+      const themeToggle = document.getElementById('themeToggle');
+
+      const incomingLen = incomingPath.getTotalLength();
+      const leftLen = arcLeft.getTotalLength();
+      const rightLen = arcRight.getTotalLength();
+
+      const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeOutExpo = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+
+      // Exact geometry matching your 2 screenshots:
+      // Starts as a tight touching diamond (radius = 20.5% of orbit box)
+      // Rotates -45deg counter-clockwise as it expands out to the 45° corners (radius = 49.5%)
+      const BADGES = [
+        { startAngle: -90,  endAngle: -135 }, // Top -> Top-Left
+        { startAngle: 0,    endAngle: -45  }, // Right -> Top-Right
+        { startAngle: 90,   endAngle: 45   }, // Bottom -> Bottom-Right
+        { startAngle: 180,  endAngle: 135  }  // Left -> Bottom-Left
+      ];
+      const START_R = 20.2;
+      const END_R = 49.4;
+
+      let mode = 'auto'; // 'auto' | 'scroll' | 'manual'
+      let t = 0;
+
+      function renderTimeline(progress, nowSec) {
+        const p = clamp(progress);
+
+        // --- PHASE 1 (0.00 -> 0.36): Single dot travels down curved incoming line ---
+        const inP = clamp(p / 0.36);
+        incomingPath.setAttribute('stroke-dasharray', `${inP.toFixed(4)} 1`);
+        const ptIn = incomingPath.getPointAtLength(inP * incomingLen);
+        singleDot.setAttribute('transform', `translate(${ptIn.x.toFixed(2)}, ${ptIn.y.toFixed(2)})`);
+        // Fade out single dot right when it hits top center and splits into TWO!
+        const singleOpacity = p < 0.36 ? 1 : clamp(1 - (p - 0.36) / 0.04);
+        singleDot.setAttribute('opacity', singleOpacity.toFixed(3));
+
+        // --- PHASE 2 (0.36 -> 0.62): POP! Split, expand dashed ring, swirl badges, reveal center text ---
+        const openRaw = clamp((p - 0.36) / 0.28);
+        const openEased = easeOutExpo(openRaw);
+
+        // Dashed spinning circle emerges smoothly as cluster opens
+        const ringScale = lerp(0.42, 1, openEased);
+        orbitRingWrap.style.transform = `scale(${ringScale.toFixed(4)})`;
+        orbitRingWrap.style.opacity = clamp(openRaw * 2.4).toFixed(3);
+
+        // 4 upright badges glide from tight touching diamond to the 4 outer corners
+        badgeSlots.forEach((slot, i) => {
+          const { startAngle, endAngle } = BADGES[i];
+          const angleRad = (lerp(startAngle, endAngle, openEased) * Math.PI) / 180;
+          const r = lerp(START_R, END_R, openEased);
+          const x = 50 + Math.cos(angleRad) * r;
+          const y = 50 + Math.sin(angleRad) * r;
+          const bob = openRaw > 0.6 && !reducedMotion ? Math.sin(nowSec * 2 + i * 1.4) * 3 : 0;
+          slot.style.left = `${x.toFixed(3)}%`;
+          slot.style.top = `${y.toFixed(3)}%`;
+          slot.style.transform = `translate(-50%, calc(-50% + ${bob.toFixed(2)}px)) scale(${lerp(1.02, 0.94, openEased).toFixed(3)})`;
+        });
+
+        // Center text stays hidden until cluster opens, then slides UP from behind the mask
+        const text1 = easeOutExpo(clamp((p - 0.42) / 0.18));
+        const text2 = easeOutExpo(clamp((p - 0.46) / 0.18));
+        centerLine1.style.transform = `translateY(${lerp(108, 0, text1).toFixed(2)}%)`;
+        centerLine1.style.opacity = clamp(text1 * 1.5).toFixed(3);
+        centerLine2.style.transform = `translateY(${lerp(108, 0, text2).toFixed(2)}%)`;
+        centerLine2.style.opacity = clamp(text2 * 1.5).toFixed(3);
+
+        // Keyword highlighter glow behind "JONGO"
+        keywordBrush.style.backgroundSize = `${Math.round(clamp((p - 0.4) / 0.2) * 100)}% 100%`;
+
+        // --- PHASE 3 (0.36 -> 0.90): Two split dots travel down left & right arcs ---
+        const arcP = clamp((p - 0.36) / 0.54);
+        const showArcs = p >= 0.36;
+        arcLeft.setAttribute('opacity', showArcs ? '1' : '0');
+        arcRight.setAttribute('opacity', showArcs ? '1' : '0');
+        arcLeft.setAttribute('stroke-dasharray', `${arcP.toFixed(4)} 1`);
+        arcRight.setAttribute('stroke-dasharray', `${arcP.toFixed(4)} 1`);
+
+        const ptL = arcLeft.getPointAtLength(arcP * leftLen);
+        const ptR = arcRight.getPointAtLength(arcP * rightLen);
+        dotLeft.setAttribute('transform', `translate(${ptL.x.toFixed(2)}, ${ptL.y.toFixed(2)})`);
+        dotRight.setAttribute('transform', `translate(${ptR.x.toFixed(2)}, ${ptR.y.toFixed(2)})`);
+        const dualOpacity = showArcs && arcP < 0.985 ? 1 : 0;
+        dotLeft.setAttribute('opacity', dualOpacity.toFixed(2));
+        dotRight.setAttribute('opacity', dualOpacity.toFixed(2));
+
+        // --- Outgoing vertical line (0.88 -> 1.00) ---
+        const outP = clamp((p - 0.88) / 0.12);
+        outgoingPath.setAttribute('stroke-dasharray', `${outP.toFixed(4)} 1`);
+
+        // Phase label
+        if (p < 0.36) {
+          phaseText.textContent = 'Phase 1 — Single dot approaching clustered badges';
+        } else if (p < 0.58) {
+          phaseText.textContent = 'Phase 2 — Dot splits in two, cluster opens & text rises';
+        } else if (p < 0.9) {
+          phaseText.textContent = 'Phase 3 — Dual dots racing around spinning dashed orbit';
+        } else {
+          phaseText.textContent = 'Phase 4 — Rejoined line continues to next section';
+        }
+
+        const pct = Math.round(p * 100);
+        scrubberRange.value = String(pct);
+        scrubberVal.textContent = `${pct}%`;
+      }
+
+      let autoStart = performance.now();
+      function tick(now) {
+        const nowSec = now * 0.001;
+        if (reducedMotion) {
+          t = 0.72;
+        } else if (mode === 'auto') {
+          // 5.8s cycle: holds closed briefly -> dot arrives -> SPLITS & OPENS -> holds open -> resets
+          const cycle = ((now - autoStart) % 5800) / 5800;
+          if (cycle < 0.78) {
+            t = cycle / 0.78;
+          } else if (cycle < 0.94) {
+            t = 1;
+          } else {
+            t = 1 - (cycle - 0.94) / 0.06;
+          }
+        } else if (mode === 'scroll') {
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          t = clamp(window.scrollY / maxScroll);
+        }
+        renderTimeline(t, nowSec);
+        requestAnimationFrame(tick);
+      }
+
+      function setMode(next) {
+        mode = next;
+        autoModeBtn.classList.toggle('is-active', mode === 'auto');
+        scrollModeBtn.classList.toggle('is-active', mode === 'scroll');
+        scrollSpacer.hidden = mode !== 'scroll';
+        if (mode === 'auto') autoStart = performance.now() - t * 4500;
+        if (mode === 'scroll') window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      autoModeBtn.addEventListener('click', () => setMode('auto'));
+      scrollModeBtn.addEventListener('click', () => setMode('scroll'));
+      scrubberRange.addEventListener('input', (e) => {
+        setMode('manual');
+        t = parseFloat(e.target.value) / 100;
+      });
+
+      themeToggle.addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        themeToggle.textContent = isDark ? 'Dark' : 'Light';
+      });
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
