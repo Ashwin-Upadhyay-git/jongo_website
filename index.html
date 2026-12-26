@@ -9,6 +9,9 @@
       content="JONGO designs and engineers bespoke web, mobile and AI products for businesses ready to build what's next."
     >
     <title>JONGO — Building Digital Experiences</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="icon" href="assets/Pasted%20image.png" type="image/png">
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
@@ -228,6 +231,22 @@
           <div class="orbit-scene">
             <div class="orbit-viewport" role="img" aria-label="Web, Mobile, AI and Agents move from a compact cluster into four corners around Think. Craft. Deliver.">
               <div class="orbit-stage" id="orbitStage">
+                <svg viewBox="0 0 396 124" class="incoming-svg" fill="none" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="orbit-glow-dot">
+                      <stop offset="0%" stop-color="var(--accent-glow)" stop-opacity=".72"></stop>
+                      <stop offset="55%" stop-color="var(--accent-glow)" stop-opacity=".24"></stop>
+                      <stop offset="100%" stop-color="var(--accent-glow)" stop-opacity="0"></stop>
+                    </radialGradient>
+                  </defs>
+                  <path d="M128 0 C168 38 198 62 198 122" stroke="var(--thread-track)" stroke-width="1.3"></path>
+                  <path id="incomingPath" d="M128 0 C168 38 198 62 198 122" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" pathLength="1" stroke-dasharray="0 1"></path>
+                  <g id="singleDot">
+                    <circle r="15" fill="url(#orbit-glow-dot)"></circle>
+                    <circle r="4.2" fill="var(--accent-glow)"></circle>
+                  </g>
+                </svg>
+
                 <div class="orbit-mask" aria-hidden="true"></div>
 
                 <div class="orbit-ring-wrap" id="orbitRingWrap" aria-hidden="true">
@@ -237,21 +256,14 @@
                 </div>
 
                 <svg viewBox="0 0 396 396" class="orbit-arcs-svg" fill="none" aria-hidden="true">
-                  <defs>
-                    <radialGradient id="orbit-glow-arcs">
-                      <stop offset="0%" stop-color="var(--accent-glow)" stop-opacity=".72"></stop>
-                      <stop offset="55%" stop-color="var(--accent-glow)" stop-opacity=".24"></stop>
-                      <stop offset="100%" stop-color="var(--accent-glow)" stop-opacity="0"></stop>
-                    </radialGradient>
-                  </defs>
-                  <path id="arcLeft" d="M198 2 A196 196 0 0 0 198 394" fill="none" stroke="none" aria-hidden="true"></path>
-                  <path id="arcRight" d="M198 2 A196 196 0 0 1 198 394" fill="none" stroke="none" aria-hidden="true"></path>
+                  <path id="arcLeft" d="M198 2 A196 196 0 0 0 198 394" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" pathLength="1" stroke-dasharray="0 1" opacity="0"></path>
+                  <path id="arcRight" d="M198 2 A196 196 0 0 1 198 394" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" pathLength="1" stroke-dasharray="0 1" opacity="0"></path>
                   <g id="dotLeft" opacity="0">
-                    <circle r="13" fill="url(#orbit-glow-arcs)"></circle>
+                    <circle r="13" fill="url(#orbit-glow-dot)"></circle>
                     <circle r="3.8" fill="var(--accent-glow)"></circle>
                   </g>
                   <g id="dotRight" opacity="0">
-                    <circle r="13" fill="url(#orbit-glow-arcs)"></circle>
+                    <circle r="13" fill="url(#orbit-glow-dot)"></circle>
                     <circle r="3.8" fill="var(--accent-glow)"></circle>
                   </g>
                 </svg>
@@ -265,22 +277,22 @@
                   </span>
                 </div>
 
-                <div class="orbit-badge-slot" data-badge="0" style="z-index: 13; left: 50%; top: 29.8%;">
+                <div class="orbit-badge-slot" data-badge="0" style="z-index: 13;">
                   <div class="orbit-badge orbit-badge-web" title="Web Development">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 21h8M12 18v3"></path></svg>
                   </div>
                 </div>
-                <div class="orbit-badge-slot" data-badge="1" style="z-index: 12; left: 70.2%; top: 50%;">
+                <div class="orbit-badge-slot" data-badge="1" style="z-index: 12;">
                   <div class="orbit-badge orbit-badge-mobile" title="Mobile Applications">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18.5h2"></path></svg>
                   </div>
                 </div>
-                <div class="orbit-badge-slot" data-badge="2" style="z-index: 11; left: 50%; top: 70.2%;">
+                <div class="orbit-badge-slot" data-badge="2" style="z-index: 11;">
                   <div class="orbit-badge orbit-badge-ai" title="AI Solutions">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.2 6.8a2 2 0 0 0 1.3 1.3L22 12.8l-6.5 2.2a2 2 0 0 0-1.3 1.3L12 22.8l-2.2-6.5a2 2 0 0 0-1.3-1.3L2 12.8l6.5-2.2a2 2 0 0 0 1.3-1.3L12 2.5z"></path></svg>
                   </div>
                 </div>
-                <div class="orbit-badge-slot" data-badge="3" style="z-index: 10; left: 29.8%; top: 50%;">
+                <div class="orbit-badge-slot" data-badge="3" style="z-index: 10;">
                   <div class="orbit-badge orbit-badge-agents" title="AI Agents">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 19.5a7 7 0 0 1 14 0"></path><circle cx="18.5" cy="7.5" r="1.4"></circle></svg>
                   </div>
@@ -299,221 +311,321 @@
           <div class="section-heading">
             <div>
               <p class="eyebrow">03 — WHAT WE DO</p>
-              <h2 id="services-title">Technology chosen<br>with intention.</h2>
+              <h2 id="services-title" class="tech-title">Technology chosen with intention.</h2>
             </div>
             <p>The right tools, chosen to turn your next idea into lasting value.</p>
           </div>
-          <div class="service-list">
-            <details class="service-item" open>
-              <summary>
-                <span class="service-item__number">01</span>
-                <span class="service-item__title" role="heading" aria-level="3">Web Development</span>
-                <span class="service-item__short">Websites · Products · Platforms</span>
-                <span class="service-item__toggle" aria-hidden="true"></span>
-              </summary>
-              <div class="service-item__body">
-                <div class="service-item__overview">
-                  <p>Take your ideas to the web. Turn every click into a faster path to value.</p>
-                  <a class="text-link" href="mailto:jongo.team@gmail.com?subject=Web%20development%20project">Discuss a web project <span aria-hidden="true">↗</span></a>
-                </div>
-                <div class="service-item__technology">
-                  <div class="service-item__technology-head"><span>WEB STACK OPTIONS</span><span>CHOSEN FOR YOUR PRODUCT</span></div>
-                  <div class="service-tech-grid">
-                    <div class="service-tech-group"><h4>Interface</h4><div class="service-tech-tags">
-                      <span class="service-tech-tag" data-tech="typescript"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-typescript"></use></svg><span>TypeScript</span></span>
-                      <span class="service-tech-tag" data-tech="react"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-react"></use></svg><span>React</span></span>
-                      <span class="service-tech-tag" data-tech="next"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-next"></use></svg><span>Next.js</span></span>
-                    </div></div>
-                    <div class="service-tech-group"><h4>Application</h4><div class="service-tech-tags">
-                      <span class="service-tech-tag" data-tech="node"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-node"></use></svg><span>Node.js</span></span>
-                      <span class="service-tech-tag" data-tech="dotnet"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-dotnet"></use></svg><span>.NET</span></span>
-                      <span class="service-tech-tag" data-tech="api"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-api"></use></svg><span>REST / OpenAPI</span></span>
-                    </div></div>
-                    <div class="service-tech-group"><h4>Data & delivery</h4><div class="service-tech-tags">
-                      <span class="service-tech-tag" data-tech="postgres"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-postgres"></use></svg><span>PostgreSQL</span></span>
-                      <span class="service-tech-tag" data-tech="redis"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-redis"></use></svg><span>Redis</span></span>
-                      <span class="service-tech-tag" data-tech="docker"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-docker"></use></svg><span>Docker</span></span>
-                      <span class="service-tech-tag" data-tech="azure"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-azure"></use></svg><span>Azure</span></span>
-                      <span class="service-tech-tag" data-tech="aws"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-aws"></use></svg><span>AWS</span></span>
-                    </div></div>
+          <div class="tech-list-wrap" id="servicesWrap">
+            <div class="left-rail" aria-hidden="true">
+              <div class="left-rail-fill" id="servicesRailFill"></div>
+              <div class="left-rail-dot" id="servicesRailDot"></div>
+            </div>
+            <ol class="tech-list" id="techList">
+              <li class="tech-row" data-index="0">
+                <svg viewBox="0 0 40 40" class="row-branch" aria-hidden="true"><path d="M0.5 0 Q0.5 40.5 40 40.5" pathLength="1"></path></svg>
+                <span class="row-top-wipe" aria-hidden="true"></span>
+                <span class="row-node" aria-hidden="true"></span>
+                <button type="button" class="row-trigger">
+                  <span class="row-num">01</span>
+                  <span class="row-title">Web Development</span>
+                  <span class="row-meta">Websites · Products · Platforms</span>
+                  <span class="row-arrow" aria-hidden="true"><svg width="26" height="22" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h23M16 3l9 9-9 9"></path></svg></span>
+                </button>
+                <div class="row-body-grid">
+                  <div class="row-body-clip">
+                    <div class="row-body-inner">
+                      <div class="row-intro">
+                        <p class="row-desc">Take your ideas to the web. Turn every click into a faster path to value.</p>
+                        <a class="text-link row-link" href="mailto:jongo.team@gmail.com?subject=Web%20development%20project">Discuss a web project <span aria-hidden="true">↗</span></a>
+                      </div>
+                      <div class="service-tech-grid">
+                        <div class="service-tech-group"><h4>Interface</h4><div class="service-tech-tags">
+                          <span class="service-tech-tag" data-tech="typescript"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-typescript"></use></svg><span>TypeScript</span></span>
+                          <span class="service-tech-tag" data-tech="react"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-react"></use></svg><span>React</span></span>
+                          <span class="service-tech-tag" data-tech="next"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-next"></use></svg><span>Next.js</span></span>
+                        </div></div>
+                        <div class="service-tech-group"><h4>Application</h4><div class="service-tech-tags">
+                          <span class="service-tech-tag" data-tech="node"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-node"></use></svg><span>Node.js</span></span>
+                          <span class="service-tech-tag" data-tech="dotnet"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-dotnet"></use></svg><span>.NET</span></span>
+                          <span class="service-tech-tag" data-tech="api"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-api"></use></svg><span>REST / OpenAPI</span></span>
+                        </div></div>
+                        <div class="service-tech-group"><h4>Data &amp; delivery</h4><div class="service-tech-tags">
+                          <span class="service-tech-tag" data-tech="postgres"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-postgres"></use></svg><span>PostgreSQL</span></span>
+                          <span class="service-tech-tag" data-tech="redis"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-redis"></use></svg><span>Redis</span></span>
+                          <span class="service-tech-tag" data-tech="docker"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-docker"></use></svg><span>Docker</span></span>
+                          <span class="service-tech-tag" data-tech="azure"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-azure"></use></svg><span>Azure</span></span>
+                          <span class="service-tech-tag" data-tech="aws"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-aws"></use></svg><span>AWS</span></span>
+                        </div></div>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </details>
-            <details class="service-item" open>
-              <summary>
-                <span class="service-item__number">02</span>
-                <span class="service-item__title" role="heading" aria-level="3">Mobile Applications</span>
-                <span class="service-item__short">Everyday use · Easy access · On the go</span>
-                <span class="service-item__toggle" aria-hidden="true"></span>
-              </summary>
-              <div class="service-item__body">
-                <div class="service-item__overview">
-                  <p>Make your ideas more accessible. Reach customers wherever they are with mobile experiences that create lasting value.</p>
-                  <a class="text-link" href="mailto:jongo.team@gmail.com?subject=Mobile%20app%20project">Discuss a mobile project <span aria-hidden="true">↗</span></a>
-                </div>
-                <div class="service-item__technology">
-                  <div class="service-item__technology-head"><span>MOBILE STACK OPTIONS</span><span>PLATFORM FIT FIRST</span></div>
-                  <div class="service-tech-grid">
-                    <div class="service-tech-group"><h4>Native</h4><div class="service-tech-tags">
-                      <span class="service-tech-tag" data-tech="kotlin"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-kotlin"></use></svg><span>Kotlin</span></span>
-                      <span class="service-tech-tag" data-tech="swift"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-swift"></use></svg><span>Swift</span></span>
-                      <span class="service-tech-tag" data-tech="swiftui"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-swift"></use></svg><span>SwiftUI</span></span>
-                    </div></div>
-                    <div class="service-tech-group"><h4>Cross-platform</h4><div class="service-tech-tags">
-                      <span class="service-tech-tag" data-tech="flutter"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-flutter"></use></svg><span>Flutter</span></span>
-                      <span class="service-tech-tag" data-tech="react-native"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-react"></use></svg><span>React Native</span></span>
-                      <span class="service-tech-tag" data-tech="typescript"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-typescript"></use></svg><span>TypeScript</span></span>
-                    </div></div>
-                    <div class="service-tech-group"><h4>Device & sync</h4><div class="service-tech-tags">
-                      <span class="service-tech-tag" data-tech="sqlite"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-sqlite"></use></svg><span>SQLite</span></span>
-                      <span class="service-tech-tag" data-tech="api"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-api"></use></svg><span>REST APIs</span></span>
-                      <span class="service-tech-tag" data-tech="firebase"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-firebase"></use></svg><span>FCM</span></span>
-                      <span class="service-tech-tag" data-tech="apple"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-apple"></use></svg><span>APNs</span></span>
-                    </div></div>
+              </li>
+
+              <li class="tech-row" data-index="1">
+                <svg viewBox="0 0 40 40" class="row-branch" aria-hidden="true"><path d="M0.5 0 Q0.5 40.5 40 40.5" pathLength="1"></path></svg>
+                <span class="row-top-wipe" aria-hidden="true"></span>
+                <span class="row-node" aria-hidden="true"></span>
+                <button type="button" class="row-trigger">
+                  <span class="row-num">02</span>
+                  <span class="row-title">Mobile Applications</span>
+                  <span class="row-meta">Everyday use · Easy access · On the go</span>
+                  <span class="row-arrow" aria-hidden="true"><svg width="26" height="22" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h23M16 3l9 9-9 9"></path></svg></span>
+                </button>
+                <div class="row-body-grid">
+                  <div class="row-body-clip">
+                    <div class="row-body-inner">
+                      <div class="row-intro">
+                        <p class="row-desc">Make your ideas more accessible. Reach customers wherever they are with mobile experiences that create lasting value.</p>
+                        <a class="text-link row-link" href="mailto:jongo.team@gmail.com?subject=Mobile%20app%20project">Discuss a mobile project <span aria-hidden="true">↗</span></a>
+                      </div>
+                      <div class="service-tech-grid">
+                        <div class="service-tech-group"><h4>Native</h4><div class="service-tech-tags">
+                          <span class="service-tech-tag" data-tech="kotlin"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-kotlin"></use></svg><span>Kotlin</span></span>
+                          <span class="service-tech-tag" data-tech="swift"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-swift"></use></svg><span>Swift</span></span>
+                          <span class="service-tech-tag" data-tech="swiftui"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-swift"></use></svg><span>SwiftUI</span></span>
+                        </div></div>
+                        <div class="service-tech-group"><h4>Cross-platform</h4><div class="service-tech-tags">
+                          <span class="service-tech-tag" data-tech="flutter"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-flutter"></use></svg><span>Flutter</span></span>
+                          <span class="service-tech-tag" data-tech="react-native"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-react"></use></svg><span>React Native</span></span>
+                          <span class="service-tech-tag" data-tech="typescript"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-typescript"></use></svg><span>TypeScript</span></span>
+                        </div></div>
+                        <div class="service-tech-group"><h4>Device &amp; sync</h4><div class="service-tech-tags">
+                          <span class="service-tech-tag" data-tech="sqlite"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-sqlite"></use></svg><span>SQLite</span></span>
+                          <span class="service-tech-tag" data-tech="api"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-api"></use></svg><span>REST APIs</span></span>
+                          <span class="service-tech-tag" data-tech="firebase"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-firebase"></use></svg><span>FCM</span></span>
+                          <span class="service-tech-tag" data-tech="apple"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-apple"></use></svg><span>APNs</span></span>
+                        </div></div>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </details>
-            <details class="service-item" open>
-              <summary>
-                <span class="service-item__number">03</span>
-                <span class="service-item__title" role="heading" aria-level="3">AI Solutions</span>
-                <span class="service-item__short">Insight · Automation · Intelligence</span>
-                <span class="service-item__toggle" aria-hidden="true"></span>
-              </summary>
-              <div class="service-item__body">
-                <div class="service-item__overview">
-                  <p>Put AI to work on your biggest opportunities—and turn data into smarter decisions.</p>
-                  <a class="text-link" href="mailto:jongo.team@gmail.com?subject=AI%20solution%20project">Discuss an AI solution <span aria-hidden="true">↗</span></a>
-                </div>
-                <div class="service-item__technology">
-                  <div class="service-item__technology-head"><span>AI STACK OPTIONS</span><span>MODEL-AGNOSTIC BY DESIGN</span></div>
-                  <div class="service-tech-grid">
-                    <div class="service-tech-group"><h4>Model layer</h4><div class="service-tech-tags">
-                      <span class="service-tech-tag" data-tech="python"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-python"></use></svg><span>Python</span></span>
-                      <span class="service-tech-tag" data-tech="fastapi"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-fastapi"></use></svg><span>FastAPI</span></span>
-                      <span class="service-tech-tag" data-tech="openai"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-openai"></use></svg><span>OpenAI APIs</span></span>
-                      <span class="service-tech-tag" data-tech="azure-openai"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-azure-openai"></use></svg><span>Azure OpenAI</span></span>
-                    </div></div>
-                    <div class="service-tech-group"><h4>Knowledge</h4><div class="service-tech-tags">
-                      <span class="service-tech-tag" data-tech="rag"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-rag"></use></svg><span>RAG</span></span>
-                      <span class="service-tech-tag" data-tech="pgvector"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-pgvector"></use></svg><span>pgvector</span></span>
-                      <span class="service-tech-tag" data-tech="azure-search"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-search"></use></svg><span>Azure AI Search</span></span>
-                    </div></div>
-                    <div class="service-tech-group"><h4>Quality & safety</h4><div class="service-tech-tags">
-                      <span class="service-tech-tag" data-tech="evaluation"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-evaluation"></use></svg><span>Evaluation</span></span>
-                      <span class="service-tech-tag" data-tech="grounding"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-grounding"></use></svg><span>Grounding</span></span>
-                      <span class="service-tech-tag" data-tech="guardrails"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-guardrails"></use></svg><span>Guardrails</span></span>
-                    </div></div>
+              </li>
+
+              <li class="tech-row" data-index="2">
+                <svg viewBox="0 0 40 40" class="row-branch" aria-hidden="true"><path d="M0.5 0 Q0.5 40.5 40 40.5" pathLength="1"></path></svg>
+                <span class="row-top-wipe" aria-hidden="true"></span>
+                <span class="row-node" aria-hidden="true"></span>
+                <button type="button" class="row-trigger">
+                  <span class="row-num">03</span>
+                  <span class="row-title">AI Solutions</span>
+                  <span class="row-meta">Insight · Automation · Intelligence</span>
+                  <span class="row-arrow" aria-hidden="true"><svg width="26" height="22" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h23M16 3l9 9-9 9"></path></svg></span>
+                </button>
+                <div class="row-body-grid">
+                  <div class="row-body-clip">
+                    <div class="row-body-inner">
+                      <div class="row-intro">
+                        <p class="row-desc">Put AI to work on your biggest opportunities—and turn data into smarter decisions.</p>
+                        <a class="text-link row-link" href="mailto:jongo.team@gmail.com?subject=AI%20solution%20project">Discuss an AI solution <span aria-hidden="true">↗</span></a>
+                      </div>
+                      <div class="service-tech-grid">
+                        <div class="service-tech-group"><h4>Model layer</h4><div class="service-tech-tags">
+                          <span class="service-tech-tag" data-tech="python"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-python"></use></svg><span>Python</span></span>
+                          <span class="service-tech-tag" data-tech="fastapi"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-fastapi"></use></svg><span>FastAPI</span></span>
+                          <span class="service-tech-tag" data-tech="openai"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-openai"></use></svg><span>OpenAI APIs</span></span>
+                          <span class="service-tech-tag" data-tech="azure-openai"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-azure-openai"></use></svg><span>Azure OpenAI</span></span>
+                        </div></div>
+                        <div class="service-tech-group"><h4>Knowledge</h4><div class="service-tech-tags">
+                          <span class="service-tech-tag" data-tech="rag"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-rag"></use></svg><span>RAG</span></span>
+                          <span class="service-tech-tag" data-tech="pgvector"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-pgvector"></use></svg><span>pgvector</span></span>
+                          <span class="service-tech-tag" data-tech="azure-search"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-search"></use></svg><span>Azure AI Search</span></span>
+                        </div></div>
+                        <div class="service-tech-group"><h4>Quality &amp; safety</h4><div class="service-tech-tags">
+                          <span class="service-tech-tag" data-tech="evaluation"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-evaluation"></use></svg><span>Evaluation</span></span>
+                          <span class="service-tech-tag" data-tech="grounding"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-grounding"></use></svg><span>Grounding</span></span>
+                          <span class="service-tech-tag" data-tech="guardrails"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-guardrails"></use></svg><span>Guardrails</span></span>
+                        </div></div>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </details>
-            <details class="service-item" open>
-              <summary>
-                <span class="service-item__number">04</span>
-                <span class="service-item__title" role="heading" aria-level="3">AI Agents</span>
-                <span class="service-item__short">Assistants · Workflows · Human control</span>
-                <span class="service-item__toggle" aria-hidden="true"></span>
-              </summary>
-              <div class="service-item__body">
-                <div class="service-item__overview">
-                  <p>Make every workflow go further. Give your team agents for the busywork—with people in control.</p>
-                  <a class="text-link" href="mailto:jongo.team@gmail.com?subject=AI%20agent%20project">Discuss an agent project <span aria-hidden="true">↗</span></a>
-                </div>
-                <div class="service-item__technology">
-                  <div class="service-item__technology-head"><span>AGENT STACK OPTIONS</span><span>CONTROLLED TOOL ACCESS</span></div>
-                  <div class="service-tech-grid">
-                    <div class="service-tech-group"><h4>Orchestration</h4><div class="service-tech-tags">
-                      <span class="service-tech-tag" data-tech="python"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-python"></use></svg><span>Python</span></span>
-                      <span class="service-tech-tag" data-tech="typescript"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-typescript"></use></svg><span>TypeScript</span></span>
-                      <span class="service-tech-tag" data-tech="langgraph"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-langgraph"></use></svg><span>LangGraph</span></span>
-                      <span class="service-tech-tag" data-tech="semantic"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-semantic"></use></svg><span>Semantic Kernel</span></span>
-                    </div></div>
-                    <div class="service-tech-group"><h4>Connections</h4><div class="service-tech-tags">
-                      <span class="service-tech-tag" data-tech="mcp"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-mcp"></use></svg><span>MCP</span></span>
-                      <span class="service-tech-tag" data-tech="api"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-api"></use></svg><span>REST APIs</span></span>
-                      <span class="service-tech-tag" data-tech="webhook"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-webhook"></use></svg><span>Webhooks</span></span>
-                    </div></div>
-                    <div class="service-tech-group"><h4>Operations</h4><div class="service-tech-tags">
-                      <span class="service-tech-tag" data-tech="human"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-human"></use></svg><span>Human approvals</span></span>
-                      <span class="service-tech-tag" data-tech="audit"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-audit"></use></svg><span>Audit traces</span></span>
-                      <span class="service-tech-tag" data-tech="evaluation"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-evaluation"></use></svg><span>Evaluations</span></span>
-                    </div></div>
+              </li>
+
+              <li class="tech-row" data-index="3">
+                <svg viewBox="0 0 40 40" class="row-branch" aria-hidden="true"><path d="M0.5 0 Q0.5 40.5 40 40.5" pathLength="1"></path></svg>
+                <span class="row-top-wipe" aria-hidden="true"></span>
+                <span class="row-node" aria-hidden="true"></span>
+                <button type="button" class="row-trigger">
+                  <span class="row-num">04</span>
+                  <span class="row-title">AI Agents</span>
+                  <span class="row-meta">Assistants · Workflows · Human control</span>
+                  <span class="row-arrow" aria-hidden="true"><svg width="26" height="22" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h23M16 3l9 9-9 9"></path></svg></span>
+                </button>
+                <div class="row-body-grid">
+                  <div class="row-body-clip">
+                    <div class="row-body-inner">
+                      <div class="row-intro">
+                        <p class="row-desc">Make every workflow go further. Give your team agents for the busywork—with people in control.</p>
+                        <a class="text-link row-link" href="mailto:jongo.team@gmail.com?subject=AI%20agent%20project">Discuss an agent project <span aria-hidden="true">↗</span></a>
+                      </div>
+                      <div class="service-tech-grid">
+                        <div class="service-tech-group"><h4>Orchestration</h4><div class="service-tech-tags">
+                          <span class="service-tech-tag" data-tech="python"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-python"></use></svg><span>Python</span></span>
+                          <span class="service-tech-tag" data-tech="typescript"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-typescript"></use></svg><span>TypeScript</span></span>
+                          <span class="service-tech-tag" data-tech="langgraph"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-langgraph"></use></svg><span>LangGraph</span></span>
+                          <span class="service-tech-tag" data-tech="semantic"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-semantic"></use></svg><span>Semantic Kernel</span></span>
+                        </div></div>
+                        <div class="service-tech-group"><h4>Connections</h4><div class="service-tech-tags">
+                          <span class="service-tech-tag" data-tech="mcp"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-mcp"></use></svg><span>MCP</span></span>
+                          <span class="service-tech-tag" data-tech="api"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-api"></use></svg><span>REST APIs</span></span>
+                          <span class="service-tech-tag" data-tech="webhook"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-webhook"></use></svg><span>Webhooks</span></span>
+                        </div></div>
+                        <div class="service-tech-group"><h4>Operations</h4><div class="service-tech-tags">
+                          <span class="service-tech-tag" data-tech="human"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-human"></use></svg><span>Human approvals</span></span>
+                          <span class="service-tech-tag" data-tech="audit"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-audit"></use></svg><span>Audit traces</span></span>
+                          <span class="service-tech-tag" data-tech="evaluation"><svg class="service-tech-tag__icon" aria-hidden="true"><use href="#tech-evaluation"></use></svg><span>Evaluations</span></span>
+                        </div></div>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </details>
+              </li>
+            </ol>
           </div>
         </section>
+
       </div>
 
-      <section class="why section-shell" id="why" aria-labelledby="why-title">
-        <div class="why__intro">
-          <p class="eyebrow">04 — WHY JONGO</p>
-          <h2 id="why-title">Good work comes<br>from working well.</h2>
-          <p>Small, senior teams. Clear decisions. Care in the details that make a product work.</p>
+      <section class="why-section section-shell" id="why" aria-labelledby="why-title">
+        <div class="why-header">
+          <p class="eyebrow why-eyebrow">04 — WHY JONGO</p>
+          <h2 class="why-title" id="why-title">Good work comes from working well.</h2>
+          <p class="why-sub">Small, senior teams. Clear decisions. Care in the details that make a product work.</p>
         </div>
-        <div class="why__list">
-          <article class="why-point">
-            <span class="why-point__number">01</span>
-            <div><h3>Rapid sprint delivery</h3><p>Predictable roadmaps, frequent demos and focused progress toward launch.</p></div>
-            <span class="why-point__accent why-point__accent--coral" aria-hidden="true"></span>
-          </article>
-          <article class="why-point">
-            <span class="why-point__number">02</span>
-            <div><h3>Enterprise architecture</h3><p>Thoughtful foundations, robust API contracts and security built into the work.</p></div>
-            <span class="why-point__accent why-point__accent--amber" aria-hidden="true"></span>
-          </article>
-          <article class="why-point">
-            <span class="why-point__number">03</span>
-            <div><h3>Obsessive craftsmanship</h3><p>Careful interfaces and clean engineering, considered from first screen to last release.</p></div>
-            <span class="why-point__accent why-point__accent--cyan" aria-hidden="true"></span>
-          </article>
-          <article class="why-point">
-            <span class="why-point__number">04</span>
-            <div><h3>Direct collaboration</h3><p>Work directly with the people shaping and building your product.</p></div>
-            <span class="why-point__accent why-point__accent--emerald" aria-hidden="true"></span>
-          </article>
+        <div class="spotlight-wrap" id="whyWrap">
+          <div class="spotlight-rail" aria-hidden="true">
+            <div class="spotlight-rail-fill" id="whyRailFill"></div>
+            <div class="spotlight-dot" id="whyRailDot"></div>
+          </div>
+          <ul class="spotlight-list" id="whyList">
+            <li>
+              <button type="button" class="spotlight-item" data-index="0" style="--dot-color: var(--coral);">
+                <span class="spotlight-heading-row">
+                  <span class="spotlight-text">Rapid sprint delivery</span>
+                  <span class="pillar-dot" aria-hidden="true"></span>
+                </span>
+                <span class="spotlight-desc-grid">
+                  <span class="spotlight-desc-clip">
+                    <span class="spotlight-desc">Predictable roadmaps, frequent demos and focused progress toward launch.</span>
+                  </span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="spotlight-item" data-index="1" style="--dot-color: var(--amber);">
+                <span class="spotlight-heading-row">
+                  <span class="spotlight-text">Enterprise architecture</span>
+                  <span class="pillar-dot" aria-hidden="true"></span>
+                </span>
+                <span class="spotlight-desc-grid">
+                  <span class="spotlight-desc-clip">
+                    <span class="spotlight-desc">Thoughtful foundations, robust API contracts and security built into the work.</span>
+                  </span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="spotlight-item" data-index="2" style="--dot-color: var(--cyan);">
+                <span class="spotlight-heading-row">
+                  <span class="spotlight-text">Obsessive craftsmanship</span>
+                  <span class="pillar-dot" aria-hidden="true"></span>
+                </span>
+                <span class="spotlight-desc-grid">
+                  <span class="spotlight-desc-clip">
+                    <span class="spotlight-desc">Careful interfaces and clean engineering, considered from first screen to last release.</span>
+                  </span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="spotlight-item" data-index="3" style="--dot-color: var(--emerald);">
+                <span class="spotlight-heading-row">
+                  <span class="spotlight-text">Direct collaboration</span>
+                  <span class="pillar-dot" aria-hidden="true"></span>
+                </span>
+                <span class="spotlight-desc-grid">
+                  <span class="spotlight-desc-clip">
+                    <span class="spotlight-desc">Work directly with the people shaping and building your product.</span>
+                  </span>
+                </span>
+              </button>
+            </li>
+          </ul>
         </div>
       </section>
 
+
       <section class="process section-shell" id="process" aria-labelledby="process-title">
-        <div class="section-heading section-heading--process">
-          <div>
-            <p class="eyebrow">05 — HOW WE WORK</p>
-            <h2 id="process-title">A clear path from<br>first thought to launch.</h2>
+        <div class="how-stage" id="howStage">
+          <svg class="framework-svg" id="frameworkSvg" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="thread-glow">
+                <stop offset="0%" stop-color="var(--accent-glow)" stop-opacity=".72"></stop>
+                <stop offset="55%" stop-color="var(--accent-glow)" stop-opacity=".24"></stop>
+                <stop offset="100%" stop-color="var(--accent-glow)" stop-opacity="0"></stop>
+              </radialGradient>
+            </defs>
+            <path id="trackPath" stroke="var(--track)" stroke-width="1.4"></path>
+            <path id="litPath" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" pathLength="1" stroke-dasharray="0 1" stroke-dashoffset="0"></path>
+            <g id="travelDot" opacity="1">
+              <circle r="14" fill="url(#thread-glow)"></circle>
+              <circle r="4" fill="var(--accent-glow)"></circle>
+            </g>
+          </svg>
+
+          <div class="how-header">
+            <div>
+              <p class="eyebrow">05 — HOW WE WORK</p>
+              <h2 id="process-title">A clear path from<br>first thought to launch.</h2>
+            </div>
+            <p>Transparent steps, shared decisions and a steady view of what comes next.</p>
           </div>
-          <p>Transparent steps, shared decisions and a steady view of what comes next.</p>
+
+          <div class="nodes-row" id="nodesRow" aria-hidden="true">
+            <div class="node-slot"><span class="node-outer"><span class="node-inner"></span></span></div>
+            <div class="node-slot"><span class="node-outer"><span class="node-inner"></span></span></div>
+            <div class="node-slot"><span class="node-outer"><span class="node-inner"></span></span></div>
+            <div class="node-slot"><span class="node-outer"><span class="node-inner"></span></span></div>
+          </div>
+
+          <ol class="steps-grid">
+            <li class="step-card" data-step="0">
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+              </span>
+              <span class="step-num">01</span>
+              <h3 class="step-title">Understand</h3>
+              <p class="step-desc">We learn your goals, users, requirements and constraints before choosing an approach.</p>
+            </li>
+            <li class="step-card" data-step="1">
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M8 9h8M8 13h5"></path></svg>
+              </span>
+              <span class="step-num">02</span>
+              <h3 class="step-title">Plan</h3>
+              <p class="step-desc">We shape scope, experience and architecture, then align on a practical roadmap.</p>
+            </li>
+            <li class="step-card" data-step="2">
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"></path></svg>
+              </span>
+              <span class="step-num">03</span>
+              <h3 class="step-title">Build</h3>
+              <p class="step-desc">We work in focused sprints, share progress and test the important details as we go.</p>
+            </li>
+            <li class="step-card" data-step="3">
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.4L20 10.6l-4.2 3.8 1.2 5.6L12 17l-5 3 1.2-5.6L4 10.6l5.8-2.2L12 3z"></path></svg>
+              </span>
+              <span class="step-num">04</span>
+              <h3 class="step-title">Refine</h3>
+              <p class="step-desc">We review together, polish the product and prepare it for launch and what follows.</p>
+            </li>
+          </ol>
         </div>
-        <ol class="process-steps">
-          <li class="process-step">
-            <span class="process-step__number">01</span>
-            <span class="process-step__line"></span>
-            <h3>Understand</h3>
-            <p>We learn your goals, users, requirements and constraints before choosing an approach.</p>
-          </li>
-          <li class="process-step">
-            <span class="process-step__number">02</span>
-            <span class="process-step__line"></span>
-            <h3>Plan</h3>
-            <p>We shape scope, experience and architecture, then align on a practical roadmap.</p>
-          </li>
-          <li class="process-step">
-            <span class="process-step__number">03</span>
-            <span class="process-step__line"></span>
-            <h3>Build</h3>
-            <p>We work in focused sprints, share progress and test the important details as we go.</p>
-          </li>
-          <li class="process-step">
-            <span class="process-step__number">04</span>
-            <span class="process-step__line"></span>
-            <h3>Refine</h3>
-            <p>We review together, polish the product and prepare it for launch and what follows.</p>
-          </li>
-        </ol>
       </section>
+
 
       <section class="contact-band section-shell" id="contact" aria-labelledby="contact-title">
         <div class="contact-band__glow" aria-hidden="true"></div>

@@ -1,0 +1,96 @@
+:root {
+  --bg-page: #f7f5f0;
+  --bg-card: #ffffff;
+  --row-tint: #f1ede5;
+  --ink: #17191c;
+  --ink-muted: #62656a;
+  --ink-inactive: #c3c0b9;
+  --rule: #e2ded6;
+  --accent: #f26a1b;        /* Swap with JONGO accent from agents.md */
+  --accent-strong: #c4412d;
+  --accent-glow: #ff8e3c;
+  --track: rgba(242, 106, 27, 0.18);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --rail-x: 42px;
+}
+
+.tech-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(24px, 3.6vw, 46px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.tech-list-wrap { position: relative; }
+.left-rail { position: absolute; left: var(--rail-x); top: -28px; bottom: 0; width: 2px; background: var(--track); pointer-events: none; z-index: 2; }
+.left-rail-fill { position: absolute; inset: 0; background: var(--accent); transform-origin: 50% 0%; transform: scaleY(0); }
+.left-rail-dot {
+  position: absolute; left: 50%; top: 0%; width: 11px; height: 11px; border-radius: 999px;
+  background: var(--accent-glow); transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent-glow) 28%, transparent),
+              0 0 18px 4px color-mix(in srgb, var(--accent-glow) 45%, transparent);
+}
+
+.tech-row { position: relative; padding-left: calc(var(--rail-x) + 28px); border-top: 1px solid var(--rule); }
+.tech-row:nth-child(odd) { background: linear-gradient(90deg, var(--bg-page) 0%, var(--row-tint) 100%); }
+.tech-row:last-child { border-bottom: 1px solid var(--rule); }
+
+.row-branch { position: absolute; left: var(--rail-x); top: -40px; width: 40px; height: 40px; pointer-events: none; z-index: 3; overflow: visible; }
+.row-branch path {
+  fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-opacity: 0.72;
+  stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0;
+  transition: stroke-dashoffset 0.55s var(--ease-out-expo), opacity 0.3s ease;
+}
+.tech-row.is-passed .row-branch path { stroke-dashoffset: 0; opacity: 1; }
+
+.row-top-wipe {
+  position: absolute; left: calc(var(--rail-x) + 40px); right: 0; top: -1px; height: 1.5px;
+  background: color-mix(in srgb, var(--accent) 68%, transparent);
+  transform-origin: 0% 50%; transform: scaleX(0); pointer-events: none; z-index: 3;
+  transition: transform 0.65s var(--ease-out-expo) 0.12s;
+}
+.tech-row.is-passed .row-top-wipe { transform: scaleX(1); }
+
+.row-node {
+  position: absolute; left: calc(var(--rail-x) + 1px); top: 40px; width: 10px; height: 10px;
+  border-radius: 999px; background: var(--bg-page); border: 1.5px solid var(--rule);
+  transform: translate(-50%, -50%) scale(1); z-index: 4;
+  transition: border-color 0.35s ease, background 0.35s ease, transform 0.45s var(--ease-out-expo);
+}
+.tech-row.is-active .row-node { border-color: var(--accent); background: var(--accent); transform: translate(-50%, -50%) scale(1.3); }
+.tech-row.is-passed:not(.is-active) .row-node { border-color: var(--accent); }
+
+.row-title {
+  color: var(--ink-inactive); transform-origin: 0% 50%; transform: scale(0.96);
+  transition: color 0.5s ease, transform 0.55s var(--ease-out-expo);
+}
+.tech-row.is-active .row-title,
+.tech-row:hover .row-title { color: var(--accent-strong); transform: scale(1.03); }
+
+.row-arrow { transform: translateX(0); color: var(--ink-inactive); transition: color 0.5s var(--ease-out-expo), transform 0.5s var(--ease-out-expo); }
+.tech-row.is-active .row-arrow,
+.tech-row:hover .row-arrow { color: var(--accent-strong); transform: translateX(5px); }
+
+.row-body-grid {
+  display: grid; grid-template-rows: 0fr; opacity: 0;
+  transition: grid-template-rows 0.5s var(--ease-out-expo), opacity 0.45s var(--ease-out-expo);
+}
+.tech-row.is-active .row-body-grid { grid-template-rows: 1fr; opacity: 1; }
+.row-body-clip { overflow: hidden; }
+
+/* Keep all existing tech stack logos intact; dim inactive -> vibrant active */
+.pill {
+  filter: grayscale(1); opacity: 0.7;
+  transition: filter 0.6s var(--ease-out-expo), opacity 0.6s var(--ease-out-expo), border-color 0.3s ease;
+}
+.tech-row.is-active .pill,
+.tech-row:hover .pill {
+  filter: grayscale(0); opacity: 1;
+  border-color: color-mix(in srgb, var(--accent) 32%, var(--rule));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row-body-grid, .row-title, .row-branch path, .row-top-wipe { transition: none !important; }
+}

@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JONGO — Technology Chosen With Intention (Scroll Focus Rows)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       JONGO TOKENS — Swap to match agents.md
+       ===================================================================== */
+    :root {
+      --bg-page: #f7f5f0;
+      --bg-card: #ffffff;
+      --row-tint: #f1ede5;
+      --ink: #17191c;
+      --ink-muted: #62656a;
+      --ink-inactive: #c3c0b9;
+      --rule: #e2ded6;
+
+      /* Active JONGO line/dot color (orange from your screenshot!) */
+      --accent: #f26a1b;
+      --accent-strong: #c4412d;
+      --accent-glow: #ff8e3c;
+      --track: rgba(242, 106, 27, 0.18);
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --rail-x: 42px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #111316;
+      --bg-card: #1a1d22;
+      --row-tint: #171a1f;
+      --ink: #f4f2ed;
+      --ink-muted: #989ea8;
+      --ink-inactive: #454a54;
+      --rule: #282c34;
+
+      --accent: #ff7a2b;
+      --accent-strong: #ff8e3c;
+      --accent-glow: #ffa45e;
+      --track: rgba(255, 122, 43, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--ink);
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    /* Compact floating control bar */
+    .demo-bar {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--bg-card) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--rule);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .demo-logo {
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .demo-btn {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: var(--bg-page);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .demo-btn:hover { border-color: var(--accent); }
+    .demo-btn.is-active {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* Section shell */
+    .tech-section {
+      position: relative;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 110px 28px 140px;
+    }
+
+    .tech-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      padding-left: calc(var(--rail-x) + 28px);
+      margin-bottom: 56px;
+    }
+
+    .tech-eyebrow {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .tech-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(34px, 4.8vw, 60px);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .tech-sub {
+      max-width: 280px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    /* Rows wrapper with left scroll rail */
+    .tech-list-wrap {
+      position: relative;
+    }
+
+    /* Faint static vertical track + active orange scroll line */
+    .left-rail {
+      position: absolute;
+      left: var(--rail-x);
+      top: -28px;
+      bottom: 0;
+      width: 2px;
+      background: var(--track);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .left-rail-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      transform-origin: 50% 0%;
+      transform: scaleY(0);
+    }
+
+    /* Glowing orange dot riding the active tip of the left rail */
+    .left-rail-dot {
+      position: absolute;
+      left: 50%;
+      top: 0%;
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--accent-glow);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent-glow) 28%, transparent),
+                  0 0 18px 4px color-mix(in srgb, var(--accent-glow) 45%, transparent);
+    }
+
+    .tech-list {
+      list-style: none;
+      position: relative;
+    }
+
+    /* Individual service row */
+    .tech-row {
+      position: relative;
+      padding-left: calc(var(--rail-x) + 28px);
+      border-top: 1px solid var(--rule);
+      transition: background 0.45s ease;
+    }
+
+    .tech-row:nth-child(odd) {
+      background: linear-gradient(90deg, var(--bg-page) 0%, var(--row-tint) 100%);
+    }
+
+    .tech-row:last-child {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* ONE-WAY branching corner curve (M0.5 0 Q0.5 40.5 40 40.5) from healthus.ai */
+    .row-branch {
+      position: absolute;
+      left: var(--rail-x);
+      top: -40px;
+      width: 40px;
+      height: 40px;
+      pointer-events: none;
+      z-index: 3;
+      overflow: visible;
+    }
+
+    .row-branch path {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 1.4;
+      stroke-opacity: 0.72;
+      stroke-dasharray: 1 1;
+      stroke-dashoffset: 1;
+      opacity: 0;
+      transition: stroke-dashoffset 0.55s var(--ease-out-expo), opacity 0.3s ease;
+    }
+
+    .tech-row.is-passed .row-branch path {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+
+    /* Horizontal top orange line wiping left-to-right when the dot passes */
+    .row-top-wipe {
+      position: absolute;
+      left: calc(var(--rail-x) + 40px);
+      right: 0;
+      top: -1px;
+      height: 1.5px;
+      background: color-mix(in srgb, var(--accent) 68%, transparent);
+      transform-origin: 0% 50%;
+      transform: scaleX(0);
+      pointer-events: none;
+      z-index: 3;
+      transition: transform 0.65s var(--ease-out-expo) 0.12s;
+    }
+
+    .tech-row.is-passed .row-top-wipe {
+      transform: scaleX(1);
+    }
+
+    /* Small circular node on the left rail for each row */
+    .row-node {
+      position: absolute;
+      left: calc(var(--rail-x) + 1px);
+      top: 40px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-page);
+      border: 1.5px solid var(--rule);
+      transform: translate(-50%, -50%) scale(1);
+      z-index: 4;
+      transition: border-color 0.35s ease, background 0.35s ease, transform 0.45s var(--ease-out-expo);
+    }
+
+    .tech-row.is-active .row-node {
+      border-color: var(--accent);
+      background: var(--accent);
+      transform: translate(-50%, -50%) scale(1.3);
+    }
+
+    .tech-row.is-passed:not(.is-active) .row-node {
+      border-color: var(--accent);
+    }
+
+    /* Row clickable header */
+    .row-trigger {
+      width: 100%;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 38px 1fr auto 44px;
+      align-items: center;
+      gap: 20px;
+      padding: 26px 8px 26px 0;
+      color: inherit;
+    }
+
+    .row-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-inactive);
+      transition: color 0.45s ease;
+    }
+
+    .tech-row.is-active .row-num,
+    .tech-row:hover .row-num {
+      color: var(--accent-strong);
+    }
+
+    .row-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(22px, 2.7vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-inactive);
+      transform-origin: 0% 50%;
+      transform: scale(0.96);
+      transition: color 0.5s ease, transform 0.55s var(--ease-out-expo);
+    }
+
+    /* ACTIVE (and hover) enlarges heading & lights it up in full brand color! */
+    .tech-row.is-active .row-title,
+    .tech-row:hover .row-title {
+      color: var(--accent-strong);
+      transform: scale(1.03);
+    }
+
+    .row-meta {
+      font-size: 13px;
+      color: var(--ink-inactive);
+      transition: color 0.45s ease;
+    }
+
+    .tech-row.is-active .row-meta,
+    .tech-row:hover .row-meta {
+      color: var(--ink-muted);
+    }
+
+    .row-arrow {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      color: var(--ink-inactive);
+      transform: translateX(0);
+      transition: color 0.5s var(--ease-out-expo), transform 0.5s var(--ease-out-expo);
+    }
+
+    .tech-row.is-active .row-arrow,
+    .tech-row:hover .row-arrow {
+      color: var(--accent-strong);
+      transform: translateX(5px);
+    }
+
+    /* =====================================================================
+       EXACT HEALTHUS.AI EXPAND/COLLAPSE: grid-template-rows 0fr -> 1fr
+       ===================================================================== */
+    .row-body-grid {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.5s var(--ease-out-expo),
+                  opacity 0.45s var(--ease-out-expo);
+    }
+
+    .tech-row.is-active .row-body-grid {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .row-body-clip {
+      overflow: hidden;
+    }
+
+    .row-body-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 32px;
+      padding: 0 8px 34px 58px;
+      align-items: start;
+    }
+
+    .row-desc {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+      max-width: 330px;
+    }
+
+    .row-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .row-link span { color: var(--accent); }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      border-left: 1px solid var(--rule);
+      padding-left: 28px;
+    }
+
+    .stack-col-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .stack-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      filter: grayscale(1);
+      opacity: 0.7;
+      transition: filter 0.6s var(--ease-out-expo), opacity 0.6s var(--ease-out-expo), border-color 0.3s ease;
+    }
+
+    .tech-row.is-active .pill {
+      filter: grayscale(0);
+      opacity: 1;
+      border-color: color-mix(in srgb, var(--accent) 32%, var(--rule));
+    }
+
+    /* Extra top/bottom scroll room so the user can smoothly scroll every row into focus */
+    .spacer {
+      height: 36vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 64px 24px 0;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+    }
+
+    .scrubber-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--bg-card) 92%, transparent);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--rule);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.1);
+    }
+
+    .scrubber-range { width: 150px; accent-color: var(--accent); cursor: pointer; }
+    .scrubber-label { font-size: 11.5px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
+    .scrubber-val { font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 700; min-width: 44px; text-align: right; }
+
+    @media (max-width: 860px) {
+      :root { --rail-x: 18px; }
+      .tech-header { flex-direction: column; align-items: flex-start; padding-left: 38px; }
+      .tech-row { padding-left: 38px; }
+      .row-meta { display: none; }
+      .row-body-inner { grid-template-columns: 1fr; padding-left: 0; }
+      .stack-grid { grid-template-columns: 1fr; border-left: 0; padding-left: 0; }
+      .row-trigger { grid-template-columns: 30px 1fr 32px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .row-body-grid, .row-title, .row-branch path, .row-top-wipe { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="demo-bar">
+    <span class="demo-logo">J</span>
+    <button type="button" class="demo-btn is-active" id="autoBtn">Auto step</button>
+    <button type="button" class="demo-btn" id="scrollBtn">Scroll sync</button>
+    <button type="button" class="demo-btn" id="themeBtn">Dark</button>
+  </header>
+
+  <section class="tech-section" id="whatWeDo">
+    <div class="tech-header">
+      <div>
+        <div class="tech-eyebrow">03 — WHAT WE DO</div>
+        <h2 class="tech-title">Technology chosen<br />with intention.</h2>
+      </div>
+      <p class="tech-sub">The right tools, chosen to turn your next idea into lasting value.</p>
+    </div>
+
+    <div class="tech-list-wrap" id="listWrap">
+      <!-- Continuous left orange rail + glowing dot -->
+      <div class="left-rail" aria-hidden="true">
+        <div class="left-rail-fill" id="railFill"></div>
+        <div class="left-rail-dot" id="railDot"></div>
+      </div>
+
+      <ol class="tech-list" id="techList">
+        <!-- ROW 01 -->
+        <li class="tech-row is-active is-passed" data-index="0">
+          <svg viewBox="0 0 40 40" class="row-branch" aria-hidden="true">
+            <path d="M0.5 0 Q0.5 40.5 40 40.5" pathLength="1" />
+          </svg>
+          <span class="row-top-wipe" aria-hidden="true"></span>
+          <span class="row-node" aria-hidden="true"></span>
+
+          <button type="button" class="row-trigger" aria-current="true">
+            <span class="row-num">01</span>
+            <span class="row-title">Web Development</span>
+            <span class="row-meta">Websites · Products · Platforms</span>
+            <span class="row-arrow" aria-hidden="true">
+              <svg width="26" height="22" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h23M16 3l9 9-9 9"/></svg>
+            </span>
+          </button>
+
+          <div class="row-body-grid">
+            <div class="row-body-clip">
+              <div class="row-body-inner">
+                <div>
+                  <p class="row-desc">Take your ideas to the web. Turn every click into a faster path to value.</p>
+                  <a href="#whatWeDo" class="row-link">Discuss a web project <span>↗</span></a>
+                </div>
+                <div class="stack-grid">
+                  <div>
+                    <div class="stack-col-label">Interface</div>
+                    <div class="stack-pills"><span class="pill">TypeScript</span><span class="pill">React</span><span class="pill">Next.js</span></div>
+                  </div>
+                  <div>
+                    <div class="stack-col-label">Application</div>
+                    <div class="stack-pills"><span class="pill">Node.js</span><span class="pill">.NET</span><span class="pill">REST / OpenAPI</span></div>
+                  </div>
+                  <div>
+                    <div class="stack-col-label">Data &amp; delivery</div>
+                    <div class="stack-pills"><span class="pill">PostgreSQL</span><span class="pill">Redis</span><span class="pill">Docker</span><span class="pill">AWS</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <!-- ROW 02 -->
+        <li class="tech-row" data-index="1">
+          <svg viewBox="0 0 40 40" class="row-branch" aria-hidden="true">
+            <path d="M0.5 0 Q0.5 40.5 40 40.5" pathLength="1" />
+          </svg>
+          <span class="row-top-wipe" aria-hidden="true"></span>
+          <span class="row-node" aria-hidden="true"></span>
+
+          <button type="button" class="row-trigger">
+            <span class="row-num">02</span>
+            <span class="row-title">Mobile Applications</span>
+            <span class="row-meta">Everyday use · Easy access · On the go</span>
+            <span class="row-arrow" aria-hidden="true">
+              <svg width="26" height="22" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h23M16 3l9 9-9 9"/></svg>
+            </span>
+          </button>
+
+          <div class="row-body-grid">
+            <div class="row-body-clip">
+              <div class="row-body-inner">
+                <div>
+                  <p class="row-desc">Reach customers wherever they are with native and cross-platform apps built for speed.</p>
+                  <a href="#whatWeDo" class="row-link">Discuss a mobile project <span>↗</span></a>
+                </div>
+                <div class="stack-grid">
+                  <div>
+                    <div class="stack-col-label">Native</div>
+                    <div class="stack-pills"><span class="pill">Kotlin</span><span class="pill">Swift</span><span class="pill">SwiftUI</span></div>
+                  </div>
+                  <div>
+                    <div class="stack-col-label">Cross-platform</div>
+                    <div class="stack-pills"><span class="pill">Flutter</span><span class="pill">React Native</span><span class="pill">TypeScript</span></div>
+                  </div>
+                  <div>
+                    <div class="stack-col-label">Device &amp; sync</div>
+                    <div class="stack-pills"><span class="pill">SQLite</span><span class="pill">REST APIs</span><span class="pill">FCM</span><span class="pill">APNs</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <!-- ROW 03 -->
+        <li class="tech-row" data-index="2">
+          <svg viewBox="0 0 40 40" class="row-branch" aria-hidden="true">
+            <path d="M0.5 0 Q0.5 40.5 40 40.5" pathLength="1" />
+          </svg>
+          <span class="row-top-wipe" aria-hidden="true"></span>
+          <span class="row-node" aria-hidden="true"></span>
+
+          <button type="button" class="row-trigger">
+            <span class="row-num">03</span>
+            <span class="row-title">AI Solutions</span>
+            <span class="row-meta">Insight · Automation · Intelligence</span>
+            <span class="row-arrow" aria-hidden="true">
+              <svg width="26" height="22" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h23M16 3l9 9-9 9"/></svg>
+            </span>
+          </button>
+
+          <div class="row-body-grid">
+            <div class="row-body-clip">
+              <div class="row-body-inner">
+                <div>
+                  <p class="row-desc">Put AI to work on your biggest opportunities—turning raw data into faster, smarter decisions.</p>
+                  <a href="#whatWeDo" class="row-link">Discuss an AI solution <span>↗</span></a>
+                </div>
+                <div class="stack-grid">
+                  <div>
+                    <div class="stack-col-label">Models</div>
+                    <div class="stack-pills"><span class="pill">Gemini</span><span class="pill">OpenAI</span><span class="pill">Claude</span></div>
+                  </div>
+                  <div>
+                    <div class="stack-col-label">Retrieval</div>
+                    <div class="stack-pills"><span class="pill">RAG</span><span class="pill">pgvector</span><span class="pill">Embeddings</span></div>
+                  </div>
+                  <div>
+                    <div class="stack-col-label">Evaluation</div>
+                    <div class="stack-pills"><span class="pill">Guardrails</span><span class="pill">Telemetry</span><span class="pill">Python</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <!-- ROW 04 -->
+        <li class="tech-row" data-index="3">
+          <svg viewBox="0 0 40 40" class="row-branch" aria-hidden="true">
+            <path d="M0.5 0 Q0.5 40.5 40 40.5" pathLength="1" />
+          </svg>
+          <span class="row-top-wipe" aria-hidden="true"></span>
+          <span class="row-node" aria-hidden="true"></span>
+
+          <button type="button" class="row-trigger">
+            <span class="row-num">04</span>
+            <span class="row-title">AI Agents</span>
+            <span class="row-meta">Workflows · Tools · Autonomous Ops</span>
+            <span class="row-arrow" aria-hidden="true">
+              <svg width="26" height="22" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h23M16 3l9 9-9 9"/></svg>
+            </span>
+          </button>
+
+          <div class="row-body-grid">
+            <div class="row-body-clip">
+              <div class="row-body-inner">
+                <div>
+                  <p class="row-desc">Autonomous agents wired directly into your APIs, CRM, and internal tools to execute tasks safely.</p>
+                  <a href="#whatWeDo" class="row-link">Build an AI agent <span>↗</span></a>
+                </div>
+                <div class="stack-grid">
+                  <div>
+                    <div class="stack-col-label">Orchestration</div>
+                    <div class="stack-pills"><span class="pill">Tool Calling</span><span class="pill">Queues</span><span class="pill">Webhooks</span></div>
+                  </div>
+                  <div>
+                    <div class="stack-col-label">Memory</div>
+                    <div class="stack-pills"><span class="pill">Redis</span><span class="pill">PostgreSQL</span><span class="pill">State Logs</span></div>
+                  </div>
+                  <div>
+                    <div class="stack-col-label">Controls</div>
+                    <div class="stack-pills"><span class="pill">Human-in-Loop</span><span class="pill">RBAC</span><span class="pill">Audit Trail</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="spacer" id="scrollSpacer" hidden>
+    Scroll back up &amp; down to watch the glowing orange dot enlarge one row at a time.
+  </div>
+
+  <div class="scrubber-bar">
+    <span class="scrubber-label">Dot position</span>
+    <input type="range" min="0" max="100" value="10" class="scrubber-range" id="scrubberRange" aria-label="Scrub dot along rows" />
+    <span class="scrubber-val" id="scrubberVal">Row 01</span>
+  </div>
+
+  <script>
+    (function () {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const listWrap = document.getElementById('listWrap');
+      const railFill = document.getElementById('railFill');
+      const railDot = document.getElementById('railDot');
+      const rows = Array.from(document.querySelectorAll('.tech-row'));
+      const scrubberRange = document.getElementById('scrubberRange');
+      const scrubberVal = document.getElementById('scrubberVal');
+      const autoBtn = document.getElementById('autoBtn');
+      const scrollBtn = document.getElementById('scrollBtn');
+      const scrollSpacer = document.getElementById('scrollSpacer');
+      const themeBtn = document.getElementById('themeBtn');
+
+      const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+      let mode = 'auto'; // 'auto' | 'scroll' | 'manual'
+      let progress = 0.08;
+      let passedIndex = 0;
+
+      function setActiveRow(activeIdx, p) {
+        if (activeIdx > passedIndex) passedIndex = activeIdx;
+        rows.forEach((row, i) => {
+          const isActive = i === activeIdx;
+          const isPassed = i <= passedIndex;
+          row.classList.toggle('is-active', isActive);
+          row.classList.toggle('is-passed', isPassed);
+          const trigger = row.querySelector('.row-trigger');
+          if (isActive) trigger.setAttribute('aria-current', 'true');
+          else trigger.removeAttribute('aria-current');
+        });
+
+        railFill.style.transform = `scaleY(${clamp(p).toFixed(4)})`;
+        railDot.style.top = `${(clamp(p) * 100).toFixed(2)}%`;
+
+        scrubberRange.value = String(Math.round(clamp(p) * 100));
+        scrubberVal.textContent = `Row 0${activeIdx + 1}`;
+      }
+
+      function computeActiveIndexFromProgress(p) {
+        return Math.min(rows.length - 1, Math.floor(clamp(p, 0, 0.999) * rows.length));
+      }
+
+      // Clicking any row selects it immediately
+      rows.forEach((row, i) => {
+        row.querySelector('.row-trigger').addEventListener('click', () => {
+          setMode('manual');
+          progress = (i + 0.5) / rows.length;
+          passedIndex = Math.max(passedIndex, i);
+          setActiveRow(i, progress);
+        });
+      });
+
+      function setMode(next) {
+        mode = next;
+        autoBtn.classList.toggle('is-active', mode === 'auto');
+        scrollBtn.classList.toggle('is-active', mode === 'scroll');
+        scrollSpacer.hidden = mode !== 'scroll';
+        if (mode === 'auto') autoStart = performance.now() - progress * 7200;
+      }
+
+      autoBtn.addEventListener('click', () => setMode('auto'));
+      scrollBtn.addEventListener('click', () => setMode('scroll'));
+      scrubberRange.addEventListener('input', (e) => {
+        setMode('manual');
+        progress = parseFloat(e.target.value) / 100;
+        const idx = computeActiveIndexFromProgress(progress);
+        passedIndex = Math.max(passedIndex, idx);
+        setActiveRow(idx, progress);
+      });
+
+      themeBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        themeBtn.textContent = isDark ? 'Dark' : 'Light';
+      });
+
+      let autoStart = performance.now();
+      function tick(now) {
+        if (reduced) {
+          setActiveRow(0, 0.12);
+          return;
+        }
+        if (mode === 'auto') {
+          const cycle = ((now - autoStart) % 7200) / 7200;
+          progress = cycle;
+          if (cycle < 0.03) passedIndex = 0; // clean replay loop
+          setActiveRow(computeActiveIndexFromProgress(progress), progress);
+        } else if (mode === 'scroll') {
+          const rect = listWrap.getBoundingClientRect();
+          const vh = window.innerHeight;
+          progress = clamp((vh * 0.55 - rect.top) / Math.max(1, rect.height));
+          setActiveRow(computeActiveIndexFromProgress(progress), progress);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

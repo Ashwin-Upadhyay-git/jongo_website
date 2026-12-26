@@ -15,6 +15,8 @@
   const capabilitiesCopy = document.querySelector(".capabilities__copy");
   const orbitSection = document.querySelector("#capabilities");
   const orbit = {
+    incomingPath: document.querySelector("#incomingPath"),
+    singleDot: document.querySelector("#singleDot"),
     ringWrap: document.querySelector("#orbitRingWrap"),
     arcLeft: document.querySelector("#arcLeft"),
     arcRight: document.querySelector("#arcRight"),
@@ -26,9 +28,25 @@
   };
   const orbitBadgeSlots = [...document.querySelectorAll(".orbit-badge-slot")];
   const orbitLengths = {
+    incoming: orbit.incomingPath?.getTotalLength() ?? 0,
     left: orbit.arcLeft?.getTotalLength() ?? 0,
     right: orbit.arcRight?.getTotalLength() ?? 0
   };
+  const servicesWrap = document.querySelector("#servicesWrap");
+  const servicesRailFill = document.querySelector("#servicesRailFill");
+  const servicesRailDot = document.querySelector("#servicesRailDot");
+  const serviceRows = [...document.querySelectorAll("#servicesWrap .tech-row")];
+  const whyWrap = document.querySelector("#whyWrap");
+  const whyRailFill = document.querySelector("#whyRailFill");
+  const whyRailDot = document.querySelector("#whyRailDot");
+  const whyItems = [...document.querySelectorAll(".spotlight-item")];
+  const howStage = document.querySelector("#howStage");
+  const howSvg = document.querySelector("#frameworkSvg");
+  const howTrackPath = document.querySelector("#trackPath");
+  const howLitPath = document.querySelector("#litPath");
+  const howTravelDot = document.querySelector("#travelDot");
+  const howNodes = [...document.querySelectorAll(".node-outer")];
+  const howCards = [...document.querySelectorAll(".step-card")];
   const orbitBadges = [
     { startAngle: -90, endAngle: -135 },
     { startAngle: 0, endAngle: -45 },
@@ -45,9 +63,9 @@
   const easeOutExpo = (amount) => amount === 1 ? 1 : 1 - Math.pow(2, -10 * amount);
   let scrollFrame = 0;
   let introFrame = 0;
-  let orbitFrame = 0;
-  let orbitCurrentProgress = 0;
-  let orbitTargetProgress = 0;
+  let passedServiceIndex = 0;
+  let howTotalLen = 1;
+  let howNodeThresholds = [0.22, 0.42, 0.62, 0.82];
 
   function readStorage(key) {
     try {
@@ -236,19 +254,28 @@
     return clamp((scrollY - start) / Math.max(1, end - start));
   }
 
-  function renderCapabilityOrbit(progress, nowSec) {
+  function renderCapabilityOrbit(progress) {
     const {
-      ringWrap, arcLeft, arcRight, dotLeft, dotRight,
+      incomingPath, singleDot, ringWrap, arcLeft, arcRight, dotLeft, dotRight,
       outgoingPath, centerLine1, centerLine2
     } = orbit;
     if (
-      !ringWrap || !arcLeft || !arcRight ||
+      !incomingPath || !singleDot || !ringWrap || !arcLeft || !arcRight ||
       !dotLeft || !dotRight || !outgoingPath || !centerLine1 || !centerLine2 ||
-      !orbitLengths.left || !orbitLengths.right ||
+      !orbitLengths.incoming || !orbitLengths.left || !orbitLengths.right ||
       orbitBadgeSlots.length !== 4
     ) return;
 
     const p = clamp(progress);
+
+    // 0 → 36%: single dot curves down the incoming line to top center.
+    const inProgress = clamp(p / .36);
+    incomingPath.setAttribute("stroke-dasharray", `${inProgress.toFixed(4)} 1`);
+    const inPoint = incomingPath.getPointAtLength(inProgress * orbitLengths.incoming);
+    singleDot.setAttribute("transform", `translate(${inPoint.x.toFixed(2)}, ${inPoint.y.toFixed(2)})`);
+    singleDot.setAttribute("opacity", clamp(p < .36 ? 1 : 1 - (p - .36) / .04).toFixed(3));
+
+    // 36% → 64%: dot splits, dashed ring expands, badges open to the corners, center text rises.
     const openRaw = clamp((p - .36) / .28);
     const openEased = easeOutExpo(openRaw);
     ringWrap.style.transform = `scale(${lerp(.42, 1, openEased).toFixed(4)})`;
@@ -259,12 +286,9 @@
       const { startAngle, endAngle } = orbitBadges[index];
       const angle = lerp(startAngle, endAngle, openEased) * Math.PI / 180;
       const radius = lerp(20.2, 49.4, openEased);
-      const bob = openRaw > .6 && p < .99 && !reducedMotion.matches
-        ? Math.sin(nowSec * 2 + index * 1.4) * 3
-        : 0;
       slot.style.left = `${(50 + Math.cos(angle) * radius).toFixed(3)}%`;
       slot.style.top = `${(50 + Math.sin(angle) * radius).toFixed(3)}%`;
-      slot.style.transform = `translate(-50%, calc(-50% + ${bob.toFixed(2)}px)) scale(${lerp(1.02, .94, openEased).toFixed(3)})`;
+      slot.style.transform = `translate(-50%, -50%) scale(${lerp(1.02, .94, openEased).toFixed(3)})`;
     });
 
     const line1Progress = easeOutExpo(clamp((p - .42) / .18));
@@ -274,45 +298,153 @@
     centerLine2.style.transform = `translateY(${lerp(108, 0, line2Progress).toFixed(2)}%)`;
     centerLine2.style.opacity = clamp(line2Progress * 1.5).toFixed(3);
 
+    // 36% → 90%: dual dots race down the left & right semicircle arcs.
     const arcProgress = clamp((p - .36) / .54);
+    const showArcs = p >= .36;
+    arcLeft.setAttribute("opacity", showArcs ? "1" : "0");
+    arcRight.setAttribute("opacity", showArcs ? "1" : "0");
+    arcLeft.setAttribute("stroke-dasharray", `${arcProgress.toFixed(4)} 1`);
+    arcRight.setAttribute("stroke-dasharray", `${arcProgress.toFixed(4)} 1`);
     const leftPoint = arcLeft.getPointAtLength(arcProgress * orbitLengths.left);
     const rightPoint = arcRight.getPointAtLength(arcProgress * orbitLengths.right);
     dotLeft.setAttribute("transform", `translate(${leftPoint.x.toFixed(2)}, ${leftPoint.y.toFixed(2)})`);
     dotRight.setAttribute("transform", `translate(${rightPoint.x.toFixed(2)}, ${rightPoint.y.toFixed(2)})`);
-    const dotsVisible = p >= .36 && arcProgress < .985;
+    const dotsVisible = showArcs && arcProgress < .985;
     dotLeft.setAttribute("opacity", dotsVisible ? "1" : "0");
     dotRight.setAttribute("opacity", dotsVisible ? "1" : "0");
 
+    // 88% → 100%: outgoing vertical line resumes below the orbit.
     const outgoingProgress = clamp((p - .88) / .12);
     outgoingPath.setAttribute("stroke-dasharray", `${outgoingProgress.toFixed(4)} 1`);
   }
 
-  function tickCapabilityOrbit(now) {
-    orbitCurrentProgress = lerp(orbitCurrentProgress, orbitTargetProgress, .14);
-    renderCapabilityOrbit(orbitCurrentProgress, now * .001);
-
-    const settling = Math.abs(orbitTargetProgress - orbitCurrentProgress) > .001;
-    const floating = orbitTargetProgress > .528 && orbitTargetProgress < .99;
-    if (settling || floating) {
-      orbitFrame = requestAnimationFrame(tickCapabilityOrbit);
-    } else {
-      orbitCurrentProgress = orbitTargetProgress;
-      renderCapabilityOrbit(orbitCurrentProgress, now * .001);
-      orbitFrame = 0;
-    }
+  function applyServiceState(activeIdx, p) {
+    if (!servicesRailFill || !servicesRailDot) return;
+    if (activeIdx > passedServiceIndex) passedServiceIndex = activeIdx;
+    serviceRows.forEach((row, i) => {
+      const isActive = i === activeIdx;
+      row.classList.toggle("is-active", isActive);
+      row.classList.toggle("is-passed", i <= passedServiceIndex);
+      const trigger = row.querySelector(".row-trigger");
+      if (!trigger) return;
+      if (isActive) trigger.setAttribute("aria-current", "true");
+      else trigger.removeAttribute("aria-current");
+    });
+    servicesRailFill.style.transform = `scaleY(${clamp(p).toFixed(4)})`;
+    servicesRailDot.style.top = `${(clamp(p) * 100).toFixed(2)}%`;
   }
 
-  function requestCapabilityOrbit(progress) {
-    orbitTargetProgress = clamp(progress);
+  function updateServicesRows() {
+    if (!servicesWrap || !serviceRows.length) return;
     if (reducedMotion.matches) {
-      if (orbitFrame) cancelAnimationFrame(orbitFrame);
-      orbitFrame = 0;
-      orbitCurrentProgress = orbitTargetProgress;
-      renderCapabilityOrbit(orbitCurrentProgress, performance.now() * .001);
+      applyServiceState(0, 0);
       return;
     }
-    if (!orbitFrame) orbitFrame = requestAnimationFrame(tickCapabilityOrbit);
+    const rect = servicesWrap.getBoundingClientRect();
+    const p = clamp((window.innerHeight * .56 - rect.top) / Math.max(1, rect.height));
+    const activeIdx = Math.min(serviceRows.length - 1, Math.floor(clamp(p, 0, .999) * serviceRows.length));
+    applyServiceState(activeIdx, p);
   }
+
+  function applyWhyState(activeIdx, p) {
+    if (!whyRailFill || !whyRailDot) return;
+    whyItems.forEach((item, i) => {
+      const isActive = i === activeIdx;
+      item.classList.toggle("is-active", isActive);
+      if (isActive) item.setAttribute("aria-current", "true");
+      else item.removeAttribute("aria-current");
+    });
+    whyRailFill.style.transform = `scaleY(${clamp(p).toFixed(4)})`;
+    whyRailDot.style.top = `${(clamp(p) * 100).toFixed(2)}%`;
+  }
+
+  function updateWhySpotlight() {
+    if (!whyWrap || !whyItems.length) return;
+    if (reducedMotion.matches) {
+      applyWhyState(0, 0);
+      return;
+    }
+    const rect = whyWrap.getBoundingClientRect();
+    const p = clamp((window.innerHeight * .58 - rect.top) / Math.max(1, rect.height));
+    const activeIdx = Math.min(whyItems.length - 1, Math.floor(clamp(p, 0, .999) * whyItems.length));
+    applyWhyState(activeIdx, p);
+  }
+
+  function rebuildHowPath() {
+    if (!howStage || !howSvg || !howTrackPath || !howLitPath || !howNodes.length) return;
+    const sr = howStage.getBoundingClientRect();
+    if (!sr.width || getComputedStyle(howSvg).display === "none") return;
+    howSvg.setAttribute("viewBox", `0 0 ${sr.width} ${sr.height}`);
+    const railX = 16;
+    const rightX = sr.width - 10;
+    const radius = 34;
+    const nr0 = howNodes[0].getBoundingClientRect();
+    const railY = nr0.top + nr0.height / 2 - sr.top;
+    const d = `M ${railX} -60 L ${railX} ${railY - radius} Q ${railX} ${railY} ${railX + radius} ${railY} L ${rightX - radius} ${railY} Q ${rightX} ${railY} ${rightX} ${railY + radius} L ${rightX} ${sr.height + 50}`;
+    howTrackPath.setAttribute("d", d);
+    howLitPath.setAttribute("d", d);
+    howTotalLen = howLitPath.getTotalLength();
+    const lead = (railY - radius) + 60 + (Math.PI * radius) / 2;
+    howNodeThresholds = howNodes.map((node) => {
+      const nr = node.getBoundingClientRect();
+      const cx = nr.left + nr.width / 2 - sr.left;
+      return clamp((lead + (cx - (railX + radius))) / howTotalLen, 0.05, 0.95);
+    });
+  }
+
+  function updateHowWeWork() {
+    if (!howStage || !howSvg || !howLitPath || !howTravelDot || !howCards.length) return;
+    const sr = howStage.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const compact = window.innerWidth <= 920;
+    const settled = reducedMotion.matches || compact;
+    const p = settled ? 1 : clamp((vh * .48 - sr.top) / (vh * .9));
+
+    if (!compact && getComputedStyle(howSvg).display !== "none" && howTotalLen > 1) {
+      howLitPath.setAttribute("stroke-dasharray", `${p.toFixed(4)} 1`);
+      const pt = howLitPath.getPointAtLength(p * howTotalLen);
+      howTravelDot.setAttribute("transform", `translate(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)})`);
+    }
+
+    const rootStyles = getComputedStyle(root);
+    const r0 = parseFloat(rootStyles.getPropertyValue("--card-r0"));
+    const g0 = parseFloat(rootStyles.getPropertyValue("--card-g0"));
+    const b0 = parseFloat(rootStyles.getPropertyValue("--card-b0"));
+    const r1 = parseFloat(rootStyles.getPropertyValue("--card-r1"));
+    const g1 = parseFloat(rootStyles.getPropertyValue("--card-g1"));
+    const b1 = parseFloat(rootStyles.getPropertyValue("--card-b1"));
+
+    howCards.forEach((card, i) => {
+      const hit = howNodeThresholds[i] ?? .82;
+      const localP = settled ? 1 : clamp((p - (hit - .04)) / .16);
+      card.style.transform = localP >= .999 ? "none" : `translateY(${lerp(73, 0, localP).toFixed(2)}px)`;
+      card.style.backgroundColor = `rgb(${Math.round(lerp(r0, r1, localP))}, ${Math.round(lerp(g0, g1, localP))}, ${Math.round(lerp(b0, b1, localP))})`;
+      card.querySelectorAll(".step-icon, .step-num, .step-title, .step-desc").forEach((el) => {
+        el.style.opacity = lerp(.27, 1, localP).toFixed(3);
+      });
+      howNodes[i]?.classList.toggle("is-reached", p >= hit);
+    });
+  }
+
+  serviceRows.forEach((row, i) => {
+    row.querySelector(".row-trigger")?.addEventListener("click", () => {
+      if (!servicesWrap) return;
+      const rect = servicesWrap.getBoundingClientRect();
+      const targetP = (i + .5) / serviceRows.length;
+      const targetY = window.scrollY + rect.top - (window.innerHeight * .56 - targetP * rect.height);
+      window.scrollTo({ top: targetY, behavior: reducedMotion.matches ? "auto" : "smooth" });
+    });
+  });
+
+  whyItems.forEach((item, i) => {
+    item.addEventListener("click", () => {
+      if (!whyWrap) return;
+      const rect = whyWrap.getBoundingClientRect();
+      const targetP = (i + .5) / whyItems.length;
+      const targetY = window.scrollY + rect.top - (window.innerHeight * .58 - targetP * rect.height);
+      window.scrollTo({ top: targetY, behavior: reducedMotion.matches ? "auto" : "smooth" });
+    });
+  });
 
   function updateScrollState() {
     scrollFrame = 0;
@@ -330,7 +462,15 @@
     updateWordSweep(scrollY);
 
     const orbitProgress = reducedMotion.matches ? 1 : getProgressIn(orbitSection, scrollY);
-    requestCapabilityOrbit(orbitProgress);
+    renderCapabilityOrbit(orbitProgress);
+    updateServicesRows();
+    updateWhySpotlight();
+    updateHowWeWork();
+  }
+
+  function handleResize() {
+    rebuildHowPath();
+    requestScrollUpdate();
   }
 
   function requestScrollUpdate() {
@@ -391,7 +531,7 @@
       });
     }, { threshold: 0.14 });
 
-    document.querySelectorAll(".statement__content, .capabilities__copy, .service-item, .why-point, .process-step, .contact-band__content")
+    document.querySelectorAll(".statement__content, .capabilities__copy, .contact-band__content")
       .forEach((element, index) => {
         element.classList.add("reveal");
         element.style.transitionDelay = `${Math.min(index % 4, 3) * 55}ms`;
@@ -399,10 +539,23 @@
       });
   }
 
+  rebuildHowPath();
   window.addEventListener("scroll", requestScrollUpdate, { passive: true });
-  window.addEventListener("resize", requestScrollUpdate, { passive: true });
-  window.addEventListener("load", requestScrollUpdate, { once: true });
-  reducedMotion.addEventListener?.("change", requestScrollUpdate);
+  window.addEventListener("resize", handleResize, { passive: true });
+  window.addEventListener("load", () => {
+    rebuildHowPath();
+    requestScrollUpdate();
+  }, { once: true });
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(() => {
+      rebuildHowPath();
+      requestScrollUpdate();
+    });
+  }
+  reducedMotion.addEventListener?.("change", () => {
+    rebuildHowPath();
+    requestScrollUpdate();
+  });
   if (reducedMotion.matches) cancelAnimationFrame(introFrame);
   requestScrollUpdate();
 })();
