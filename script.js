@@ -2,6 +2,7 @@
   const root = document.documentElement;
   const body = document.body;
   const preloader = document.querySelector(".preloader");
+  const progressBar = document.querySelector(".top-progress span");
   const scrollButton = document.querySelector(".scroll-top");
   const scrollCircle = document.querySelector(".scroll-top__progress");
   const statement = document.querySelector("#about");
@@ -14,18 +15,26 @@
   const capabilitiesCopy = document.querySelector(".capabilities__copy");
   const orbitSection = document.querySelector("#capabilities");
   const orbit = {
+    incomingPath: document.querySelector("#incomingPath"),
     ringWrap: document.querySelector("#orbitRingWrap"),
     arcLeft: document.querySelector("#arcLeft"),
     arcRight: document.querySelector("#arcRight"),
+    outgoingPath: document.querySelector("#outgoingPath"),
     centerLine1: document.querySelector("#centerLine1"),
     centerLine2: document.querySelector("#centerLine2")
   };
   const orbitBadgeSlots = [...document.querySelectorAll(".orbit-badge-slot")];
   const servicesWrap = document.querySelector("#servicesWrap");
+  const servicesRailFill = document.querySelector("#servicesRailFill");
   const serviceRows = [...document.querySelectorAll("#servicesWrap .tech-row")];
   const whyWrap = document.querySelector("#whyWrap");
+  const whyRailFill = document.querySelector("#whyRailFill");
   const whyItems = [...document.querySelectorAll(".spotlight-item")];
   const howStage = document.querySelector("#howStage");
+  const howSvg = document.querySelector("#frameworkSvg");
+  const howTrackPath = document.querySelector("#trackPath");
+  const howLitPath = document.querySelector("#litPath");
+  const howNodes = [...document.querySelectorAll(".node-outer")];
   const howCards = [...document.querySelectorAll(".step-card")];
   const orbitBadges = [
     { startAngle: -90, endAngle: -135 },
@@ -43,6 +52,9 @@
   const easeOutExpo = (amount) => amount === 1 ? 1 : 1 - Math.pow(2, -10 * amount);
   let scrollFrame = 0;
   let introFrame = 0;
+  let passedServiceIndex = 0;
+  let howTotalLen = 1;
+  let howNodeThresholds = [0.22, 0.42, 0.62, 0.82];
 
   function readStorage(key) {
     try {
@@ -232,14 +244,21 @@
   }
 
   function renderCapabilityOrbit(progress) {
-    const { ringWrap, arcLeft, arcRight, centerLine1, centerLine2 } = orbit;
+    const {
+      incomingPath, ringWrap, arcLeft, arcRight,
+      outgoingPath, centerLine1, centerLine2
+    } = orbit;
     if (
-      !ringWrap || !arcLeft || !arcRight ||
-      !centerLine1 || !centerLine2 ||
+      !incomingPath || !ringWrap || !arcLeft || !arcRight ||
+      !outgoingPath || !centerLine1 || !centerLine2 ||
       orbitBadgeSlots.length !== 4
     ) return;
 
     const p = clamp(progress);
+
+    // 0 → 36%: the incoming line curves down to top center.
+    const inProgress = clamp(p / .36);
+    incomingPath.setAttribute("stroke-dasharray", `${inProgress.toFixed(4)} 1`);
 
     // 36% → 64%: dashed ring expands, badges open to the corners, center text rises.
     const openRaw = clamp((p - .36) / .28);
@@ -271,59 +290,95 @@
     arcRight.setAttribute("opacity", showArcs ? "1" : "0");
     arcLeft.setAttribute("stroke-dasharray", `${arcProgress.toFixed(4)} 1`);
     arcRight.setAttribute("stroke-dasharray", `${arcProgress.toFixed(4)} 1`);
+
+    // 88% → 100%: outgoing vertical line resumes below the orbit.
+    const outgoingProgress = clamp((p - .88) / .12);
+    outgoingPath.setAttribute("stroke-dasharray", `${outgoingProgress.toFixed(4)} 1`);
   }
 
-  function applyServiceState(activeIdx) {
+  function applyServiceState(activeIdx, p) {
+    if (!servicesRailFill) return;
+    if (activeIdx > passedServiceIndex) passedServiceIndex = activeIdx;
     serviceRows.forEach((row, i) => {
       const isActive = i === activeIdx;
       row.classList.toggle("is-active", isActive);
+      row.classList.toggle("is-passed", i <= passedServiceIndex);
       const trigger = row.querySelector(".row-trigger");
       if (!trigger) return;
       if (isActive) trigger.setAttribute("aria-current", "true");
       else trigger.removeAttribute("aria-current");
     });
+    servicesRailFill.style.transform = `scaleY(${clamp(p).toFixed(4)})`;
   }
 
   function updateServicesRows() {
     if (!servicesWrap || !serviceRows.length) return;
     if (reducedMotion.matches) {
-      applyServiceState(0);
+      applyServiceState(0, 0);
       return;
     }
     const rect = servicesWrap.getBoundingClientRect();
     const p = clamp((window.innerHeight * .56 - rect.top) / Math.max(1, rect.height));
     const activeIdx = Math.min(serviceRows.length - 1, Math.floor(clamp(p, 0, .999) * serviceRows.length));
-    applyServiceState(activeIdx);
+    applyServiceState(activeIdx, p);
   }
 
-  function applyWhyState(activeIdx) {
+  function applyWhyState(activeIdx, p) {
+    if (!whyRailFill) return;
     whyItems.forEach((item, i) => {
       const isActive = i === activeIdx;
       item.classList.toggle("is-active", isActive);
       if (isActive) item.setAttribute("aria-current", "true");
       else item.removeAttribute("aria-current");
     });
+    whyRailFill.style.transform = `scaleY(${clamp(p).toFixed(4)})`;
   }
 
   function updateWhySpotlight() {
     if (!whyWrap || !whyItems.length) return;
     if (reducedMotion.matches) {
-      applyWhyState(0);
+      applyWhyState(0, 0);
       return;
     }
     const rect = whyWrap.getBoundingClientRect();
     const p = clamp((window.innerHeight * .58 - rect.top) / Math.max(1, rect.height));
     const activeIdx = Math.min(whyItems.length - 1, Math.floor(clamp(p, 0, .999) * whyItems.length));
-    applyWhyState(activeIdx);
+    applyWhyState(activeIdx, p);
+  }
+
+  function rebuildHowPath() {
+    if (!howStage || !howSvg || !howTrackPath || !howLitPath || !howNodes.length) return;
+    const sr = howStage.getBoundingClientRect();
+    if (!sr.width || getComputedStyle(howSvg).display === "none") return;
+    howSvg.setAttribute("viewBox", `0 0 ${sr.width} ${sr.height}`);
+    const railX = 16;
+    const rightX = sr.width - 10;
+    const radius = 34;
+    const nr0 = howNodes[0].getBoundingClientRect();
+    const railY = nr0.top + nr0.height / 2 - sr.top;
+    const d = `M ${railX} -60 L ${railX} ${railY - radius} Q ${railX} ${railY} ${railX + radius} ${railY} L ${rightX - radius} ${railY} Q ${rightX} ${railY} ${rightX} ${railY + radius} L ${rightX} ${sr.height + 50}`;
+    howTrackPath.setAttribute("d", d);
+    howLitPath.setAttribute("d", d);
+    howTotalLen = howLitPath.getTotalLength();
+    const lead = (railY - radius) + 60 + (Math.PI * radius) / 2;
+    howNodeThresholds = howNodes.map((node) => {
+      const nr = node.getBoundingClientRect();
+      const cx = nr.left + nr.width / 2 - sr.left;
+      return clamp((lead + (cx - (railX + radius))) / howTotalLen, 0.05, 0.95);
+    });
   }
 
   function updateHowWeWork() {
-    if (!howStage || !howCards.length) return;
+    if (!howStage || !howSvg || !howLitPath || !howCards.length) return;
     const sr = howStage.getBoundingClientRect();
     const vh = window.innerHeight;
     const compact = window.innerWidth <= 920;
     const settled = reducedMotion.matches || compact;
     const p = settled ? 1 : clamp((vh * .48 - sr.top) / (vh * .9));
+
+    if (!compact && getComputedStyle(howSvg).display !== "none" && howTotalLen > 1) {
+      howLitPath.setAttribute("stroke-dasharray", `${p.toFixed(4)} 1`);
+    }
 
     const rootStyles = getComputedStyle(root);
     const r0 = parseFloat(rootStyles.getPropertyValue("--card-r0"));
@@ -334,13 +389,14 @@
     const b1 = parseFloat(rootStyles.getPropertyValue("--card-b1"));
 
     howCards.forEach((card, i) => {
-      const hit = .22 + (i * .6) / Math.max(1, howCards.length - 1);
+      const hit = howNodeThresholds[i] ?? .82;
       const localP = settled ? 1 : clamp((p - (hit - .04)) / .16);
       card.style.transform = localP >= .999 ? "none" : `translateY(${lerp(73, 0, localP).toFixed(2)}px)`;
       card.style.backgroundColor = `rgb(${Math.round(lerp(r0, r1, localP))}, ${Math.round(lerp(g0, g1, localP))}, ${Math.round(lerp(b0, b1, localP))})`;
       card.querySelectorAll(".step-icon, .step-num, .step-title, .step-desc").forEach((el) => {
         el.style.opacity = lerp(.27, 1, localP).toFixed(3);
       });
+      howNodes[i]?.classList.toggle("is-reached", p >= hit);
     });
   }
 
@@ -369,6 +425,7 @@
     const scrollY = window.scrollY;
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
     const pageProgress = scrollable > 0 ? clamp(scrollY / scrollable) : 0;
+    root.style.setProperty("--scroll-progress", String(pageProgress));
     document.querySelector(".site-header")?.classList.toggle("is-scrolled", scrollY > 80);
     scrollButton?.classList.toggle("is-visible", scrollY > 420);
     scrollCircle?.style.setProperty("stroke-dashoffset", String(125.66 * (1 - pageProgress)));
@@ -386,6 +443,7 @@
   }
 
   function handleResize() {
+    rebuildHowPath();
     requestScrollUpdate();
   }
 
@@ -455,11 +513,23 @@
       });
   }
 
+  rebuildHowPath();
   window.addEventListener("scroll", requestScrollUpdate, { passive: true });
   window.addEventListener("resize", handleResize, { passive: true });
-  window.addEventListener("load", requestScrollUpdate, { once: true });
-  if (document.fonts?.ready) document.fonts.ready.then(requestScrollUpdate);
-  reducedMotion.addEventListener?.("change", requestScrollUpdate);
+  window.addEventListener("load", () => {
+    rebuildHowPath();
+    requestScrollUpdate();
+  }, { once: true });
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(() => {
+      rebuildHowPath();
+      requestScrollUpdate();
+    });
+  }
+  reducedMotion.addEventListener?.("change", () => {
+    rebuildHowPath();
+    requestScrollUpdate();
+  });
   if (reducedMotion.matches) cancelAnimationFrame(introFrame);
   requestScrollUpdate();
 })();
