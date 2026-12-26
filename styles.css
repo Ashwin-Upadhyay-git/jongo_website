@@ -820,18 +820,6 @@ h2.tech-title {
   transform-origin: 50% 0%;
   transform: scaleY(0);
 }
-.left-rail-dot {
-  position: absolute;
-  left: 50%;
-  top: 0%;
-  width: 11px;
-  height: 11px;
-  border-radius: 999px;
-  background: var(--accent-glow);
-  transform: translate(-50%, -50%);
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent-glow) 28%, transparent),
-    0 0 18px 4px color-mix(in srgb, var(--accent-glow) 45%, transparent);
-}
 .tech-list { list-style: none; margin: 0; padding: 0; }
 .tech-row {
   position: relative;
@@ -1046,18 +1034,6 @@ h2.tech-title {
   background: var(--accent);
   transform-origin: 50% 0%;
   transform: scaleY(0);
-}
-.spotlight-dot {
-  position: absolute;
-  left: 50%;
-  top: 0%;
-  width: 11px;
-  height: 11px;
-  border-radius: 999px;
-  background: var(--accent-glow);
-  transform: translate(-50%, -50%);
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent-glow) 30%, transparent),
-    0 0 18px 4px color-mix(in srgb, var(--accent-glow) 48%, transparent);
 }
 .spotlight-list { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .spotlight-item {
@@ -1549,10 +1525,5 @@ h2.tech-title {
 .thread__track, .thread__line { fill: none; stroke-linecap: round; }
 .thread__track { stroke: var(--line); stroke-width: 1; }
 .thread__line { stroke: var(--orange); stroke-width: 2.5; }
-.thread__node { fill: var(--page); stroke: var(--line); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; transition: fill 200ms ease, stroke 200ms ease, transform 280ms var(--ease-out); }
-.thread__node.is-live { fill: var(--orange); stroke: var(--orange); transform: scale(1.25); }
 .thread__head { fill: var(--orange); stroke: color-mix(in srgb, var(--orange) 28%, transparent); stroke-width: 10; }
-
-.thread-ready .contact-band { transition: box-shadow 400ms ease; }
-.thread-ready .contact-band.is-live { box-shadow: 0 0 0 2px var(--orange); }
 .thread-ready .outgoing-svg { visibility: hidden; }

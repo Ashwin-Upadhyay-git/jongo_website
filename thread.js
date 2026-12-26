@@ -31,15 +31,13 @@
   // Dashes restart on every sub-path, so each side of the orbit is its own path.
   const lines = [create("path", "thread__line"), create("path", "thread__line")];
   const route = create("path", "thread__route"); // unpainted, used for measuring
-  const nodes = create("g", "thread__nodes");
   const head = create("circle", "thread__head");
   head.setAttribute("r", "6");
-  svg.append(track, route, ...lines, nodes, head);
+  svg.append(track, route, ...lines, head);
   main.append(svg);
   main.classList.add("thread-ready");
 
   let keys = [];  // [{ at: scroll position in main, length: drawn length }]
-  let stops = []; // [{ element, node, length }]
   let total = 0;
   let split = 0; // drawn length at which the line enters the orbit
   let frame = 0;
@@ -69,21 +67,9 @@
     const ringTop = ring.top - origin.top + (ring.height * 2) / 396;
     const exitY = Math.max(stub.bottom - origin.top + CORNER, box(services).y + 36);
     const points = [{ x: gutter, y: shell.y }];
-    const targets = [];
-    const stop = (element, x, y) => {
-      points.push({ x, y });
-      targets.push({ element, x, y });
-    };
-    const downGutter = (selector, anchor) => {
-      main.querySelectorAll(selector).forEach((element) => {
-        const at = box(anchor ? element.querySelector(anchor) : element);
-        stop(element, gutter, at.y + at.height / 2);
-      });
-    };
-
-    downGutter("#about .statement__content", ".eyebrow");
-    points.push({ x: gutter, y: entryY }, { x: orbitX, y: entryY });
-    stop(capabilities, orbitX, ringTop);
+    const aboutCopy = box(about.querySelector(".statement__content .eyebrow"));
+    points.push({ x: gutter, y: aboutCopy.y + aboutCopy.height / 2 });
+    points.push({ x: gutter, y: entryY }, { x: orbitX, y: entryY }, { x: orbitX, y: ringTop });
     // The orbit carries the journey from here; the line resumes at its stub.
     points.push(
       { x: orbitX, y: stub.top - origin.top, jump: true },
@@ -91,13 +77,12 @@
       { x: gutter, y: exitY },
     );
     // Sections 03–05 draw their own detailed rails, so the page-level thread
-    // stays in the outer gutter and hands off at the contact panel.
+    // stays in the outer gutter and runs directly into the contact panel.
     const end = box(contact);
     const turnY = end.y - 34;
     const endX = end.x + 28;
-    points.push({ x: gutter, y: turnY }, { x: endX, y: turnY });
-    stop(contact, endX, end.y);
-    return { points, targets };
+    points.push({ x: gutter, y: turnY }, { x: endX, y: turnY }, { x: endX, y: end.y });
+    return points;
   }
 
   function towards(from, to, distance) {
@@ -107,14 +92,13 @@
   }
 
   function build() {
-    const { points, targets } = plan();
+    const points = plan();
     svg.setAttribute("width", main.clientWidth);
     svg.setAttribute("height", main.offsetHeight);
 
     let d = `M${points[0].x} ${points[0].y}`;
     let at = points[0].y;
     keys = [{ at, length: 0 }];
-    const lengthAt = new Map();
     let splitAt = 0;
 
     for (let i = 1; i < points.length; i += 1) {
@@ -147,7 +131,6 @@
       const dy = Math.abs(point.y - previous.y);
       at = dy < 1 ? at + dx * SIDEWAYS_SCROLL : Math.max(point.y, at + dy * 0.4);
       keys.push({ at, length });
-      lengthAt.set(`${point.x},${point.y}`, length);
     }
 
     total = route.getTotalLength();
@@ -156,17 +139,6 @@
     lines[1].setAttribute("d", d.slice(splitAt));
     [split, total - split].forEach((length, index) => {
       lines[index].style.strokeDasharray = `${length} ${length}`;
-    });
-
-    stops.forEach(({ element }) => element.classList.remove("is-live"));
-    nodes.replaceChildren();
-    stops = targets.map(({ element, x, y }) => {
-      const node = create("circle", "thread__node");
-      node.setAttribute("cx", x);
-      node.setAttribute("cy", y);
-      node.setAttribute("r", "5");
-      nodes.append(node);
-      return { element, node, length: lengthAt.get(`${x},${y}`) };
     });
     render();
   }
@@ -201,12 +173,7 @@
     const point = route.getPointAtLength(drawn);
     head.setAttribute("cx", point.x);
     head.setAttribute("cy", point.y);
-    head.style.opacity = !reducedMotion.matches && drawn > 0 && drawn < total - 1 ? "1" : "0";
-    stops.forEach(({ element, node, length }) => {
-      const live = drawn >= length - 1;
-      element.classList.toggle("is-live", live);
-      node.classList.toggle("is-live", live);
-    });
+    head.style.opacity = drawn > 0 ? "1" : "0";
   }
 
   const requestRender = () => {

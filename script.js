@@ -16,35 +16,24 @@
   const orbitSection = document.querySelector("#capabilities");
   const orbit = {
     incomingPath: document.querySelector("#incomingPath"),
-    singleDot: document.querySelector("#singleDot"),
     ringWrap: document.querySelector("#orbitRingWrap"),
     arcLeft: document.querySelector("#arcLeft"),
     arcRight: document.querySelector("#arcRight"),
-    dotLeft: document.querySelector("#dotLeft"),
-    dotRight: document.querySelector("#dotRight"),
     outgoingPath: document.querySelector("#outgoingPath"),
     centerLine1: document.querySelector("#centerLine1"),
     centerLine2: document.querySelector("#centerLine2")
   };
   const orbitBadgeSlots = [...document.querySelectorAll(".orbit-badge-slot")];
-  const orbitLengths = {
-    incoming: orbit.incomingPath?.getTotalLength() ?? 0,
-    left: orbit.arcLeft?.getTotalLength() ?? 0,
-    right: orbit.arcRight?.getTotalLength() ?? 0
-  };
   const servicesWrap = document.querySelector("#servicesWrap");
   const servicesRailFill = document.querySelector("#servicesRailFill");
-  const servicesRailDot = document.querySelector("#servicesRailDot");
   const serviceRows = [...document.querySelectorAll("#servicesWrap .tech-row")];
   const whyWrap = document.querySelector("#whyWrap");
   const whyRailFill = document.querySelector("#whyRailFill");
-  const whyRailDot = document.querySelector("#whyRailDot");
   const whyItems = [...document.querySelectorAll(".spotlight-item")];
   const howStage = document.querySelector("#howStage");
   const howSvg = document.querySelector("#frameworkSvg");
   const howTrackPath = document.querySelector("#trackPath");
   const howLitPath = document.querySelector("#litPath");
-  const howTravelDot = document.querySelector("#travelDot");
   const howNodes = [...document.querySelectorAll(".node-outer")];
   const howCards = [...document.querySelectorAll(".step-card")];
   const orbitBadges = [
@@ -256,26 +245,22 @@
 
   function renderCapabilityOrbit(progress) {
     const {
-      incomingPath, singleDot, ringWrap, arcLeft, arcRight, dotLeft, dotRight,
+      incomingPath, ringWrap, arcLeft, arcRight,
       outgoingPath, centerLine1, centerLine2
     } = orbit;
     if (
-      !incomingPath || !singleDot || !ringWrap || !arcLeft || !arcRight ||
-      !dotLeft || !dotRight || !outgoingPath || !centerLine1 || !centerLine2 ||
-      !orbitLengths.incoming || !orbitLengths.left || !orbitLengths.right ||
+      !incomingPath || !ringWrap || !arcLeft || !arcRight ||
+      !outgoingPath || !centerLine1 || !centerLine2 ||
       orbitBadgeSlots.length !== 4
     ) return;
 
     const p = clamp(progress);
 
-    // 0 → 36%: single dot curves down the incoming line to top center.
+    // 0 → 36%: the incoming line curves down to top center.
     const inProgress = clamp(p / .36);
     incomingPath.setAttribute("stroke-dasharray", `${inProgress.toFixed(4)} 1`);
-    const inPoint = incomingPath.getPointAtLength(inProgress * orbitLengths.incoming);
-    singleDot.setAttribute("transform", `translate(${inPoint.x.toFixed(2)}, ${inPoint.y.toFixed(2)})`);
-    singleDot.setAttribute("opacity", clamp(p < .36 ? 1 : 1 - (p - .36) / .04).toFixed(3));
 
-    // 36% → 64%: dot splits, dashed ring expands, badges open to the corners, center text rises.
+    // 36% → 64%: dashed ring expands, badges open to the corners, center text rises.
     const openRaw = clamp((p - .36) / .28);
     const openEased = easeOutExpo(openRaw);
     ringWrap.style.transform = `scale(${lerp(.42, 1, openEased).toFixed(4)})`;
@@ -298,20 +283,13 @@
     centerLine2.style.transform = `translateY(${lerp(108, 0, line2Progress).toFixed(2)}%)`;
     centerLine2.style.opacity = clamp(line2Progress * 1.5).toFixed(3);
 
-    // 36% → 90%: dual dots race down the left & right semicircle arcs.
+    // 36% → 90%: the left and right semicircle arcs draw themselves.
     const arcProgress = clamp((p - .36) / .54);
     const showArcs = p >= .36;
     arcLeft.setAttribute("opacity", showArcs ? "1" : "0");
     arcRight.setAttribute("opacity", showArcs ? "1" : "0");
     arcLeft.setAttribute("stroke-dasharray", `${arcProgress.toFixed(4)} 1`);
     arcRight.setAttribute("stroke-dasharray", `${arcProgress.toFixed(4)} 1`);
-    const leftPoint = arcLeft.getPointAtLength(arcProgress * orbitLengths.left);
-    const rightPoint = arcRight.getPointAtLength(arcProgress * orbitLengths.right);
-    dotLeft.setAttribute("transform", `translate(${leftPoint.x.toFixed(2)}, ${leftPoint.y.toFixed(2)})`);
-    dotRight.setAttribute("transform", `translate(${rightPoint.x.toFixed(2)}, ${rightPoint.y.toFixed(2)})`);
-    const dotsVisible = showArcs && arcProgress < .985;
-    dotLeft.setAttribute("opacity", dotsVisible ? "1" : "0");
-    dotRight.setAttribute("opacity", dotsVisible ? "1" : "0");
 
     // 88% → 100%: outgoing vertical line resumes below the orbit.
     const outgoingProgress = clamp((p - .88) / .12);
@@ -319,7 +297,7 @@
   }
 
   function applyServiceState(activeIdx, p) {
-    if (!servicesRailFill || !servicesRailDot) return;
+    if (!servicesRailFill) return;
     if (activeIdx > passedServiceIndex) passedServiceIndex = activeIdx;
     serviceRows.forEach((row, i) => {
       const isActive = i === activeIdx;
@@ -331,7 +309,6 @@
       else trigger.removeAttribute("aria-current");
     });
     servicesRailFill.style.transform = `scaleY(${clamp(p).toFixed(4)})`;
-    servicesRailDot.style.top = `${(clamp(p) * 100).toFixed(2)}%`;
   }
 
   function updateServicesRows() {
@@ -347,7 +324,7 @@
   }
 
   function applyWhyState(activeIdx, p) {
-    if (!whyRailFill || !whyRailDot) return;
+    if (!whyRailFill) return;
     whyItems.forEach((item, i) => {
       const isActive = i === activeIdx;
       item.classList.toggle("is-active", isActive);
@@ -355,7 +332,6 @@
       else item.removeAttribute("aria-current");
     });
     whyRailFill.style.transform = `scaleY(${clamp(p).toFixed(4)})`;
-    whyRailDot.style.top = `${(clamp(p) * 100).toFixed(2)}%`;
   }
 
   function updateWhySpotlight() {
@@ -393,7 +369,7 @@
   }
 
   function updateHowWeWork() {
-    if (!howStage || !howSvg || !howLitPath || !howTravelDot || !howCards.length) return;
+    if (!howStage || !howSvg || !howLitPath || !howCards.length) return;
     const sr = howStage.getBoundingClientRect();
     const vh = window.innerHeight;
     const compact = window.innerWidth <= 920;
@@ -402,8 +378,6 @@
 
     if (!compact && getComputedStyle(howSvg).display !== "none" && howTotalLen > 1) {
       howLitPath.setAttribute("stroke-dasharray", `${p.toFixed(4)} 1`);
-      const pt = howLitPath.getPointAtLength(p * howTotalLen);
-      howTravelDot.setAttribute("transform", `translate(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)})`);
     }
 
     const rootStyles = getComputedStyle(root);
