@@ -1,8 +1,8 @@
 /*
- * Scroll thread: an orange line that runs into the top of the capability
- * orbit and leaves from underneath. It draws itself as the visitor scrolls and "activates" each stop when its tip arrives. Scrolling back up reverses it.
- * The route is measured from the live layout, so it follows resizes,
- * font loading and opening/closing service panels.
+ * Scroll thread: an orange line that frames the page, running into the top of
+ * the capability orbit, leaving from underneath, and following the outer gutter
+ * to the contact panel. Sections 03–05 keep their own internal scroll rails.
+ * The route is measured from the live layout, so it follows resizes and fonts.
  */
 (() => {
   const main = document.querySelector("#main");
@@ -13,8 +13,7 @@
   const capabilities = document.querySelector("#capabilities");
   const orbitScene = document.querySelector(".orbit-scene");
   const orbitArcs = document.querySelector(".orbit-arcs-svg");
-  const steps = [...document.querySelectorAll(".process-step")];
-  if (!main || !about || !contact || !steps.length || !orbitStub || !services || !capabilities || !orbitScene || !orbitArcs || !("ResizeObserver" in window)) return;
+  if (!main || !about || !contact || !orbitStub || !services || !capabilities || !orbitScene || !orbitArcs || !("ResizeObserver" in window)) return;
 
   const TIP_AT = 0.65;          // the tip sits this far down the viewport
   const SIDEWAYS_SCROLL = 0.45; // px of scroll per px of horizontal line
@@ -91,27 +90,12 @@
       { x: orbitX, y: exitY },
       { x: gutter, y: exitY },
     );
-    downGutter(".service-item", "summary");
-    downGutter(".why-point");
-
-    const boxes = steps.map(box);
-    const oneRow = boxes.every((step) => step.y === boxes[0].y);
+    // Sections 03–05 draw their own detailed rails, so the page-level thread
+    // stays in the outer gutter and hands off at the contact panel.
     const end = box(contact);
     const turnY = end.y - 34;
-    let lastX = gutter;
-
-    if (oneRow) {
-      const rowY = boxes[0].y - 20;
-      points.push({ x: gutter, y: rowY });
-      steps.forEach((step, index) => stop(step, boxes[index].x + 5, rowY));
-      lastX = shell.x + shell.width + Math.min(32, shell.x / 2);
-      points.push({ x: lastX, y: rowY });
-    } else {
-      steps.forEach((step, index) => stop(step, gutter, boxes[index].y + 6));
-    }
-
-    const endX = oneRow ? end.x + end.width / 2 : end.x + 28;
-    points.push({ x: lastX, y: turnY }, { x: endX, y: turnY });
+    const endX = end.x + 28;
+    points.push({ x: gutter, y: turnY }, { x: endX, y: turnY });
     stop(contact, endX, end.y);
     return { points, targets };
   }
