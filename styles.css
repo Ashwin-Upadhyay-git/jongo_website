@@ -1159,3 +1159,25 @@ body.intro-complete .hero-preview--agents { animation-delay: 460ms; }
   body.is-typewriting-hero .hero-title__accent-copy,
   .hero-title__line--accent .hero-title__accent-copy { opacity: 1; transform: none; animation: none; }
 }
+
+/* Scroll thread (thread.js). Add data-thread="gradient" to <html> for the gradient version. */
+#main { position: relative; }
+.thread { position: absolute; z-index: 2; top: 0; left: 0; overflow: visible; pointer-events: none; }
+.thread__track, .thread__line { fill: none; stroke-linecap: round; }
+.thread__track { stroke: var(--line); stroke-width: 1; }
+.thread__line { stroke: var(--orange); stroke-width: 2.5; }
+[data-thread="gradient"] .thread__line { stroke: url(#thread-gradient); }
+.thread__node { fill: var(--page); stroke: var(--line); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; transition: fill 200ms ease, stroke 200ms ease, transform 280ms var(--ease-out); }
+.thread__node.is-live { fill: var(--orange); stroke: var(--orange); transform: scale(1.25); }
+.thread__head { fill: var(--orange); stroke: color-mix(in srgb, var(--orange) 28%, transparent); stroke-width: 10; }
+
+.thread-ready .process-step__line { display: none; }
+.thread-ready .process-step__number { color: var(--muted); transition: color 240ms ease; }
+.thread-ready .process-step h3 { color: var(--muted); transition: color 240ms ease; }
+.thread-ready .process-step.is-live :is(.process-step__number, h3) { color: var(--ink); }
+.thread-ready :is(.service-item, .why-point) { background-image: linear-gradient(var(--orange), var(--orange)); background-repeat: no-repeat; background-position: left bottom; background-size: 0 2px; }
+.thread-ready :is(.service-item, .why-point).is-live { background-size: 100% 2px; }
+.thread-ready .service-item { transition: opacity 620ms var(--ease-out), transform 620ms var(--ease-out), background-size 500ms var(--ease-out); }
+.thread-ready .why-point { transition: opacity 620ms var(--ease-out), transform 620ms var(--ease-out), background-size 500ms var(--ease-out); }
+.thread-ready .contact-band { transition: box-shadow 400ms ease; }
+.thread-ready .contact-band.is-live { box-shadow: 0 0 0 2px var(--orange); }
