@@ -1160,13 +1160,13 @@ body.intro-complete .hero-preview--agents { animation-delay: 460ms; }
   .hero-title__line--accent .hero-title__accent-copy { opacity: 1; transform: none; animation: none; }
 }
 
-/* Scroll thread (thread.js). Add data-thread="gradient" to <html> for the gradient version. */
+/* Scroll thread (thread.js). */
 #main { position: relative; }
 .thread { position: absolute; z-index: 2; top: 0; left: 0; overflow: visible; pointer-events: none; }
+.thread__route { fill: none; stroke: none; }
 .thread__track, .thread__line { fill: none; stroke-linecap: round; }
 .thread__track { stroke: var(--line); stroke-width: 1; }
 .thread__line { stroke: var(--orange); stroke-width: 2.5; }
-[data-thread="gradient"] .thread__line { stroke: url(#thread-gradient); }
 .thread__node { fill: var(--page); stroke: var(--line); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; transition: fill 200ms ease, stroke 200ms ease, transform 280ms var(--ease-out); }
 .thread__node.is-live { fill: var(--orange); stroke: var(--orange); transform: scale(1.25); }
 .thread__head { fill: var(--orange); stroke: color-mix(in srgb, var(--orange) 28%, transparent); stroke-width: 10; }
@@ -1181,3 +1181,4 @@ body.intro-complete .hero-preview--agents { animation-delay: 460ms; }
 .thread-ready .why-point { transition: opacity 620ms var(--ease-out), transform 620ms var(--ease-out), background-size 500ms var(--ease-out); }
 .thread-ready .contact-band { transition: box-shadow 400ms ease; }
 .thread-ready .contact-band.is-live { box-shadow: 0 0 0 2px var(--orange); }
+.thread-ready .outgoing-svg { visibility: hidden; }

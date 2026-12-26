@@ -1,6 +1,6 @@
 /*
- * Scroll thread: an orange line that draws itself as the visitor scrolls and
- * "activates" each stop when its tip arrives. Scrolling back up reverses it.
+ * Scroll thread: an orange line that runs into the top of the capability
+ * orbit and leaves from underneath. It draws itself as the visitor scrolls and "activates" each stop when its tip arrives. Scrolling back up reverses it.
  * The route is measured from the live layout, so it follows resizes,
  * font loading and opening/closing service panels.
  */
@@ -8,8 +8,13 @@
   const main = document.querySelector("#main");
   const about = document.querySelector("#about");
   const contact = document.querySelector("#contact");
+  const orbitStub = document.querySelector(".outgoing-svg");
+  const services = document.querySelector("#services");
+  const capabilities = document.querySelector("#capabilities");
+  const orbitScene = document.querySelector(".orbit-scene");
+  const orbitArcs = document.querySelector(".orbit-arcs-svg");
   const steps = [...document.querySelectorAll(".process-step")];
-  if (!main || !about || !contact || !steps.length || !("ResizeObserver" in window)) return;
+  if (!main || !about || !contact || !steps.length || !orbitStub || !services || !capabilities || !orbitScene || !orbitArcs || !("ResizeObserver" in window)) return;
 
   const TIP_AT = 0.65;          // the tip sits this far down the viewport
   const SIDEWAYS_SCROLL = 0.45; // px of scroll per px of horizontal line
@@ -23,21 +28,21 @@
   };
   const svg = create("svg", "thread");
   svg.setAttribute("aria-hidden", "true");
-  svg.innerHTML = `<defs><linearGradient id="thread-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1200" spreadMethod="reflect">
-    <stop offset="0" style="stop-color: var(--orange)"/><stop offset=".5" style="stop-color: var(--amber)"/><stop offset="1" style="stop-color: var(--coral)"/>
-  </linearGradient></defs>`;
   const track = create("path", "thread__track");
-  const line = create("path", "thread__line");
+  // Dashes restart on every sub-path, so each side of the orbit is its own path.
+  const lines = [create("path", "thread__line"), create("path", "thread__line")];
+  const route = create("path", "thread__route"); // unpainted, used for measuring
   const nodes = create("g", "thread__nodes");
   const head = create("circle", "thread__head");
   head.setAttribute("r", "6");
-  svg.append(track, line, nodes, head);
+  svg.append(track, route, ...lines, nodes, head);
   main.append(svg);
   main.classList.add("thread-ready");
 
   let keys = [];  // [{ at: scroll position in main, length: drawn length }]
   let stops = []; // [{ element, node, length }]
   let total = 0;
+  let split = 0; // drawn length at which the line enters the orbit
   let frame = 0;
 
   // offsetTop/Left ignore CSS transforms, so reveal animations don't skew this.
@@ -54,6 +59,16 @@
   function plan() {
     const shell = box(about);
     const gutter = Math.max(10, shell.x - 32);
+    const origin = main.getBoundingClientRect();
+    const ring = orbitArcs.getBoundingClientRect();
+    const stub = orbitStub.getBoundingClientRect();
+    const scene = box(orbitScene);
+    const stacked = scene.y > box(capabilities.querySelector(".capabilities__copy")).y + 100;
+    // Cross over to the orbit in the empty space above it.
+    const entryY = stacked ? scene.y - 16 : box(capabilities).y + 40;
+    const orbitX = ring.left + ring.width / 2 - origin.left;
+    const ringTop = ring.top - origin.top + (ring.height * 2) / 396;
+    const exitY = Math.max(stub.bottom - origin.top + CORNER, box(services).y + 36);
     const points = [{ x: gutter, y: shell.y }];
     const targets = [];
     const stop = (element, x, y) => {
@@ -68,7 +83,14 @@
     };
 
     downGutter("#about .statement__content", ".eyebrow");
-    downGutter("#capabilities .capabilities__copy", ".eyebrow");
+    points.push({ x: gutter, y: entryY }, { x: orbitX, y: entryY });
+    stop(capabilities, orbitX, ringTop);
+    // The orbit carries the journey from here; the line resumes at its stub.
+    points.push(
+      { x: orbitX, y: stub.top - origin.top, jump: true },
+      { x: orbitX, y: exitY },
+      { x: gutter, y: exitY },
+    );
     downGutter(".service-item", "summary");
     downGutter(".why-point");
 
@@ -109,12 +131,22 @@
     let at = points[0].y;
     keys = [{ at, length: 0 }];
     const lengthAt = new Map();
+    let splitAt = 0;
 
     for (let i = 1; i < points.length; i += 1) {
       const previous = points[i - 1];
       const point = points[i];
       const next = points[i + 1];
-      const turns = next &&
+      if (point.jump) {
+        d += ` M${point.x} ${point.y}`;
+        split = keys[keys.length - 1].length;
+        splitAt = d.lastIndexOf(" M");
+        at = Math.max(point.y, at + 1);
+        keys.push({ at, length: keys[keys.length - 1].length });
+        continue;
+      }
+
+      const turns = next && !next.jump &&
         Math.abs((point.x - previous.x) * (next.y - point.y) - (point.y - previous.y) * (next.x - point.x)) > 0.5;
 
       if (turns) {
@@ -124,8 +156,8 @@
       } else {
         d += ` L${point.x} ${point.y}`;
       }
-      line.setAttribute("d", d);
-      const length = line.getTotalLength();
+      route.setAttribute("d", d);
+      const length = route.getTotalLength();
 
       const dx = Math.abs(point.x - previous.x);
       const dy = Math.abs(point.y - previous.y);
@@ -134,9 +166,13 @@
       lengthAt.set(`${point.x},${point.y}`, length);
     }
 
-    total = line.getTotalLength();
+    total = route.getTotalLength();
     track.setAttribute("d", d);
-    line.style.strokeDasharray = `${total} ${total}`;
+    lines[0].setAttribute("d", d.slice(0, splitAt));
+    lines[1].setAttribute("d", d.slice(splitAt));
+    [split, total - split].forEach((length, index) => {
+      lines[index].style.strokeDasharray = `${length} ${length}`;
+    });
 
     stops.forEach(({ element }) => element.classList.remove("is-live"));
     nodes.replaceChildren();
@@ -173,8 +209,12 @@
     frame = 0;
     if (!total) return;
     const drawn = drawnLength();
-    line.style.strokeDashoffset = String(total - drawn);
-    const point = line.getPointAtLength(drawn);
+    [[0, split], [split, total]].forEach(([from, to], index) => {
+      const shown = Math.min(to, Math.max(from, drawn)) - from;
+      lines[index].style.strokeDashoffset = String(to - from - shown);
+      lines[index].style.visibility = shown > 0 ? "visible" : "hidden";
+    });
+    const point = route.getPointAtLength(drawn);
     head.setAttribute("cx", point.x);
     head.setAttribute("cy", point.y);
     head.style.opacity = !reducedMotion.matches && drawn > 0 && drawn < total - 1 ? "1" : "0";
