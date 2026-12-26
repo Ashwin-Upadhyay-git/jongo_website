@@ -1527,3 +1527,11 @@ h2.tech-title {
 .thread__line { stroke: var(--orange); stroke-width: 2.5; }
 .thread__head { fill: var(--orange); stroke: color-mix(in srgb, var(--orange) 28%, transparent); stroke-width: 10; }
 .thread-ready .outgoing-svg { visibility: hidden; }
+/* The thread replaces the orbit's lead-in and the rails of sections 03-05. */
+.thread-ready :is(.incoming-svg, .left-rail, .spotlight-rail, #howStage > svg) { visibility: hidden; }
+.thread-ready .orbit-arcs-svg path, .thread-ready .row-branch path { stroke: var(--orange); }
+.thread-ready .row-top-wipe { background: color-mix(in srgb, var(--orange) 68%, transparent); }
+.thread-ready .tech-row.is-active .row-node { border-color: var(--orange); background: var(--orange); }
+.thread-ready .tech-row.is-passed:not(.is-active) .row-node { border-color: var(--orange); }
+.thread-ready .node-outer.is-reached { box-shadow: inset 0 0 0 1px var(--orange); }
+.thread-ready .node-outer.is-reached .node-inner { background: var(--orange); }

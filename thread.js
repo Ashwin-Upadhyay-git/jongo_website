@@ -1,7 +1,7 @@
 /*
- * Scroll thread: an orange line that frames the page, running into the top of
- * the capability orbit, leaving from underneath, and following the outer gutter
- * to the contact panel. Sections 03–05 keep their own internal scroll rails.
+ * Scroll thread: one orange path through the whole page. It runs into the
+ * capability orbit, then takes over the rails of sections 03-05 (their own
+ * rails are hidden in styles.css) and ends at the contact panel.
  * The route is measured from the live layout, so it follows resizes and fonts.
  */
 (() => {
@@ -13,7 +13,10 @@
   const capabilities = document.querySelector("#capabilities");
   const orbitScene = document.querySelector(".orbit-scene");
   const orbitArcs = document.querySelector(".orbit-arcs-svg");
-  if (!main || !about || !contact || !orbitStub || !services || !capabilities || !orbitScene || !orbitArcs || !("ResizeObserver" in window)) return;
+  const servicesRail = document.querySelector(".left-rail");
+  const whyRail = document.querySelector(".spotlight-rail");
+  const howStage = document.querySelector("#howStage");
+  if (!main || !about || !contact || !orbitStub || !services || !capabilities || !orbitScene || !orbitArcs || !servicesRail || !whyRail || !howStage || !("ResizeObserver" in window)) return;
 
   const TIP_AT = 0.65;          // the tip sits this far down the viewport
   const SIDEWAYS_SCROLL = 0.45; // px of scroll per px of horizontal line
@@ -31,9 +34,15 @@
   // Dashes restart on every sub-path, so each side of the orbit is its own path.
   const lines = [create("path", "thread__line"), create("path", "thread__line")];
   const route = create("path", "thread__route"); // unpainted, used for measuring
+  const mask = create("mask", "");
+  mask.id = "thread-mask";
+  mask.setAttribute("maskUnits", "userSpaceOnUse");
   const head = create("circle", "thread__head");
   head.setAttribute("r", "6");
-  svg.append(track, route, ...lines, head);
+  const painted = create("g", "");
+  painted.setAttribute("mask", "url(#thread-mask)");
+  painted.append(track, ...lines);
+  svg.append(mask, route, painted, head);
   main.append(svg);
   main.classList.add("thread-ready");
 
@@ -41,6 +50,7 @@
   let total = 0;
   let split = 0; // drawn length at which the line enters the orbit
   let frame = 0;
+  let gaps = [];
 
   // offsetTop/Left ignore CSS transforms, so reveal animations don't skew this.
   function box(element) {
@@ -69,20 +79,83 @@
     const points = [{ x: gutter, y: shell.y }];
     const aboutCopy = box(about.querySelector(".statement__content .eyebrow"));
     points.push({ x: gutter, y: aboutCopy.y + aboutCopy.height / 2 });
-    points.push({ x: gutter, y: entryY }, { x: orbitX, y: entryY }, { x: orbitX, y: ringTop });
+    const sweep = Math.min(310, orbitX - gutter - CORNER * 2);
+    points.push({ x: gutter, y: entryY }, { x: orbitX - sweep, y: entryY }, { x: orbitX, y: ringTop, curve: true });
     // The orbit carries the journey from here; the line resumes at its stub.
     points.push(
       { x: orbitX, y: stub.top - origin.top, jump: true },
       { x: orbitX, y: exitY },
-      { x: gutter, y: exitY },
     );
-    // Sections 03–05 draw their own detailed rails, so the page-level thread
-    // stays in the outer gutter and runs directly into the contact panel.
+    // Where the tip should sit on screen to stay in step with each section's own reveal.
+    const viewport = window.innerHeight;
+    const focus = (y, share) => y + viewport * (TIP_AT - share);
+
+    // 03 and 04: run straight from one rail to the next.
+    const railX = (rail) => box(rail).x + box(rail).width / 2;
+    const servicesX = railX(servicesRail);
+    const whyX = railX(whyRail);
+    const services3 = box(servicesRail);
+    const why4 = box(whyRail);
+    const crossToWhy = box(document.querySelector("#why .eyebrow")).y - 80;
+    const whyBottom = why4.y + why4.height + 24;
+    points.push(
+      { x: servicesX, y: exitY },
+      { x: servicesX, y: services3.y - 12, at: focus(services3.y - 12, 0.56) },
+      { x: servicesX, y: services3.y + services3.height, at: focus(services3.y + services3.height, 0.56) },
+      { x: servicesX, y: crossToWhy },
+      { x: whyX, y: crossToWhy },
+      { x: whyX, y: why4.y, at: focus(why4.y, 0.58) },
+      { x: whyX, y: whyBottom, at: focus(whyBottom, 0.58) },
+    );
+
+    // 05: the same curve the section used to draw itself (wide screens only).
     const end = box(contact);
+    let lastX = gutter;
+    if (window.innerWidth > 920) {
+      const stage = box(howStage);
+      const node = howStage.querySelector(".node-outer").getBoundingClientRect();
+      const railY = stage.y + node.top + node.height / 2 - howStage.getBoundingClientRect().top;
+      const left = stage.x + 16;
+      const right = stage.x + stage.width - 10;
+      const top = whyBottom;
+      const bottom = stage.y + stage.height + 50;
+      // Matches updateHowWeWork(): progress = (48% of viewport - stage top) / 90% of viewport.
+      const length = (railY - top) + (right - left) + (bottom - railY);
+      const when = (travelled) => stage.y + viewport * (TIP_AT - 0.48 + 0.9 * (travelled / length));
+      points.push(
+        { x: whyX, y: whyBottom },
+        { x: left, y: whyBottom },
+        { x: left, y: railY, at: when(railY - top), radius: 34 },
+        { x: right, y: railY, at: when(railY - top + right - left), radius: 34 },
+        { x: right, y: bottom, at: when(length) },
+      );
+      lastX = right;
+    } else {
+      points.push({ x: gutter, y: whyBottom });
+    }
+
     const turnY = end.y - 34;
-    const endX = end.x + 28;
-    points.push({ x: gutter, y: turnY }, { x: endX, y: turnY }, { x: endX, y: end.y });
+    const endX = window.innerWidth > 920 ? end.x + end.width / 2 : end.x + 28;
+    points.push({ x: lastX, y: turnY }, { x: endX, y: turnY }, { x: endX, y: end.y });
     return points;
+  }
+
+  // Where a rail would cross a heading, the line passes behind it instead.
+  function gapsBehindHeadings() {
+    return [["#services", servicesRail], ["#why", whyRail]].flatMap(([section, rail]) => {
+      const x = box(rail).x + box(rail).width / 2;
+      const crossed = [...document.querySelectorAll(`${section} :is(.section-heading, .why-header) :is(h2, p)`)].filter((element) => {
+        const own = element.getBoundingClientRect();
+        const left = box(element).x;
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return [...range.getClientRects()].some((r) => x > left + r.left - own.left - 12 && x < left + r.right - own.left + 12);
+      }).map(box);
+      if (!crossed.length) return [];
+      const top = Math.min(...crossed.map((c) => c.y)) - 14;
+      const bottom = Math.max(...crossed.map((c) => c.y + c.height)) + 14;
+      return [{ x: x - 14, y: top, width: 28, height: bottom - top }];
+    });
   }
 
   function towards(from, to, distance) {
@@ -114,12 +187,16 @@
         continue;
       }
 
-      const turns = next && !next.jump &&
+      const turns = next && !next.jump && !next.curve && !point.curve &&
         Math.abs((point.x - previous.x) * (next.y - point.y) - (point.y - previous.y) * (next.x - point.x)) > 0.5;
 
-      if (turns) {
-        const before = towards(point, previous, CORNER);
-        const after = towards(point, next, CORNER);
+      if (point.curve) {
+        const dx = point.x - previous.x;
+        const dy = point.y - previous.y;
+        d += ` C${previous.x + dx * 0.5} ${previous.y} ${point.x - dx * 0.1} ${previous.y + dy * 0.35} ${point.x} ${point.y}`;
+      } else if (turns) {
+        const before = towards(point, previous, point.radius || CORNER);
+        const after = towards(point, next, point.radius || CORNER);
         d += ` L${before.x} ${before.y} Q${point.x} ${point.y} ${after.x} ${after.y}`;
       } else {
         d += ` L${point.x} ${point.y}`;
@@ -129,11 +206,26 @@
 
       const dx = Math.abs(point.x - previous.x);
       const dy = Math.abs(point.y - previous.y);
-      at = dy < 1 ? at + dx * SIDEWAYS_SCROLL : Math.max(point.y, at + dy * 0.4);
+      if (point.at) at = point.at;
+      else at = dy < 1 ? at + dx * SIDEWAYS_SCROLL : Math.max(point.y, at + dy * 0.4);
       keys.push({ at, length });
     }
 
     total = route.getTotalLength();
+    gaps = gapsBehindHeadings();
+    const rect = (at, fill) => {
+      const element = create("rect", "");
+      Object.entries({ ...at, fill }).forEach(([name, value]) => element.setAttribute(name, value));
+      return element;
+    };
+    const all = { x: 0, y: 0, width: main.clientWidth, height: main.offsetHeight };
+    Object.entries(all).forEach(([name, value]) => mask.setAttribute(name, value));
+    mask.replaceChildren(rect(all, "white"), ...gaps.map((gap) => rect(gap, "black")));
+    // Fixed timings (point.at) win: hurry the stretch before them if it runs late.
+    for (let i = keys.length - 2; i >= 0; i -= 1) {
+      const run = keys[i + 1].length - keys[i].length;
+      keys[i].at = Math.min(keys[i].at, keys[i + 1].at - Math.max(1, run * 0.15));
+    }
     track.setAttribute("d", d);
     lines[0].setAttribute("d", d.slice(0, splitAt));
     lines[1].setAttribute("d", d.slice(splitAt));
@@ -173,7 +265,8 @@
     const point = route.getPointAtLength(drawn);
     head.setAttribute("cx", point.x);
     head.setAttribute("cy", point.y);
-    head.style.opacity = drawn > 0 ? "1" : "0";
+    const behind = gaps.some((g) => point.x > g.x && point.x < g.x + g.width && point.y > g.y && point.y < g.y + g.height);
+    head.style.opacity = drawn > 0 && !behind ? "1" : "0";
   }
 
   const requestRender = () => {
@@ -182,6 +275,9 @@
 
   window.addEventListener("scroll", requestRender, { passive: true });
   reducedMotion.addEventListener?.("change", requestRender);
-  new ResizeObserver(build).observe(main);
+  const observer = new ResizeObserver(build);
+  // The rails' wrappers change height as service rows and pillars open.
+  [main, servicesRail.parentElement, whyRail.parentElement, howStage].forEach((el) => observer.observe(el));
+  window.addEventListener("resize", build);
   document.fonts?.ready.then(build);
 })();
