@@ -883,10 +883,10 @@ h2.tech-title {
   transform-origin: 50% 0%;
   transform: scaleY(0);
 }
-.tech-list { list-style: none; margin: 0; padding: 0; }
+.tech-list { list-style: none; margin: 0 0 0 var(--rail-x); padding: 0; }
 .tech-row {
   position: relative;
-  padding-left: calc(var(--rail-x) + 28px);
+  padding-left: 28px;
   padding-right: 22px;
   border-top: 1px solid var(--line);
 }
@@ -894,7 +894,7 @@ h2.tech-title {
 .tech-row:last-child { border-bottom: 1px solid var(--line); }
 .row-branch {
   position: absolute;
-  left: var(--rail-x);
+  left: 0;
   top: -40px;
   width: 40px;
   height: 40px;
@@ -915,7 +915,7 @@ h2.tech-title {
 .tech-row.is-passed .row-branch path { stroke-dashoffset: 0; opacity: 1; }
 .row-top-wipe {
   position: absolute;
-  left: calc(var(--rail-x) + 40px);
+  left: 40px;
   right: 0;
   top: -1px;
   height: 1.5px;
@@ -929,7 +929,7 @@ h2.tech-title {
 .tech-row.is-passed .row-top-wipe { transform: scaleX(1); }
 .row-node {
   position: absolute;
-  left: calc(var(--rail-x) + 1px);
+  left: 1px;
   top: 40px;
   width: 10px;
   height: 10px;
@@ -1556,7 +1556,7 @@ h2.tech-title {
   .section-heading { align-items: start; flex-direction: column; gap: 17px; margin-bottom: 32px; }
   .capabilities__copy h2 { font-size: clamp(32px, 9.6vw, 54px); }
   .section-heading > p { max-width: 460px; }
-  .tech-row { padding-left: 38px; padding-right: 0; }
+  .tech-row { padding-left: 20px; padding-right: 0; }
   .row-trigger { min-height: 82px; grid-template-columns: 30px minmax(0, 1fr) 32px; gap: 12px; }
   .row-meta { display: none; }
   .row-body-inner { grid-template-columns: 1fr; gap: 26px; padding-bottom: 28px; }
