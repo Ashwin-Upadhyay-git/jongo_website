@@ -267,6 +267,7 @@
     head.setAttribute("cy", point.y);
     const behind = gaps.some((g) => point.x > g.x && point.x < g.x + g.width && point.y > g.y && point.y < g.y + g.height);
     head.style.opacity = drawn > 0 && !behind ? "1" : "0";
+    window.dispatchEvent(new CustomEvent("thread:render", { detail: { x: point.x, y: point.y } }));
   }
 
   const requestRender = () => {

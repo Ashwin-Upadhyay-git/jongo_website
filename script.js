@@ -340,14 +340,13 @@
   }
 
   function applyWhyState(activeIdx, p) {
-    if (!whyRailFill) return;
     whyItems.forEach((item, i) => {
       const isActive = i === activeIdx;
       item.classList.toggle("is-active", isActive);
       if (isActive) item.setAttribute("aria-current", "true");
       else item.removeAttribute("aria-current");
     });
-    whyRailFill.style.transform = `scaleY(${clamp(p).toFixed(4)})`;
+    if (whyRailFill) whyRailFill.style.transform = `scaleY(${clamp(p).toFixed(4)})`;
   }
 
   function updateWhySpotlight() {
@@ -356,10 +355,27 @@
       applyWhyState(0, 0);
       return;
     }
-    const rect = whyWrap.getBoundingClientRect();
-    const p = clamp((window.innerHeight * .58 - rect.top) / Math.max(1, rect.height));
-    const activeIdx = Math.min(whyItems.length - 1, Math.floor(clamp(p, 0, .999) * whyItems.length));
-    applyWhyState(activeIdx, p);
+    const threadHead = document.querySelector(".thread__head");
+    if (!threadHead || !main) {
+      const rect = whyWrap.getBoundingClientRect();
+      const p = clamp((window.innerHeight * .58 - rect.top) / Math.max(1, rect.height));
+      const activeIdx = Math.min(whyItems.length - 1, Math.floor(clamp(p, 0, .999) * whyItems.length));
+      applyWhyState(activeIdx, p);
+      return;
+    }
+    // Activate a pillar only once the orange thread's tip actually reaches it.
+    const mainTop = main.getBoundingClientRect().top + window.scrollY;
+    const tipY = Number(threadHead.getAttribute("cy")) + mainTop;
+    const thresholds = whyItems.map((item) => {
+      const rect = item.getBoundingClientRect();
+      return rect.top + window.scrollY + Math.min(40, rect.height * 0.45);
+    });
+    let activeIdx = -1;
+    for (let i = 0; i < thresholds.length; i += 1) {
+      if (tipY >= thresholds[i]) activeIdx = i;
+    }
+    const span = Math.max(1, thresholds[thresholds.length - 1] - thresholds[0]);
+    applyWhyState(activeIdx, (tipY - thresholds[0]) / span);
   }
 
   function rebuildHowPath() {
@@ -547,6 +563,11 @@
   }
 
   rebuildHowPath();
+  // Keep row/pillar focus locked to the exact frame of the orange thread tip.
+  window.addEventListener("thread:render", () => {
+    updateServicesRows();
+    updateWhySpotlight();
+  });
   window.addEventListener("scroll", requestScrollUpdate, { passive: true });
   window.addEventListener("resize", handleResize, { passive: true });
   window.addEventListener("load", () => {
