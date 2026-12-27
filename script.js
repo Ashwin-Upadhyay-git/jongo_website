@@ -23,6 +23,7 @@
     centerLine2: document.querySelector("#centerLine2")
   };
   const orbitBadgeSlots = [...document.querySelectorAll(".orbit-badge-slot")];
+  const main = document.querySelector("#main");
   const servicesWrap = document.querySelector("#servicesWrap");
   const servicesRailFill = document.querySelector("#servicesRailFill");
   const serviceRows = [...document.querySelectorAll("#servicesWrap .tech-row")];
@@ -53,7 +54,6 @@
   const easeOutExpo = (amount) => amount === 1 ? 1 : 1 - Math.pow(2, -10 * amount);
   let scrollFrame = 0;
   let introFrame = 0;
-  let passedServiceIndex = 0;
   let howTotalLen = 1;
   let howNodeThresholds = [0.22, 0.42, 0.62, 0.82];
 
@@ -297,18 +297,16 @@
   }
 
   function applyServiceState(activeIdx, p) {
-    if (!servicesRailFill) return;
-    if (activeIdx > passedServiceIndex) passedServiceIndex = activeIdx;
     serviceRows.forEach((row, i) => {
       const isActive = i === activeIdx;
       row.classList.toggle("is-active", isActive);
-      row.classList.toggle("is-passed", i <= passedServiceIndex);
+      row.classList.toggle("is-passed", i <= activeIdx);
       const trigger = row.querySelector(".row-trigger");
       if (!trigger) return;
       if (isActive) trigger.setAttribute("aria-current", "true");
       else trigger.removeAttribute("aria-current");
     });
-    servicesRailFill.style.transform = `scaleY(${clamp(p).toFixed(4)})`;
+    if (servicesRailFill) servicesRailFill.style.transform = `scaleY(${clamp(p).toFixed(4)})`;
   }
 
   function updateServicesRows() {
@@ -317,10 +315,28 @@
       applyServiceState(0, 0);
       return;
     }
-    const rect = servicesWrap.getBoundingClientRect();
-    const p = clamp((window.innerHeight * .56 - rect.top) / Math.max(1, rect.height));
-    const activeIdx = Math.min(serviceRows.length - 1, Math.floor(clamp(p, 0, .999) * serviceRows.length));
-    applyServiceState(activeIdx, p);
+    // thread.js loads after script.js, so query the tip lazily on each update.
+    const threadHead = document.querySelector(".thread__head");
+    if (!threadHead || !main) {
+      const rect = servicesWrap.getBoundingClientRect();
+      const p = clamp((window.innerHeight * .56 - rect.top) / Math.max(1, rect.height));
+      const activeIdx = Math.min(serviceRows.length - 1, Math.floor(clamp(p, 0, .999) * serviceRows.length));
+      applyServiceState(activeIdx, p);
+      return;
+    }
+    // Activate a row only once the orange thread's tip actually reaches it.
+    const mainTop = main.getBoundingClientRect().top + window.scrollY;
+    const tipY = Number(threadHead.getAttribute("cy")) + mainTop;
+    const thresholds = serviceRows.map((row) => {
+      const rect = row.getBoundingClientRect();
+      return rect.top + window.scrollY + Math.min(46, rect.height * 0.45);
+    });
+    let activeIdx = -1;
+    for (let i = 0; i < thresholds.length; i += 1) {
+      if (tipY >= thresholds[i]) activeIdx = i;
+    }
+    const span = Math.max(1, thresholds[thresholds.length - 1] - thresholds[0]);
+    applyServiceState(activeIdx, (tipY - thresholds[0]) / span);
   }
 
   function applyWhyState(activeIdx, p) {
