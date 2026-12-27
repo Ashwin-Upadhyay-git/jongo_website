@@ -9,7 +9,6 @@
   const sweepWords = [...document.querySelectorAll(".sweep-word")];
   const heroCopy = document.querySelector(".hero__copy");
   const heroShowcase = document.querySelector(".hero-showcase");
-  const brandName = document.querySelector(".brand__name");
   const heroFirstLine = document.querySelector(".hero-title__line:not(.hero-title__line--accent)");
   const heroAccentLine = document.querySelector(".hero-title__line--accent");
   const capabilitiesCopy = document.querySelector(".capabilities__copy");
@@ -36,6 +35,8 @@
   const howLitPath = document.querySelector("#litPath");
   const howNodes = [...document.querySelectorAll(".node-outer")];
   const howCards = [...document.querySelectorAll(".step-card")];
+  const wmStage = document.querySelector("#wmStage");
+  const wmInks = [...document.querySelectorAll("#wmStage .wm-ink")];
   const orbitBadges = [
     { startAngle: -90, endAngle: -135 },
     { startAngle: 0, endAngle: -45 },
@@ -111,7 +112,6 @@
   function startHeroTypewriter() {
     if (reducedMotion.matches || !heroFirstLine || !heroAccentLine) return;
     body.classList.add("is-typewriting-hero");
-    typeText(brandName, 70);
     typeText(heroFirstLine, 38, () => heroAccentLine.classList.add("is-shadow-revealed"));
   }
 
@@ -420,6 +420,25 @@
     });
   });
 
+  function updateFooterWordmark() {
+    if (!wmStage || !wmInks.length) return;
+    if (reducedMotion.matches) {
+      wmInks.forEach((el) => (el.style.transform = "none"));
+      return;
+    }
+    const rect = wmStage.getBoundingClientRect();
+    const stageTop = rect.top + window.scrollY;
+    const start = stageTop - window.innerHeight;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const p = clamp((window.scrollY - start) / Math.max(1, maxScroll - start));
+    const spread = wmInks.length > 1 ? 0.42 : 0;
+    wmInks.forEach((el, i) => {
+      const start = wmInks.length > 1 ? (i / (wmInks.length - 1)) * spread : 0;
+      const localP = 1 - Math.pow(1 - clamp((p - start) / (1 - spread)), 3);
+      el.style.transform = localP >= 0.999 ? "none" : `translateY(${lerp(105, 0, localP).toFixed(2)}%)`;
+    });
+  }
+
   function updateScrollState() {
     scrollFrame = 0;
     const scrollY = window.scrollY;
@@ -440,6 +459,7 @@
     updateServicesRows();
     updateWhySpotlight();
     updateHowWeWork();
+    updateFooterWordmark();
   }
 
   function handleResize() {
@@ -490,9 +510,6 @@
     if (event.key === "Escape") closeMenu();
   });
   scrollButton?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" }));
-
-  const year = document.querySelector("#current-year");
-  if (year) year.textContent = String(new Date().getFullYear());
 
   if (!reducedMotion.matches && "IntersectionObserver" in window) {
     body.classList.add("reveal-ready");

@@ -1,0 +1,107 @@
+@property --jongo-angle {
+  syntax: '<angle>';
+  initial-value: 120deg;
+  inherits: false;
+}
+
+:root {
+  --btn-surface: #ffffff;
+  --btn-ink: #17191c;
+  --j-coral: #ff565c;
+  --j-amber: #fe9e17;
+  --j-orange: #ff8701;
+  --j-cyan: #00ccfe;
+  --j-mint: #31d795;
+
+  --jongo-edge-gradient: linear-gradient(
+    115deg,
+    var(--j-coral),
+    var(--j-amber),
+    var(--j-orange),
+    var(--j-cyan),
+    var(--j-mint),
+    var(--j-coral)
+  );
+  --jongo-conic: conic-gradient(
+    from var(--jongo-angle),
+    var(--j-coral),
+    var(--j-amber),
+    var(--j-orange),
+    var(--j-cyan),
+    var(--j-mint),
+    var(--j-coral)
+  );
+}
+
+[data-theme="dark"] {
+  --btn-surface: #17191c;
+  --btn-ink: #f4f2ed;
+}
+
+.jongo-edge-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12.5px 25px;
+  border-radius: 999px;
+  border: 1.75px solid transparent;
+  background:
+    linear-gradient(var(--btn-surface), var(--btn-surface)) padding-box,
+    var(--jongo-conic, var(--jongo-edge-gradient)) border-box;
+  color: var(--btn-ink);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.28s ease;
+}
+
+.jongo-edge-btn.rounded { border-radius: 12px; }
+.jongo-edge-btn.thick { border-width: 2.25px; padding: 13px 28px; }
+
+.jongo-edge-btn::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: var(--jongo-conic, var(--jongo-edge-gradient));
+  filter: blur(11px);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.jongo-edge-btn:hover {
+  transform: translateY(-1px);
+  animation: jongoEdgeSpin 3.4s linear infinite;
+}
+.jongo-edge-btn:hover::before {
+  opacity: 0.42;
+  animation: jongoEdgeSpin 3.4s linear infinite;
+}
+
+.jongo-edge-btn.always-alive {
+  animation: jongoEdgeSpin 6s linear infinite;
+}
+
+.jongo-edge-btn:focus-visible {
+  outline: 2px solid var(--j-cyan);
+  outline-offset: 3px;
+}
+
+@keyframes jongoEdgeSpin {
+  to { --jongo-angle: 480deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jongo-edge-btn,
+  .jongo-edge-btn::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

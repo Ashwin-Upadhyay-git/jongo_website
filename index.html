@@ -12,12 +12,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="icon" href="assets/Pasted%20image.png" type="image/png">
+    <link rel="icon" href="assets/jongo-favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/jongo-favicon.png">
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
     <script src="thread.js" defer></script>
+    <script src="dot-matrix.js" defer></script>
   </head>
   <body>
+    <canvas id="dotCanvas" aria-hidden="true"></canvas>
     <svg class="icon-library" aria-hidden="true" focusable="false">
       <symbol id="tech-typescript" viewBox="0 0 24 24"><path fill="currentColor" d="M2 2h20v20H2z"></path><path fill="var(--page)" d="M12.1 12.2h2.1v5.4c.7.5 1.6.7 2.5.7 1.2 0 1.8-.5 1.8-1.3 0-.7-.4-1-1.7-1.5l-.8-.3c-1.9-.7-2.8-1.5-2.8-3 0-1.8 1.4-3 3.6-3 1 0 1.9.2 2.6.6v2h-2.1v-.8a3.6 3.6 0 0 0-1.2-.2c-.9 0-1.4.4-1.4 1 0 .6.4.9 1.8 1.4l.8.3c1.9.7 2.7 1.5 2.7 3.1 0 1.8-1.4 3.2-3.8 3.2-1.5 0-2.9-.4-3.9-1.1v-6.5ZM3.2 9.4h7.5v2h-2.7v7.5H5.9v-7.5H3.2z"></path></symbol>
       <symbol id="tech-react" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="12" rx="10" ry="3.8"></ellipse><ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(60 12 12)"></ellipse><ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(120 12 12)"></ellipse></g><circle cx="12" cy="12" r="1.7" fill="currentColor"></circle></symbol>
@@ -60,10 +63,7 @@
       <div class="preloader__curtain preloader__curtain--top"></div>
       <div class="preloader__curtain preloader__curtain--bottom"></div>
       <div class="preloader__content">
-        <div class="brand-glyph brand-glyph--loader">
-          <img src="assets/Pasted%20image.png" alt="">
-        </div>
-        <p class="preloader__brand">JONGO</p>
+        <img class="preloader__wordmark" src="assets/jongo-wordmark.png" alt="JONGO">
         <p class="preloader__motto">Think. Craft. Deliver.</p>
         <div class="preloader__progress" role="presentation">
           <span class="preloader__progress-fill"></span>
@@ -76,10 +76,7 @@
     <header class="site-header" id="top">
       <div class="header-inner">
         <a class="brand" href="#top" aria-label="JONGO home">
-          <span class="brand-glyph brand-glyph--small">
-            <img src="assets/Pasted%20image.png" alt="">
-          </span>
-          <span class="brand__name" aria-hidden="true">JONGO</span>
+          <img class="brand__wordmark" src="assets/jongo-wordmark.png" alt="JONGO">
         </a>
         <nav class="nav-links" id="site-navigation" aria-label="Main navigation">
           <a href="#about">About</a>
@@ -138,7 +135,7 @@
             <div class="hero-preview__chrome"><span>J / MOBILE</span><i></i><i></i><i></i></div>
             <div class="hero-mobile">
               <span class="hero-preview__eyebrow">02 — MOBILE</span>
-              <div class="hero-mobile__mark">J</div>
+              <img class="hero-mobile__mark" src="assets/jongo-wordmark-0.png" alt="">
               <strong>Made for<br>real life.</strong>
               <div class="hero-mobile__tiles"><i></i><i></i><i></i></div>
               <div class="hero-mobile__nav"><i></i><i></i><i></i></div>
@@ -191,7 +188,7 @@
       <section class="statement section-shell" id="about" aria-labelledby="statement-title">
         <div class="statement__mark">
           <div class="brand-glyph brand-glyph--large">
-            <img src="assets/Pasted%20image.png" alt="JONGO J mark">
+            <img src="assets/jongo-wordmark-0.png" alt="JONGO J mark">
           </div>
           <span class="statement__mark-caption">A PARTNER FOR WHAT’S NEXT</span>
         </div>
@@ -316,7 +313,7 @@
                     <div class="row-body-inner">
                       <div class="row-intro">
                         <p class="row-desc">Take your ideas to the web. Turn every click into a faster path to value.</p>
-                        <a class="text-link row-link" href="mailto:jongo.team@gmail.com?subject=Web%20development%20project">Discuss a web project <span aria-hidden="true">↗</span></a>
+                        <a class="text-link row-link" href="mailto:connect@jongo.co?subject=Web%20development%20project">Discuss a web project <span aria-hidden="true">↗</span></a>
                       </div>
                       <div class="service-tech-grid">
                         <div class="service-tech-group"><h4>Interface</h4><div class="service-tech-tags">
@@ -357,7 +354,7 @@
                     <div class="row-body-inner">
                       <div class="row-intro">
                         <p class="row-desc">Make your ideas more accessible. Reach customers wherever they are with mobile experiences that create lasting value.</p>
-                        <a class="text-link row-link" href="mailto:jongo.team@gmail.com?subject=Mobile%20app%20project">Discuss a mobile project <span aria-hidden="true">↗</span></a>
+                        <a class="text-link row-link" href="mailto:connect@jongo.co?subject=Mobile%20app%20project">Discuss a mobile project <span aria-hidden="true">↗</span></a>
                       </div>
                       <div class="service-tech-grid">
                         <div class="service-tech-group"><h4>Native</h4><div class="service-tech-tags">
@@ -397,7 +394,7 @@
                     <div class="row-body-inner">
                       <div class="row-intro">
                         <p class="row-desc">Put AI to work on your biggest opportunities—and turn data into smarter decisions.</p>
-                        <a class="text-link row-link" href="mailto:jongo.team@gmail.com?subject=AI%20solution%20project">Discuss an AI solution <span aria-hidden="true">↗</span></a>
+                        <a class="text-link row-link" href="mailto:connect@jongo.co?subject=AI%20solution%20project">Discuss an AI solution <span aria-hidden="true">↗</span></a>
                       </div>
                       <div class="service-tech-grid">
                         <div class="service-tech-group"><h4>Model layer</h4><div class="service-tech-tags">
@@ -437,7 +434,7 @@
                     <div class="row-body-inner">
                       <div class="row-intro">
                         <p class="row-desc">Make every workflow go further. Give your team agents for the busywork—with people in control.</p>
-                        <a class="text-link row-link" href="mailto:jongo.team@gmail.com?subject=AI%20agent%20project">Discuss an agent project <span aria-hidden="true">↗</span></a>
+                        <a class="text-link row-link" href="mailto:connect@jongo.co?subject=AI%20agent%20project">Discuss an agent project <span aria-hidden="true">↗</span></a>
                       </div>
                       <div class="service-tech-grid">
                         <div class="service-tech-group"><h4>Orchestration</h4><div class="service-tech-tags">
@@ -599,34 +596,33 @@
         <div class="contact-band__glow" aria-hidden="true"></div>
         <div class="contact-band__content">
           <p class="eyebrow">06 — START A PROJECT</p>
-          <h2 id="contact-title">Let’s make your<br><span>next idea real.</span></h2>
+          <h2 id="contact-title">Let’s make your<br><span>next idea <span class="contact-band__real">real.</span></span></h2>
           <p>Tell us what you’re working on. We’ll start with a thoughtful conversation.</p>
           <div class="contact-band__actions">
-            <a class="button button--gradient" href="mailto:jongo.team@gmail.com?subject=Let%27s%20build%20something">
+            <a class="button button--gradient" href="mailto:connect@jongo.co?subject=Let%27s%20build%20something">
               Start your project <span aria-hidden="true">↗</span>
             </a>
-            <a class="contact-band__email" href="mailto:jongo.team@gmail.com">jongo.team@gmail.com</a>
+            <a class="contact-band__email" href="mailto:connect@jongo.co">connect@jongo.co</a>
           </div>
         </div>
         <div class="contact-band__mark">
-          <div class="brand-glyph brand-glyph--contact"><img src="assets/Pasted%20image.png" alt=""></div>
+          <div class="brand-glyph brand-glyph--contact"><img src="assets/jongo-wordmark-0.png" alt=""></div>
           <span>THINK. CRAFT. DELIVER.</span>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer section-shell">
-      <a class="footer-brand" href="#top">
-        <span class="brand-glyph brand-glyph--footer"><img src="assets/Pasted%20image.png" alt=""></span>
-        <span>JONGO</span>
-      </a>
-      <p>Building digital experiences.<br>Engineering what’s next.</p>
-      <div class="footer-links">
-        <a href="#services">Services</a>
-        <a href="#process">How we work</a>
-        <a href="mailto:jongo.team@gmail.com">Email JONGO <span aria-hidden="true">↗</span></a>
+    <footer class="site-footer" id="jongoFooter">
+      <div class="footer-wordmark-stage" id="wmStage">
+        <div class="footer-wordmark-row" role="img" aria-label="Jongo">
+          <span class="sr-only">Jongo</span>
+          <span aria-hidden="true" class="wm-mask" style="flex:179 1 0%;aspect-ratio:179/323"><img class="wm-ink" src="assets/jongo-wordmark-0.png" alt="" draggable="false" decoding="async"></span>
+          <span aria-hidden="true" class="wm-mask" style="flex:200 1 0%;aspect-ratio:200/323"><img class="wm-ink" src="assets/jongo-wordmark-1.png" alt="" draggable="false" decoding="async"></span>
+          <span aria-hidden="true" class="wm-mask" style="flex:166 1 0%;aspect-ratio:166/323"><img class="wm-ink" src="assets/jongo-wordmark-2.png" alt="" draggable="false" decoding="async"></span>
+          <span aria-hidden="true" class="wm-mask" style="flex:183 1 0%;aspect-ratio:183/323"><img class="wm-ink" src="assets/jongo-wordmark-3.png" alt="" draggable="false" decoding="async"></span>
+          <span aria-hidden="true" class="wm-mask" style="flex:197 1 0%;aspect-ratio:197/323"><img class="wm-ink" src="assets/jongo-wordmark-4.png" alt="" draggable="false" decoding="async"></span>
+        </div>
       </div>
-      <span class="footer-copyright">© <span id="current-year">2026</span> JONGO</span>
     </footer>
 
     <a

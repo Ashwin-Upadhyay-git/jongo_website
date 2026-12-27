@@ -1,0 +1,134 @@
+TASK: Add ONLY the HD, background-less, scroll-driven `Jongo` footer wordmark animation at the very end of the page on my website (`https://jongo-website-xq0y.onrender.com/#process`), matching the masked vertical slide-up reveal at the bottom of `https://healthus.ai/`.
+
+SCOPE (DO NOT TOUCH ANYTHING ELSE):
+- Only modify the bottom of the existing `<footer>` to add this wordmark stage.
+- Do NOT change any other section, layout, typography, nav, existing logo, or theme color anywhere on the page.
+
+ASSET & COLOR RULES:
+- Use my HD transparent PNG logo: `assets/jongo-wordmark-hd-transparent.png` (2775×969, transparent background, clean flat colors).
+- Keep ALL original logo colors untouched (`#ff565c`, `#fe9e17`, `#ff8701`, `#00ccfe`, `#31d795`). Do NOT recolor, tint, apply gradients, add CSS `filter`, or lower opacity.
+- Keep `.footer-wordmark-stage`, `.footer-wordmark-row`, `.wm-mask`, and `.wm-ink` strictly `background: transparent`.
+- NO green semi-solid circles, rings, arcs, blobs, or glow overlays covering the logo.
+
+ANIMATION RULES (EXACT `healthus.ai` MECHANIC):
+- 100% scroll-driven via `requestAnimationFrame` on `scroll` + `resize` — NO `setInterval`, NO auto-play loops, NO CSS `@keyframes`, and NO CSS `transition` on `transform`.
+- Wrap the `<img>` (or split `J`, `o`, `n`, `g`, `o` slices) inside an `overflow: hidden` `.wm-mask` container.
+- Start `.wm-ink` hidden below its mask at `transform: translateY(105%)`.
+- As the bottom of the page scrolls into view, compute progress `p = clamp((window.innerHeight - rect.top) / (rect.height * 0.95), 0, 1)`, apply `easeOutCubic(p)`, and smoothly move `.wm-ink` from `translateY(105%)` to `none`.
+- If splitting into 5 letter slices (`J`, `o`, `n`, `g`, `o`), stagger their starts left-to-right across a `0.42` spread window.
+
+HTML (inside the bottom of `<footer>`):
+<div class="footer-wordmark-stage" id="wmStage">
+  <div class="footer-wordmark-row" role="img" aria-label="Jongo">
+    <span class="sr-only">Jongo</span>
+    <span class="wm-mask" style="width:100%">
+      <img
+        class="wm-ink"
+        src="assets/jongo-wordmark-hd-transparent.png"
+        alt=""
+        draggable="false"
+        decoding="async"
+      />
+    </span>
+  </div>
+</div>
+
+CSS:
+.footer-wordmark-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 12px 0 22px;
+  background: transparent;
+  overflow: hidden;
+}
+.footer-wordmark-row {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  gap: 0;
+  background: transparent;
+  user-select: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.wm-mask {
+  display: block;
+  overflow: hidden;
+  line-height: 0;
+  background: transparent;
+}
+.wm-ink {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: transparent;
+  filter: none;
+  transform: translateY(105%);
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wm-ink { transform: none !important; }
+}
+
+JS (vanilla, run after DOM ready):
+(function () {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stage = document.getElementById('wmStage');
+  if (!stage) return;
+  const items = Array.from(stage.querySelectorAll('.wm-ink'));
+
+  const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+  function updateWordmark() {
+    if (reduced) {
+      items.forEach((el) => (el.style.transform = 'none'));
+      return;
+    }
+    const sr = stage.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const p = clamp((vh - sr.top) / Math.max(1, sr.height * 0.95));
+    const count = items.length;
+    const spread = count > 1 ? 0.42 : 0;
+
+    items.forEach((el, i) => {
+      const start = count > 1 ? (i / (count - 1)) * spread : 0;
+      const localP = easeOutCubic(clamp((p - start) / (1 - spread)));
+      const yPct = lerp(105, 0, localP);
+      el.style.transform = localP >= 0.999 ? 'none' : `translateY(${yPct.toFixed(2)}%)`;
+    });
+  }
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(() => {
+        updateWordmark();
+        ticking = false;
+      });
+    }
+  }, { passive: true });
+  window.addEventListener('resize', updateWordmark, { passive: true });
+  updateWordmark();
+})();
+
+VERIFY BEFORE FINISHING:
+1. Wordmark looks crisp/HD on desktop (1440px+) and mobile (390px) with zero horizontal scrollbar.
+2. Zero background box, zero black edge fringe, zero green circles/overlays.
+3. Original 5 colors look identical in both light and dark modes.
+4. Scrolling down smoothly reveals the logo from bottom to top, and scrolling back up hides it back down.

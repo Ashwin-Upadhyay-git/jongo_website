@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JONGO — Gemini-Style Gradient-Edge Buttons</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @property --jongo-angle {
+      syntax: '<angle>';
+      initial-value: 120deg;
+      inherits: false;
+    }
+
+    :root {
+      --bg-page: #f4f2ed;
+      --bg-card: #ffffff;
+      --btn-surface: #ffffff;
+      --ink: #17191c;
+      --ink-muted: #5d6166;
+      --rule: #ddd9d0;
+
+      /* Exact 5 JONGO brand colors sampled from your logo */
+      --j-coral: #ff565c;
+      --j-amber: #fe9e17;
+      --j-orange: #ff8701;
+      --j-cyan: #00ccfe;
+      --j-mint: #31d795;
+
+      --jongo-edge-gradient: linear-gradient(
+        115deg,
+        var(--j-coral),
+        var(--j-amber),
+        var(--j-orange),
+        var(--j-cyan),
+        var(--j-mint),
+        var(--j-coral)
+      );
+      --jongo-conic: conic-gradient(
+        from var(--jongo-angle),
+        var(--j-coral),
+        var(--j-amber),
+        var(--j-orange),
+        var(--j-cyan),
+        var(--j-mint),
+        var(--j-coral)
+      );
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #111316;
+      --bg-card: #181b21;
+      --btn-surface: #17191c;
+      --ink: #f4f2ed;
+      --ink-muted: #989ea8;
+      --rule: #282c34;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 88px 24px 64px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--bg-page) 86%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--rule);
+    }
+
+    .topbar-badge {
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg-page);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .theme-btn {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--ink); }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      display: grid;
+      gap: 28px;
+    }
+
+    header.intro h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(24px, 3.6vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+    header.intro p {
+      color: var(--ink-muted);
+      font-size: 14.5px;
+      line-height: 1.55;
+      max-width: 620px;
+    }
+
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--rule);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: var(--ink);
+    }
+    .swatch i {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--rule);
+      border-radius: 20px;
+      padding: 26px;
+      display: grid;
+      gap: 18px;
+    }
+    .panel-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* OLD button (for comparison only) */
+    .btn-old-gradient {
+      appearance: none;
+      border: 0;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(95deg, var(--j-coral), var(--j-orange), var(--j-cyan));
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       NEW: Gemini-style Gradient-Edge Button (Clean Surface + JONGO Edge)
+       ===================================================================== */
+    .jongo-edge-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12.5px 25px;
+      border-radius: 999px;
+      border: 1.75px solid transparent;
+      /* Layer 1: normal solid surface inside padding-box
+         Layer 2: JONGO gradient strictly on border-box (the edge!) */
+      background:
+        linear-gradient(var(--btn-surface), var(--btn-surface)) padding-box,
+        var(--jongo-conic, var(--jongo-edge-gradient)) border-box;
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.28s ease;
+    }
+
+    .jongo-edge-btn.rounded {
+      border-radius: 12px;
+    }
+
+    .jongo-edge-btn.thick {
+      border-width: 2.25px;
+      padding: 13px 28px;
+    }
+
+    /* Subtle ambient outer glow matching Gemini hover feel */
+    .jongo-edge-btn::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      background: var(--jongo-conic, var(--jongo-edge-gradient));
+      filter: blur(11px);
+      opacity: 0;
+      z-index: -1;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .jongo-edge-btn:hover {
+      transform: translateY(-1px);
+      animation: jongoEdgeSpin 3.4s linear infinite;
+    }
+    .jongo-edge-btn:hover::before {
+      opacity: 0.42;
+      animation: jongoEdgeSpin 3.4s linear infinite;
+    }
+
+    .jongo-edge-btn:active {
+      transform: translateY(0);
+    }
+
+    .jongo-edge-btn:focus-visible {
+      outline: 2px solid var(--j-cyan);
+      outline-offset: 3px;
+    }
+
+    /* Always-on subtle rotating border variant */
+    .jongo-edge-btn.always-alive {
+      animation: jongoEdgeSpin 6s linear infinite;
+    }
+
+    @keyframes jongoEdgeSpin {
+      to { --jongo-angle: 480deg; }
+    }
+
+    /* Clean static version (no animation) */
+    .jongo-edge-btn.static-edge {
+      background:
+        linear-gradient(var(--btn-surface), var(--btn-surface)) padding-box,
+        linear-gradient(115deg, var(--j-coral), var(--j-amber), var(--j-orange), var(--j-cyan), var(--j-mint)) border-box;
+      animation: none !important;
+    }
+    .jongo-edge-btn.static-edge:hover::before {
+      opacity: 0.25;
+      animation: none !important;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .compare-box {
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px dashed var(--rule);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .compare-box small {
+      color: var(--ink-muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .jongo-edge-btn,
+      .jongo-edge-btn::before {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span class="topbar-badge">J</span>
+    <span style="font-size:12px;font-weight:600;color:var(--ink-muted)">Gradient-Edge Buttons</span>
+    <button type="button" class="theme-btn" id="themeBtn">Dark</button>
+  </div>
+
+  <main class="wrap">
+    <header class="intro">
+      <h1>Gemini-Style Gradient-Edge Buttons</h1>
+      <p>Normal solid button surface inside, crisp <strong>JONGO</strong> 5-color gradient strictly around the border edge — toggle Dark/Light mode or hover any button to see the soft animated edge glow.</p>
+      <div class="swatches">
+        <span class="swatch"><i style="background:#ff565c"></i>#ff565c</span>
+        <span class="swatch"><i style="background:#fe9e17"></i>#fe9e17</span>
+        <span class="swatch"><i style="background:#ff8701"></i>#ff8701</span>
+        <span class="swatch"><i style="background:#00ccfe"></i>#00ccfe</span>
+        <span class="swatch"><i style="background:#31d795"></i>#31d795</span>
+      </div>
+    </header>
+
+    <section class="panel">
+      <span class="panel-label">Before vs. After</span>
+      <div class="compare-grid">
+        <div class="compare-box">
+          <button type="button" class="btn-old-gradient">Start a project</button>
+          <small><strong>Before:</strong> Full gradient fill across the whole button.</small>
+        </div>
+        <div class="compare-box">
+          <button type="button" class="jongo-edge-btn">Start a project</button>
+          <small><strong>After (hover me):</strong> Clean normal fill with JONGO gradient strictly on the edge + soft glow on hover.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <span class="panel-label">Ready-to-Use Variants (Hover to Preview)</span>
+      <div class="btn-row">
+        <button type="button" class="jongo-edge-btn">Start a project</button>
+        <button type="button" class="jongo-edge-btn rounded">Explore our work</button>
+        <button type="button" class="jongo-edge-btn thick always-alive">Book a call <span aria-hidden="true">→</span></button>
+        <button type="button" class="jongo-edge-btn static-edge">Static edge</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      themeBtn.textContent = isDark ? 'Dark' : 'Light';
+    });
+  </script>
+</body>
+</html>
