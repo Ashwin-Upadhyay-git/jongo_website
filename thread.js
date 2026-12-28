@@ -9,6 +9,7 @@
   const about = document.querySelector("#about");
   const contact = document.querySelector("#contact");
   const orbitStub = document.querySelector(".outgoing-svg");
+  const orbitIncoming = document.querySelector(".incoming-svg");
   const services = document.querySelector("#services");
   const capabilities = document.querySelector("#capabilities");
   const orbitScene = document.querySelector(".orbit-scene");
@@ -16,7 +17,7 @@
   const servicesRail = document.querySelector(".left-rail");
   const whyRail = document.querySelector(".spotlight-rail");
   const howStage = document.querySelector("#howStage");
-  if (!main || !about || !contact || !orbitStub || !services || !capabilities || !orbitScene || !orbitArcs || !servicesRail || !whyRail || !howStage || !("ResizeObserver" in window)) return;
+  if (!main || !about || !contact || !orbitStub || !orbitIncoming || !services || !capabilities || !orbitScene || !orbitArcs || !servicesRail || !whyRail || !howStage || !("ResizeObserver" in window)) return;
 
   const TIP_AT = 0.65;          // the tip sits this far down the viewport
   const SIDEWAYS_SCROLL = 0.45; // px of scroll per px of horizontal line
@@ -51,8 +52,9 @@
   let split = 0; // drawn length at which the line enters the orbit
   let frame = 0;
   let gaps = [];
-  let orbitEntryY = 0;
-  let orbitExitY = 0;
+  let handoffStart = 0;
+  let handoffEnd = 0;
+  let lastTip = 0;
 
   // offsetTop/Left ignore CSS transforms, so reveal animations don't skew this.
   function box(element) {
@@ -71,27 +73,31 @@
     const origin = main.getBoundingClientRect();
     const ring = orbitArcs.getBoundingClientRect();
     const stub = orbitStub.getBoundingClientRect();
-    const scene = box(orbitScene);
-    const stacked = scene.y > box(capabilities.querySelector(".capabilities__copy")).y + 100;
-    // Cross over to the orbit in the empty space above it.
-    const entryY = stacked ? scene.y - 16 : box(capabilities).y + 40;
-    const orbitX = ring.left + ring.width / 2 - origin.left;
-    const ringTop = ring.top - origin.top + (ring.height * 2) / 396;
-    const exitY = Math.max(stub.bottom - origin.top + CORNER, box(services).y + 36);
-    orbitEntryY = entryY;
-    orbitExitY = exitY;
+    const scale = ring.width / 396;
+    const stageTop = ring.top - origin.top;
+    const viewport = window.innerHeight;
+    // Hand off exactly at the orbit's incoming start and outgoing end.
+    // orbit.js maps 85vh -> 4vh of stage top; TIP_AT = 0.65 converts that to scan coords.
+    const incomingX = ring.left - origin.left + 128 * scale;
+    // Inline SVGs use xMidYMid meet, so account for vertical letterboxing on scaled stages.
+    const entryY = orbitIncoming.getBoundingClientRect().top + (124 - 124 * scale) / 2 - origin.top;
+    const outgoingX = ring.left - origin.left + 198 * scale;
+    const exitY = stub.bottom - origin.top - (76 - 76 * scale) / 2;
+    const incomingAt = stageTop - viewport * (0.85 - TIP_AT);
+    const outgoingAt = stageTop + viewport * (TIP_AT - 0.04);
+    handoffStart = incomingAt;
+    handoffEnd = outgoingAt;
     const points = [{ x: gutter, y: shell.y }];
     const aboutCopy = box(about.querySelector(".statement__content .eyebrow"));
     points.push({ x: gutter, y: aboutCopy.y + aboutCopy.height / 2 });
-    const sweep = Math.min(310, orbitX - gutter - CORNER * 2);
-    points.push({ x: gutter, y: entryY }, { x: orbitX - sweep, y: entryY }, { x: orbitX, y: ringTop, curve: true });
-    // The orbit carries the journey from here; the line resumes at its stub.
     points.push(
-      { x: orbitX, y: stub.top - origin.top, jump: true },
-      { x: orbitX, y: exitY },
+      { x: gutter, y: entryY, at: incomingAt - 140 },
+      { x: incomingX, y: entryY, at: incomingAt },
     );
+    // The orbit owns the split arcs and outgoing path until the rejoined dot.
+    points.push({ x: outgoingX, y: exitY, jump: true, at: outgoingAt });
+
     // Where the tip should sit on screen to stay in step with each section's own reveal.
-    const viewport = window.innerHeight;
     const focus = (y, share) => y + viewport * (TIP_AT - share);
 
     // 03 and 04: run straight from one rail to the next.
@@ -103,7 +109,7 @@
     const crossToWhy = box(document.querySelector("#why .eyebrow")).y - 80;
     const whyBottom = why4.y + why4.height + 24;
     points.push(
-      { x: servicesX, y: exitY },
+      { x: servicesX, y: exitY, at: outgoingAt + 80 },
       { x: servicesX, y: services3.y - 12, at: focus(services3.y - 12, 0.56) },
       { x: servicesX, y: services3.y + services3.height, at: focus(services3.y + services3.height, 0.56) },
       { x: servicesX, y: crossToWhy },
@@ -144,10 +150,9 @@
     return points;
   }
 
-  // Where a rail would cross a heading, or where the orbit owns its own
-  // incoming/outgoing paths, the global line passes behind the gap instead.
+  // Where a rail would cross a heading, the line passes behind it instead.
   function gapsBehindHeadings() {
-    const headingGaps = [["#services", servicesRail], ["#why", whyRail]].flatMap(([section, rail]) => {
+    return [["#services", servicesRail], ["#why", whyRail]].flatMap(([section, rail]) => {
       const x = box(rail).x + box(rail).width / 2;
       const crossed = [...document.querySelectorAll(`${section} :is(.section-heading, .why-header) :is(h2, p)`)].filter((element) => {
         const own = element.getBoundingClientRect();
@@ -161,14 +166,6 @@
       const bottom = Math.max(...crossed.map((c) => c.y + c.height)) + 14;
       return [{ x: x - 14, y: top, width: 28, height: bottom - top }];
     });
-    const scene = box(orbitScene);
-    const orbitGap = {
-      x: scene.x - 30,
-      y: orbitEntryY - 30,
-      width: scene.width + 60,
-      height: Math.max(0, orbitExitY - orbitEntryY + 60)
-    };
-    return [...headingGaps, orbitGap];
   }
 
   function towards(from, to, distance) {
@@ -195,7 +192,7 @@
         d += ` M${point.x} ${point.y}`;
         split = keys[keys.length - 1].length;
         splitAt = d.lastIndexOf(" M");
-        at = Math.max(point.y, at + 1);
+        at = point.at ?? Math.max(point.y, at + 1);
         keys.push({ at, length: keys[keys.length - 1].length });
         continue;
       }
@@ -257,6 +254,7 @@
     const mainTop = main.getBoundingClientRect().top + window.scrollY;
     const base = window.scrollY - mainTop + viewport * TIP_AT;
     const tip = base + Math.max(0, keys[keys.length - 1].at - base) * nearEnd;
+    lastTip = tip;
 
     if (tip <= keys[0].at) return 0;
     const index = keys.findIndex((key) => key.at >= tip);
@@ -279,7 +277,9 @@
     head.setAttribute("cx", point.x);
     head.setAttribute("cy", point.y);
     const behind = gaps.some((g) => point.x > g.x && point.x < g.x + g.width && point.y > g.y && point.y < g.y + g.height);
-    head.style.opacity = drawn > 0 && !behind ? "1" : "0";
+    // During the orbit handoff, orbit.js owns the glowing traveling dot.
+    const inOrbit = !reducedMotion.matches && lastTip > handoffStart + 1 && lastTip < handoffEnd - 1;
+    head.style.opacity = drawn > 0 && !behind && !inOrbit ? "1" : "0";
     window.dispatchEvent(new CustomEvent("thread:render", { detail: { x: point.x, y: point.y } }));
   }
 
