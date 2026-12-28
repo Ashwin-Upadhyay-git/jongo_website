@@ -91,6 +91,7 @@
         for (let i = 0; i < rects.length; i++) {
           const d = distToRect(x, y, rects[i]);
           if (d < minDist) minDist = d;
+          if (minDist === 0) break;
         }
         const t = Math.max(0, Math.min(1, 1 - minDist / REACH));
         const prox = t * t * (3 - 2 * t);

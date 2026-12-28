@@ -287,11 +287,37 @@
     if (!frame) frame = requestAnimationFrame(render);
   };
 
+  // Rebuild geometry only after layout height settles, so expanding rows and
+  // pillars don't force a full path rebuild on every transition frame.
+  let buildFrame = 0;
+  let lastHeight = main.offsetHeight;
+  let quietFrames = 0;
+  function scheduleBuild() {
+    if (buildFrame) return;
+    buildFrame = requestAnimationFrame(() => {
+      buildFrame = 0;
+      const height = main.offsetHeight;
+      if (height !== lastHeight) {
+        lastHeight = height;
+        quietFrames = 0;
+        scheduleBuild();
+        return;
+      }
+      quietFrames += 1;
+      if (quietFrames >= 6) {
+        quietFrames = 0;
+        build();
+      } else {
+        scheduleBuild();
+      }
+    });
+  }
+
   window.addEventListener("scroll", requestRender, { passive: true });
   reducedMotion.addEventListener?.("change", requestRender);
-  const observer = new ResizeObserver(build);
+  const observer = new ResizeObserver(scheduleBuild);
   // The rails' wrappers change height as service rows and pillars open.
   [main, servicesRail.parentElement, whyRail.parentElement, howStage].forEach((el) => observer.observe(el));
-  window.addEventListener("resize", build);
-  document.fonts?.ready.then(build);
+  window.addEventListener("resize", scheduleBuild);
+  document.fonts?.ready.then(scheduleBuild);
 })();

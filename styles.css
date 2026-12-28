@@ -114,6 +114,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 100px;
   overscroll-behavior-y: none;
+  overflow-anchor: none;
 }
 
 body {

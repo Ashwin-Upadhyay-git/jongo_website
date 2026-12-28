@@ -248,10 +248,9 @@
     // Activate a row only once the orange thread's tip actually reaches it.
     const mainTop = main.getBoundingClientRect().top + window.scrollY;
     const tipY = Number(threadHead.getAttribute("cy")) + mainTop;
-    const thresholds = serviceRows.map((row) => {
-      const rect = row.getBoundingClientRect();
-      return rect.top + window.scrollY + Math.min(46, rect.height * 0.45);
-    });
+    // Use settled geometry so expanding/collapsing rows cannot shift thresholds
+    // mid-transition and cause activation flicker.
+    const thresholds = serviceRows.map((_, i) => serviceNodeY(i));
     let activeIdx = -1;
     for (let i = 0; i < thresholds.length; i += 1) {
       if (tipY >= thresholds[i]) activeIdx = i;
@@ -287,10 +286,10 @@
     // Activate a pillar only once the orange thread's tip actually reaches it.
     const mainTop = main.getBoundingClientRect().top + window.scrollY;
     const tipY = Number(threadHead.getAttribute("cy")) + mainTop;
-    const thresholds = whyItems.map((item) => {
-      const rect = item.getBoundingClientRect();
-      return rect.top + window.scrollY + Math.min(40, rect.height * 0.45);
-    });
+    const wrapTop = whyWrap.getBoundingClientRect().top + window.scrollY;
+    const collapsed = whyItems.find((item) => !item.classList.contains("is-active"));
+    const itemHeight = collapsed ? collapsed.offsetHeight : 68;
+    const thresholds = whyItems.map((_, i) => wrapTop + i * itemHeight + 30);
     let activeIdx = -1;
     for (let i = 0; i < thresholds.length; i += 1) {
       if (tipY >= thresholds[i]) activeIdx = i;
@@ -353,38 +352,41 @@
     });
   }
 
-  function serviceThreshold(row) {
-    const rect = row.getBoundingClientRect();
-    return rect.top + window.scrollY + Math.min(46, rect.height * 0.45);
+  // The thread tip sits at scrollY + 56vh. In the settled state every earlier row
+  // is collapsed, so the clicked row's node sits at a fixed, predictable position.
+  function serviceNodeY(index) {
+    const listTop = servicesWrap.getBoundingClientRect().top + window.scrollY;
+    const collapsed = serviceRows.find((row) => !row.classList.contains("is-active"));
+    const rowHeight = collapsed ? collapsed.offsetHeight : 93;
+    return listTop + index * rowHeight + 40;
   }
 
   serviceRows.forEach((row, i) => {
     row.querySelector(".row-trigger")?.addEventListener("click", () => {
       if (!servicesWrap) return;
-      // The thread tip sits at scrollY + 56vh, matching the tip-driven row activation.
-      // A small overshoot guarantees the tip crosses the row threshold.
-      const target = () => serviceThreshold(row) + 12 - window.innerHeight * 0.56;
-      // Jump instantly, then re-check after layout settles: collapsing/expanding
-      // rows shift later rows, so recompute until the tip lands on the clicked row.
-      let frames = 0;
-      let nudges = 0;
-      window.scrollTo({ top: target(), behavior: "instant" });
-      function settle() {
-        if (row.classList.contains("is-active")) return;
-        frames += 1;
-        if (frames < 3) {
-          requestAnimationFrame(settle);
-          return;
+      const target = () => serviceNodeY(i) + 2 - window.innerHeight * 0.56;
+      window.scrollTo({ top: target(), behavior: reducedMotion.matches ? "auto" : "smooth" });
+      // One exact final snap if the browser's smooth scroll stopped short.
+      if (!reducedMotion.matches) {
+        let done = false;
+        const correct = () => {
+          if (done) return;
+          done = true;
+          const want = target();
+          if (Math.abs(want - window.scrollY) > 3) {
+            window.scrollTo({ top: want, behavior: "instant" });
+          }
+        };
+        if ("onscrollend" in window) window.addEventListener("scrollend", correct, { once: true });
+        let frames = 0;
+        function fallback() {
+          if (done) return;
+          frames += 1;
+          if (frames > 25) correct();
+          else requestAnimationFrame(fallback);
         }
-        const want = target();
-        if (Math.abs(want - window.scrollY) > 4 && nudges < 3) {
-          nudges += 1;
-          frames = 0;
-          window.scrollTo({ top: want, behavior: "instant" });
-          requestAnimationFrame(settle);
-        }
+        requestAnimationFrame(fallback);
       }
-      requestAnimationFrame(settle);
     });
   });
 
