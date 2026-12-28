@@ -217,11 +217,14 @@
     });
   }
 
+  let passedServiceIndex = 0;
+
   function applyServiceState(activeIdx, p) {
+    if (activeIdx > passedServiceIndex) passedServiceIndex = activeIdx;
     serviceRows.forEach((row, i) => {
       const isActive = i === activeIdx;
       row.classList.toggle("is-active", isActive);
-      row.classList.toggle("is-passed", i <= activeIdx);
+      row.classList.toggle("is-passed", i <= passedServiceIndex);
       const trigger = row.querySelector(".row-trigger");
       if (!trigger) return;
       if (isActive) trigger.setAttribute("aria-current", "true");
@@ -230,33 +233,17 @@
     if (servicesRailFill) servicesRailFill.style.transform = `scaleY(${clamp(p).toFixed(4)})`;
   }
 
+  // Pure scroll-position mapping, matching the reference animation exactly.
   function updateServicesRows() {
     if (!servicesWrap || !serviceRows.length) return;
     if (reducedMotion.matches) {
       applyServiceState(0, 0);
       return;
     }
-    // thread.js loads after script.js, so query the tip lazily on each update.
-    const threadHead = document.querySelector(".thread__head");
-    if (!threadHead || !main) {
-      const rect = servicesWrap.getBoundingClientRect();
-      const p = clamp((window.innerHeight * .56 - rect.top) / Math.max(1, rect.height));
-      const activeIdx = Math.min(serviceRows.length - 1, Math.floor(clamp(p, 0, .999) * serviceRows.length));
-      applyServiceState(activeIdx, p);
-      return;
-    }
-    // Activate a row only once the orange thread's tip actually reaches it.
-    const mainTop = main.getBoundingClientRect().top + window.scrollY;
-    const tipY = Number(threadHead.getAttribute("cy")) + mainTop;
-    // Use settled geometry so expanding/collapsing rows cannot shift thresholds
-    // mid-transition and cause activation flicker.
-    const thresholds = serviceRows.map((_, i) => serviceNodeY(i));
-    let activeIdx = -1;
-    for (let i = 0; i < thresholds.length; i += 1) {
-      if (tipY >= thresholds[i]) activeIdx = i;
-    }
-    const span = Math.max(1, thresholds[thresholds.length - 1] - thresholds[0]);
-    applyServiceState(activeIdx, (tipY - thresholds[0]) / span);
+    const rect = servicesWrap.getBoundingClientRect();
+    const p = clamp((window.innerHeight * .56 - rect.top) / Math.max(1, rect.height));
+    const activeIdx = Math.min(serviceRows.length - 1, Math.floor(clamp(p, 0, .999) * serviceRows.length));
+    applyServiceState(activeIdx, p);
   }
 
   function applyWhyState(activeIdx, p) {
@@ -275,27 +262,10 @@
       applyWhyState(0, 0);
       return;
     }
-    const threadHead = document.querySelector(".thread__head");
-    if (!threadHead || !main) {
-      const rect = whyWrap.getBoundingClientRect();
-      const p = clamp((window.innerHeight * .58 - rect.top) / Math.max(1, rect.height));
-      const activeIdx = Math.min(whyItems.length - 1, Math.floor(clamp(p, 0, .999) * whyItems.length));
-      applyWhyState(activeIdx, p);
-      return;
-    }
-    // Activate a pillar only once the orange thread's tip actually reaches it.
-    const mainTop = main.getBoundingClientRect().top + window.scrollY;
-    const tipY = Number(threadHead.getAttribute("cy")) + mainTop;
-    const wrapTop = whyWrap.getBoundingClientRect().top + window.scrollY;
-    const collapsed = whyItems.find((item) => !item.classList.contains("is-active"));
-    const itemHeight = collapsed ? collapsed.offsetHeight : 68;
-    const thresholds = whyItems.map((_, i) => wrapTop + i * itemHeight + 30);
-    let activeIdx = -1;
-    for (let i = 0; i < thresholds.length; i += 1) {
-      if (tipY >= thresholds[i]) activeIdx = i;
-    }
-    const span = Math.max(1, thresholds[thresholds.length - 1] - thresholds[0]);
-    applyWhyState(activeIdx, (tipY - thresholds[0]) / span);
+    const rect = whyWrap.getBoundingClientRect();
+    const p = clamp((window.innerHeight * .58 - rect.top) / Math.max(1, rect.height));
+    const activeIdx = Math.min(whyItems.length - 1, Math.floor(clamp(p, 0, .999) * whyItems.length));
+    applyWhyState(activeIdx, p);
   }
 
   function rebuildHowPath() {
@@ -352,41 +322,13 @@
     });
   }
 
-  // The thread tip sits at scrollY + 56vh. In the settled state every earlier row
-  // is collapsed, so the clicked row's node sits at a fixed, predictable position.
-  function serviceNodeY(index) {
-    const listTop = servicesWrap.getBoundingClientRect().top + window.scrollY;
-    const collapsed = serviceRows.find((row) => !row.classList.contains("is-active"));
-    const rowHeight = collapsed ? collapsed.offsetHeight : 93;
-    return listTop + index * rowHeight + 40;
-  }
-
   serviceRows.forEach((row, i) => {
     row.querySelector(".row-trigger")?.addEventListener("click", () => {
       if (!servicesWrap) return;
-      const target = () => serviceNodeY(i) + 2 - window.innerHeight * 0.56;
-      window.scrollTo({ top: target(), behavior: reducedMotion.matches ? "auto" : "smooth" });
-      // One exact final snap if the browser's smooth scroll stopped short.
-      if (!reducedMotion.matches) {
-        let done = false;
-        const correct = () => {
-          if (done) return;
-          done = true;
-          const want = target();
-          if (Math.abs(want - window.scrollY) > 3) {
-            window.scrollTo({ top: want, behavior: "instant" });
-          }
-        };
-        if ("onscrollend" in window) window.addEventListener("scrollend", correct, { once: true });
-        let frames = 0;
-        function fallback() {
-          if (done) return;
-          frames += 1;
-          if (frames > 25) correct();
-          else requestAnimationFrame(fallback);
-        }
-        requestAnimationFrame(fallback);
-      }
+      const rect = servicesWrap.getBoundingClientRect();
+      const targetP = (i + 0.5) / serviceRows.length;
+      const targetY = window.scrollY + rect.top - (window.innerHeight * 0.56 - targetP * rect.height);
+      window.scrollTo({ top: targetY, behavior: reducedMotion.matches ? "auto" : "smooth" });
     });
   });
 
@@ -509,11 +451,6 @@
   }
 
   rebuildHowPath();
-  // Keep row/pillar focus locked to the exact frame of the orange thread tip.
-  window.addEventListener("thread:render", () => {
-    updateServicesRows();
-    updateWhySpotlight();
-  });
   window.addEventListener("scroll", requestScrollUpdate, { passive: true });
   window.addEventListener("resize", handleResize, { passive: true });
   window.addEventListener("load", () => {

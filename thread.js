@@ -280,37 +280,18 @@
     // During the orbit handoff, orbit.js owns the glowing traveling dot.
     const inOrbit = !reducedMotion.matches && lastTip > handoffStart + 1 && lastTip < handoffEnd - 1;
     head.style.opacity = drawn > 0 && !behind && !inOrbit ? "1" : "0";
-    window.dispatchEvent(new CustomEvent("thread:render", { detail: { x: point.x, y: point.y } }));
   }
 
   const requestRender = () => {
     if (!frame) frame = requestAnimationFrame(render);
   };
 
-  // Rebuild geometry only after layout height settles, so expanding rows and
-  // pillars don't force a full path rebuild on every transition frame.
-  let buildFrame = 0;
-  let lastHeight = main.offsetHeight;
-  let quietFrames = 0;
+  // Rebuild geometry once after layout height settles, not on every
+  // transition frame of expanding rows and pillars.
+  let buildTimer = 0;
   function scheduleBuild() {
-    if (buildFrame) return;
-    buildFrame = requestAnimationFrame(() => {
-      buildFrame = 0;
-      const height = main.offsetHeight;
-      if (height !== lastHeight) {
-        lastHeight = height;
-        quietFrames = 0;
-        scheduleBuild();
-        return;
-      }
-      quietFrames += 1;
-      if (quietFrames >= 6) {
-        quietFrames = 0;
-        build();
-      } else {
-        scheduleBuild();
-      }
-    });
+    clearTimeout(buildTimer);
+    buildTimer = setTimeout(build, 140);
   }
 
   window.addEventListener("scroll", requestRender, { passive: true });
