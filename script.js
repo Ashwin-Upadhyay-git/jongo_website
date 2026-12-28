@@ -353,13 +353,38 @@
     });
   }
 
+  function serviceThreshold(row) {
+    const rect = row.getBoundingClientRect();
+    return rect.top + window.scrollY + Math.min(46, rect.height * 0.45);
+  }
+
   serviceRows.forEach((row, i) => {
     row.querySelector(".row-trigger")?.addEventListener("click", () => {
       if (!servicesWrap) return;
-      const rect = servicesWrap.getBoundingClientRect();
-      const targetP = (i + .5) / serviceRows.length;
-      const targetY = window.scrollY + rect.top - (window.innerHeight * .56 - targetP * rect.height);
-      window.scrollTo({ top: targetY, behavior: reducedMotion.matches ? "auto" : "smooth" });
+      // The thread tip sits at scrollY + 56vh, matching the tip-driven row activation.
+      // A small overshoot guarantees the tip crosses the row threshold.
+      const target = () => serviceThreshold(row) + 12 - window.innerHeight * 0.56;
+      // Jump instantly, then re-check after layout settles: collapsing/expanding
+      // rows shift later rows, so recompute until the tip lands on the clicked row.
+      let frames = 0;
+      let nudges = 0;
+      window.scrollTo({ top: target(), behavior: "instant" });
+      function settle() {
+        if (row.classList.contains("is-active")) return;
+        frames += 1;
+        if (frames < 3) {
+          requestAnimationFrame(settle);
+          return;
+        }
+        const want = target();
+        if (Math.abs(want - window.scrollY) > 4 && nudges < 3) {
+          nudges += 1;
+          frames = 0;
+          window.scrollTo({ top: want, behavior: "instant" });
+          requestAnimationFrame(settle);
+        }
+      }
+      requestAnimationFrame(settle);
     });
   });
 
