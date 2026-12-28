@@ -51,6 +51,8 @@
   let split = 0; // drawn length at which the line enters the orbit
   let frame = 0;
   let gaps = [];
+  let orbitEntryY = 0;
+  let orbitExitY = 0;
 
   // offsetTop/Left ignore CSS transforms, so reveal animations don't skew this.
   function box(element) {
@@ -76,6 +78,8 @@
     const orbitX = ring.left + ring.width / 2 - origin.left;
     const ringTop = ring.top - origin.top + (ring.height * 2) / 396;
     const exitY = Math.max(stub.bottom - origin.top + CORNER, box(services).y + 36);
+    orbitEntryY = entryY;
+    orbitExitY = exitY;
     const points = [{ x: gutter, y: shell.y }];
     const aboutCopy = box(about.querySelector(".statement__content .eyebrow"));
     points.push({ x: gutter, y: aboutCopy.y + aboutCopy.height / 2 });
@@ -140,9 +144,10 @@
     return points;
   }
 
-  // Where a rail would cross a heading, the line passes behind it instead.
+  // Where a rail would cross a heading, or where the orbit owns its own
+  // incoming/outgoing paths, the global line passes behind the gap instead.
   function gapsBehindHeadings() {
-    return [["#services", servicesRail], ["#why", whyRail]].flatMap(([section, rail]) => {
+    const headingGaps = [["#services", servicesRail], ["#why", whyRail]].flatMap(([section, rail]) => {
       const x = box(rail).x + box(rail).width / 2;
       const crossed = [...document.querySelectorAll(`${section} :is(.section-heading, .why-header) :is(h2, p)`)].filter((element) => {
         const own = element.getBoundingClientRect();
@@ -156,6 +161,14 @@
       const bottom = Math.max(...crossed.map((c) => c.y + c.height)) + 14;
       return [{ x: x - 14, y: top, width: 28, height: bottom - top }];
     });
+    const scene = box(orbitScene);
+    const orbitGap = {
+      x: scene.x - 30,
+      y: orbitEntryY - 30,
+      width: scene.width + 60,
+      height: Math.max(0, orbitExitY - orbitEntryY + 60)
+    };
+    return [...headingGaps, orbitGap];
   }
 
   function towards(from, to, distance) {

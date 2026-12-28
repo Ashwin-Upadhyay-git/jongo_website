@@ -12,17 +12,6 @@
   const heroFirstLine = document.querySelector(".hero-title__line:not(.hero-title__line--accent)");
   const heroAccentLine = document.querySelector(".hero-title__line--accent");
   const capabilitiesCopy = document.querySelector(".capabilities__copy");
-  const orbitSection = document.querySelector("#capabilities");
-  const orbit = {
-    incomingPath: document.querySelector("#incomingPath"),
-    ringWrap: document.querySelector("#orbitRingWrap"),
-    arcLeft: document.querySelector("#arcLeft"),
-    arcRight: document.querySelector("#arcRight"),
-    outgoingPath: document.querySelector("#outgoingPath"),
-    centerLine1: document.querySelector("#centerLine1"),
-    centerLine2: document.querySelector("#centerLine2")
-  };
-  const orbitBadgeSlots = [...document.querySelectorAll(".orbit-badge-slot")];
   const main = document.querySelector("#main");
   const servicesWrap = document.querySelector("#servicesWrap");
   const servicesRailFill = document.querySelector("#servicesRailFill");
@@ -38,12 +27,6 @@
   const howCards = [...document.querySelectorAll(".step-card")];
   const wmStage = document.querySelector("#wmStage");
   const wmInks = [...document.querySelectorAll("#wmStage .wm-ink")];
-  const orbitBadges = [
-    { startAngle: -90, endAngle: -135 },
-    { startAngle: 0, endAngle: -45 },
-    { startAngle: 90, endAngle: 45 },
-    { startAngle: 180, endAngle: 135 }
-  ];
   const themeToggle = document.querySelector(".theme-toggle");
   const menuToggle = document.querySelector(".menu-toggle");
   const navigation = document.querySelector(".nav-links");
@@ -232,68 +215,6 @@
       if (amount === 1) color = ink;
       word.style.color = color;
     });
-  }
-
-  function getProgressIn(element, scrollY) {
-    if (!element) return 0;
-    const top = element.getBoundingClientRect().top + scrollY;
-    const height = element.offsetHeight;
-    const start = top - window.innerHeight * 0.82;
-    const end = top + height - window.innerHeight * 0.22;
-    return clamp((scrollY - start) / Math.max(1, end - start));
-  }
-
-  function renderCapabilityOrbit(progress) {
-    const {
-      incomingPath, ringWrap, arcLeft, arcRight,
-      outgoingPath, centerLine1, centerLine2
-    } = orbit;
-    if (
-      !incomingPath || !ringWrap || !arcLeft || !arcRight ||
-      !outgoingPath || !centerLine1 || !centerLine2 ||
-      orbitBadgeSlots.length !== 4
-    ) return;
-
-    const p = clamp(progress);
-
-    // 0 → 36%: the incoming line curves down to top center.
-    const inProgress = clamp(p / .36);
-    incomingPath.setAttribute("stroke-dasharray", `${inProgress.toFixed(4)} 1`);
-
-    // 36% → 64%: dashed ring expands, badges open to the corners, center text rises.
-    const openRaw = clamp((p - .36) / .28);
-    const openEased = easeOutExpo(openRaw);
-    ringWrap.style.transform = `scale(${lerp(.42, 1, openEased).toFixed(4)})`;
-    ringWrap.style.opacity = clamp(openRaw * 2.4).toFixed(3);
-    ringWrap.classList.toggle("is-open", p >= .36 && p < .995);
-
-    orbitBadgeSlots.forEach((slot, index) => {
-      const { startAngle, endAngle } = orbitBadges[index];
-      const angle = lerp(startAngle, endAngle, openEased) * Math.PI / 180;
-      const radius = lerp(20.2, 49.4, openEased);
-      slot.style.left = `${(50 + Math.cos(angle) * radius).toFixed(3)}%`;
-      slot.style.top = `${(50 + Math.sin(angle) * radius).toFixed(3)}%`;
-      slot.style.transform = `translate(-50%, -50%) scale(${lerp(1.02, .94, openEased).toFixed(3)})`;
-    });
-
-    const line1Progress = easeOutExpo(clamp((p - .42) / .18));
-    const line2Progress = easeOutExpo(clamp((p - .46) / .18));
-    centerLine1.style.transform = `translateY(${lerp(108, 0, line1Progress).toFixed(2)}%)`;
-    centerLine1.style.opacity = clamp(line1Progress * 1.5).toFixed(3);
-    centerLine2.style.transform = `translateY(${lerp(108, 0, line2Progress).toFixed(2)}%)`;
-    centerLine2.style.opacity = clamp(line2Progress * 1.5).toFixed(3);
-
-    // 36% → 90%: the left and right semicircle arcs draw themselves.
-    const arcProgress = clamp((p - .36) / .54);
-    const showArcs = p >= .36;
-    arcLeft.setAttribute("opacity", showArcs ? "1" : "0");
-    arcRight.setAttribute("opacity", showArcs ? "1" : "0");
-    arcLeft.setAttribute("stroke-dasharray", `${arcProgress.toFixed(4)} 1`);
-    arcRight.setAttribute("stroke-dasharray", `${arcProgress.toFixed(4)} 1`);
-
-    // 88% → 100%: outgoing vertical line resumes below the orbit.
-    const outgoingProgress = clamp((p - .88) / .12);
-    outgoingPath.setAttribute("stroke-dasharray", `${outgoingProgress.toFixed(4)} 1`);
   }
 
   function applyServiceState(activeIdx, p) {
@@ -486,8 +407,6 @@
     heroShowcase?.style.setProperty("--hero-shift", `${heroProgress * 14}px`);
     updateWordSweep(scrollY);
 
-    const orbitProgress = reducedMotion.matches ? 1 : getProgressIn(orbitSection, scrollY);
-    renderCapabilityOrbit(orbitProgress);
     updateServicesRows();
     updateWhySpotlight();
     updateHowWeWork();

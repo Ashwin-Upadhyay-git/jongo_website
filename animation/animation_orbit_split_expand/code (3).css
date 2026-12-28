@@ -1,0 +1,203 @@
+:root {
+  --bg-page: #fbfcfb;
+  --bg-card: #ffffff;
+  --ink: #023426;
+
+  /* JONGO vivid orange orbit theme */
+  --accent: #ff8701;
+  --accent-glow: #fe9e17;
+  --accent-soft: rgba(255, 135, 1, 0.22);
+  --thread-track: rgba(255, 135, 1, 0.26);
+  --badge-ring: rgba(255, 135, 1, 0.36);
+  --badge-halo: 0 10px 30px -6px rgba(255, 135, 1, 0.24), 0 6px 18px -6px rgba(2, 52, 38, 0.14);
+}
+
+[data-theme="dark"] {
+  --bg-page: #0c1210;
+  --bg-card: #16201c;
+  --ink: #f1fbf6;
+
+  --accent: #ff8701;
+  --accent-glow: #fe9e17;
+  --accent-soft: rgba(255, 135, 1, 0.26);
+  --thread-track: rgba(255, 135, 1, 0.28);
+  --badge-ring: rgba(255, 135, 1, 0.42);
+  --badge-halo: 0 12px 32px -6px rgba(255, 135, 1, 0.22), 0 10px 24px -8px rgba(0, 0, 0, 0.55);
+}
+
+.orbit-viewport {
+  position: relative;
+  width: min(84vw, 396px);
+  margin: 0 auto;
+  padding-top: 120px;
+  padding-bottom: 72px;
+}
+
+.orbit-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  container-type: inline-size;
+}
+
+.incoming-svg {
+  position: absolute;
+  left: 0;
+  top: -120px;
+  width: 100%;
+  height: 124px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.outgoing-svg {
+  position: absolute;
+  left: 0;
+  bottom: -72px;
+  width: 100%;
+  height: 76px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.orbit-mask {
+  position: absolute;
+  inset: 0.4%;
+  border-radius: 9999px;
+  background: var(--bg-page);
+  z-index: 1;
+}
+
+.orbit-ring-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  transform: scale(0.42);
+  will-change: transform, opacity;
+}
+
+.orbit-ring-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 50%;
+  animation: orbitSpin 22s linear infinite;
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.orbit-arcs-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.orbit-center {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 0 12%;
+  pointer-events: none;
+}
+
+.orbit-center-clip {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.orbit-center-line {
+  display: block;
+  transform: translateY(108%);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.orbit-center-sub {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(16px, 6.2cqw, 25px);
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.orbit-center-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(20px, 7.6cqw, 31px);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin-top: 2px;
+}
+
+.orbit-badge-slot {
+  position: absolute;
+  width: 32%;
+  height: 32%;
+  z-index: 10;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  will-change: left, top, transform;
+}
+
+.orbit-badge {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--badge-ring);
+  box-shadow: var(--badge-halo);
+  display: grid;
+  place-items: center;
+  transition: border-color 0.25s ease, background 0.35s ease;
+}
+
+.orbit-badge svg {
+  width: 62%;
+  height: 62%;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.orbit-badge svg text {
+  stroke: none;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.orbit-badge-web svg { stroke: #137a55; }
+[data-theme="dark"] .orbit-badge-web svg { stroke: #32d68d; }
+.orbit-badge-mobile svg { stroke: var(--ink); }
+[data-theme="dark"] .orbit-badge-mobile svg { stroke: #f1fbf6; }
+.orbit-badge-automation svg { stroke: #7c3aed; }
+[data-theme="dark"] .orbit-badge-automation svg { stroke: #a78bfa; }
+.orbit-badge-agents svg { stroke: #07708e; }
+[data-theme="dark"] .orbit-badge-agents svg { stroke: #35c5ed; }
+
+@media (max-width: 900px) {
+  .orbit-viewport { padding-top: 96px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring-svg { animation: none !important; }
+}
