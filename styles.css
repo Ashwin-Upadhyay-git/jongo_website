@@ -1095,6 +1095,9 @@ h2.tech-title {
 .service-tech-tag[data-tech="webhook"] { --tech-color: #d58b13; }
 .service-tech-tag[data-tech="human"] { --tech-color: #218c62; }
 .service-tech-tag[data-tech="audit"] { --tech-color: #c96b32; }
+.service-tech-tag[data-tech="n8n"] { --tech-color: #ea4b71; }
+.service-tech-tag[data-tech="power-automate"] { --tech-color: #0078d4; }
+.service-tech-tag[data-tech="zapier"] { --tech-color: #ff4f00; }
 
 /* ---------- 04 — WHY JONGO (scroll spotlight) ---------- */
 .why-section {
