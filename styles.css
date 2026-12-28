@@ -1378,16 +1378,6 @@ h2.tech-title {
   color: #ff8701;
   border-bottom-color: #ff8701;
 }
-.footer-bottom-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-  padding: 0 0 28px;
-  color: var(--muted);
-  font-size: 13.5px;
-}
 .footer-divider-bar {
   width: 100%;
   height: 1px;
@@ -1395,6 +1385,62 @@ h2.tech-title {
   border: 0;
   background: var(--line);
 }
+.footer-utility-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 28px;
+  padding: 28px 0 36px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.footer-utility-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 32px;
+}
+.footer-legal {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+.footer-legal a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.footer-legal a:hover { color: var(--ink); }
+.footer-legal .sep {
+  width: 1px;
+  height: 14px;
+  background: var(--line);
+}
+.footer-socials {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.social-circle {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 8%);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background .2s ease, transform .2s ease, color .2s ease;
+}
+[data-theme="light"] .social-circle { background: rgb(23 25 28 / 6%); }
+.social-circle:hover {
+  background: rgb(255 255 255 / 15%);
+  color: #ff8701;
+  transform: translateY(-2px);
+}
+[data-theme="light"] .social-circle:hover { background: rgb(23 25 28 / 12%); }
+.social-circle svg { display: block; width: 16px; height: 16px; }
 .footer-wordmark-stage {
   position: relative;
   width: 100%;
@@ -1647,7 +1693,8 @@ h2.tech-title {
   .jongo-footer { padding-top: 48px; }
   .footer-inner { padding: 0 22px; }
   .footer-grid { grid-template-columns: 1fr; gap: 32px; padding-bottom: 40px; }
-  .footer-bottom-meta { flex-direction: column; align-items: flex-start; padding-bottom: 22px; }
+  .footer-utility-bar { flex-direction: column; align-items: flex-start; padding: 24px 0 28px; }
+  .footer-utility-right { flex-direction: column; align-items: flex-start; gap: 18px; }
 }
 
 @media (max-width: 420px) {
