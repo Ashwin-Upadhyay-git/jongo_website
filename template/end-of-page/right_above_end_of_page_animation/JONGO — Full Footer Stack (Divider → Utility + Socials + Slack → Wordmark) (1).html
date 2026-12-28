@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JONGO — Full Footer Stack Preview (Links + Legal + Bar + HD Wordmark)</title>
+  <title>JONGO — Full Footer Stack (Divider → Utility + Socials + Slack → Wordmark)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -21,6 +21,8 @@
       --ink-muted: #989ea8;
       --ink-heading: #8e95a0;
       --rule: rgba(255, 255, 255, 0.14);
+      --pill-bg: rgba(255, 255, 255, 0.08);
+      --pill-bg-hover: rgba(255, 255, 255, 0.15);
 
       --j-coral: #ff565c;
       --j-amber: #fe9e17;
@@ -40,7 +42,9 @@
       --ink: #17191c;
       --ink-muted: #5d6166;
       --ink-heading: #6f747c;
-      --rule: rgba(23, 25, 28, 0.15);
+      --rule: rgba(23, 25, 28, 0.13);
+      --pill-bg: rgba(23, 25, 28, 0.06);
+      --pill-bg-hover: rgba(23, 25, 28, 0.12);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -154,10 +158,10 @@
     .cta-mail:hover { color: var(--ink); }
 
     /* =====================================================================
-       NEW FOOTER BLOCK (EXACT ORDER FROM YOUR 3 SCREENSHOTS)
-       1. 3-column link grid (NAVIGATE / SERVICES / CONTACT)
-       2. Copyright & tags row (© 2026 JONGO... | Web · Mobile · AI · Agents)
-       3. Full-width thin horizontal bar
+       FOOTER ORDER:
+       1. 3-column links (NAVIGATE / SERVICES / CONTACT)
+       2. Full-width 1px horizontal divider line
+       3. Utility bar: © 2026 JONGO | Terms | Privacy | Social icons | Back to top ↑
        4. Giant HD scroll-driven Jongo wordmark
        ===================================================================== */
     .jongo-footer {
@@ -171,12 +175,12 @@
       margin: 0 auto;
     }
 
-    /* 1. Three-column link grid (image 2) */
+    /* 1. Three-column link grid */
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 36px 48px;
-      padding-bottom: 56px;
+      padding-bottom: 52px;
     }
 
     .footer-col-title {
@@ -197,7 +201,6 @@
     }
 
     .footer-col a {
-      position: relative;
       color: var(--ink);
       font-size: 15px;
       font-weight: 400;
@@ -211,19 +214,7 @@
       border-bottom-color: var(--j-orange);
     }
 
-    /* 2. Copyright & discipline row (image 3) */
-    .footer-bottom-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px 24px;
-      padding: 0 0 28px;
-      font-size: 13.5px;
-      color: var(--ink-muted);
-    }
-
-    /* 3. Large horizontal divider bar (image 4) */
+    /* 2. Full-width horizontal divider line */
     .footer-divider-bar {
       width: 100%;
       height: 1px;
@@ -232,13 +223,110 @@
       margin: 0;
     }
 
+    /* 3. Utility bar (exact healthus.ai layout from screenshot) */
+    .footer-utility-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px 28px;
+      padding: 28px 0 36px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .footer-utility-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px 32px;
+    }
+
+    .footer-legal {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-legal a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .footer-legal a:hover {
+      color: var(--ink);
+    }
+    .footer-legal .sep {
+      width: 1px;
+      height: 14px;
+      background: var(--rule);
+    }
+
+    .footer-socials {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .social-circle {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--ink);
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    }
+    .social-circle:hover {
+      background: var(--pill-bg-hover);
+      color: var(--j-orange);
+      transform: translateY(-2px);
+    }
+    .social-circle svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    .back-to-top {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+    .back-to-top:hover {
+      color: var(--ink);
+    }
+    .back-to-top .top-circle {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      color: var(--ink-muted);
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .back-to-top:hover .top-circle {
+      border-color: var(--j-orange);
+      color: var(--j-orange);
+      transform: translateY(-2px);
+    }
+
     /* 4. Giant HD scroll-driven Jongo wordmark */
     .footer-wordmark-stage {
       position: relative;
       width: 100%;
       max-width: 1380px;
       margin: 0 auto;
-      padding: 36px 0 24px;
+      padding: 20px 0 24px;
       background: transparent;
       overflow: hidden;
     }
@@ -283,7 +371,7 @@
       will-change: transform;
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 820px) {
       .cta-section { padding: 92px 20px 44px; }
       .jongo-footer { padding: 48px 20px 0; }
       .footer-grid {
@@ -291,10 +379,15 @@
         gap: 32px;
         padding-bottom: 40px;
       }
-      .footer-bottom-meta {
+      .footer-utility-bar {
         flex-direction: column;
         align-items: flex-start;
-        padding-bottom: 22px;
+        padding: 24px 0 28px;
+      }
+      .footer-utility-right {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
       }
     }
 
@@ -305,12 +398,12 @@
 </head>
 <body data-theme="dark">
   <div class="demo-bar">
-    <button type="button" class="seg-btn" id="jumpBtn">Scroll to wordmark</button>
+    <button type="button" class="seg-btn" id="jumpBtn">Scroll to footer</button>
     <button type="button" class="seg-btn" id="themeBtn">Light</button>
   </div>
 
   <!-- Mock Section 06 (already on your site) -->
-  <section class="cta-section">
+  <section class="cta-section" id="top">
     <p class="cta-eyebrow">06 — Start a Project</p>
     <h2>Let's make your<br />next idea <span class="cta-accent">real.</span></h2>
     <p class="cta-sub">Tell us what you're working on. We'll start with a thoughtful conversation.</p>
@@ -320,7 +413,7 @@
     </div>
   </section>
 
-  <!-- NEW FOOTER STACK -->
+  <!-- UPDATED FOOTER STACK -->
   <footer class="jongo-footer" id="footerTop">
     <div class="footer-inner">
       <!-- 1. Three-column navigation grid -->
@@ -328,20 +421,20 @@
         <nav class="footer-col" aria-label="Navigate">
           <h3 class="footer-col-title">Navigate</h3>
           <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#top">Home</a></li>
+            <li><a href="#footerTop">Services</a></li>
+            <li><a href="#footerTop">About</a></li>
+            <li><a href="#footerTop">Contact</a></li>
           </ul>
         </nav>
 
         <nav class="footer-col" aria-label="Services">
           <h3 class="footer-col-title">Services</h3>
           <ul>
-            <li><a href="#web">Web Development</a></li>
-            <li><a href="#mobile">Mobile Applications</a></li>
-            <li><a href="#ai">AI Solutions</a></li>
-            <li><a href="#agents">AI Agents</a></li>
+            <li><a href="#footerTop">Web Development</a></li>
+            <li><a href="#footerTop">Mobile Applications</a></li>
+            <li><a href="#footerTop">AI Solutions</a></li>
+            <li><a href="#footerTop">AI Agents</a></li>
           </ul>
         </nav>
 
@@ -349,19 +442,44 @@
           <h3 class="footer-col-title">Contact</h3>
           <ul>
             <li><a href="mailto:connect@jongo.co">connect@jongo.co</a></li>
-            <li><a href="#contact">Start a conversation</a></li>
+            <li><a href="#footerTop">Start a conversation</a></li>
           </ul>
         </div>
       </div>
 
-      <!-- 2. Copyright & services line -->
-      <div class="footer-bottom-meta">
-        <span>© 2026 JONGO. All rights reserved.</span>
-        <span>Web · Mobile · AI · Agents</span>
-      </div>
-
-      <!-- 3. Large horizontal divider bar -->
+      <!-- 2. Full-width horizontal divider line -->
       <hr class="footer-divider-bar" />
+
+      <!-- 3. Single utility row: © | Terms | Privacy | Social circles | Back to top ↑ -->
+      <div class="footer-utility-bar">
+        <span>© 2026 JONGO. All rights reserved.</span>
+
+        <div class="footer-utility-right">
+          <nav class="footer-legal" aria-label="Legal">
+            <a href="#terms">Terms and Conditions</a>
+            <span class="sep" aria-hidden="true"></span>
+            <a href="#privacy">Privacy Policy</a>
+          </nav>
+
+          <div class="footer-socials" aria-label="Social media">
+            <a class="social-circle" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.07 12.11 17.07 13.6V19.5H20.44V13.02Z"/></svg>
+            </a>
+            <a class="social-circle" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a class="social-circle" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21V13.2H16.2L16.6 10.1H13.5V8.1C13.5 7.2 13.8 6.6 15.1 6.6H16.7V3.8C16.4 3.8 15.4 3.7 14.3 3.7C11.9 3.7 10.3 5.1 10.3 7.8V10.1H7.6V13.2H10.3V21H13.5Z"/></svg>
+            </a>
+            <a class="social-circle" href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2C21.4 6.3 20.7 5.6 19.8 5.4C18.2 5 12 5 12 5C12 5 5.8 5 4.2 5.4C3.3 5.6 2.6 6.3 2.4 7.2C2 8.8 2 12 2 12C2 12 2 15.2 2.4 16.8C2.6 17.7 3.3 18.4 4.2 18.6C5.8 19 12 19 12 19C12 19 18.2 19 19.8 18.6C20.7 18.4 21.4 17.7 21.6 16.8C22 15.2 22 12 22 12C22 12 22 8.8 21.6 7.2ZM10 15V9L15.2 12L10 15Z"/></svg>
+            </a>
+            <a class="social-circle" href="https://slack.com" target="_blank" rel="noopener noreferrer" aria-label="Slack channel">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zm10.122 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- 4. Giant HD scroll-driven Jongo wordmark -->
