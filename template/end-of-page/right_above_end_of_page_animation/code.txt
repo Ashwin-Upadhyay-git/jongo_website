@@ -1,0 +1,30 @@
+TASK: Add the footer navigation links, copyright/tagline row, and full-width horizontal divider bar directly BETWEEN Section `06 — START A PROJECT` and the existing giant scroll-driven `Jongo` wordmark at the bottom of my website (`https://jongo-website-xq0y.onrender.com/`).
+
+SCOPE (DO NOT TOUCH ANYTHING ELSE):
+- Do NOT alter Section `06 — START A PROJECT`, the `#dotCanvas` background, any button styles, any other sections, or the existing HD `Jongo` wordmark scroll animation (`#wmStage`).
+- Keep ALL existing light/dark theme tokens and colors intact.
+- Keep `.jongo-footer` background `transparent` so the dot matrix shows through cleanly.
+
+EXACT ORDER INSIDE `<footer>`:
+1. Three-column link grid (`.footer-grid`):
+   - Column 1 — Heading `NAVIGATE`: `Home`, `Services`, `About`, `Contact` (underlined links)
+   - Column 2 — Heading `SERVICES`: `Web Development`, `Mobile Applications`, `AI Solutions`, `AI Agents` (underlined links)
+   - Column 3 — Heading `CONTACT`: `connect@jongo.co` (`mailto:connect@jongo.co`), `Start a conversation` (underlined links)
+2. Copyright & tagline row (`.footer-bottom-meta`):
+   - Left: `© 2026 JONGO. All rights reserved.`
+   - Right: `Web · Mobile · AI · Agents`
+3. Full-width thin horizontal divider bar (`<hr class="footer-divider-bar" />`, `height: 1px`).
+4. Existing giant HD scroll-driven `Jongo` wordmark (`#wmStage`) directly below the divider bar.
+
+LINK WIRING:
+- Check the actual `id` attributes in the existing HTML and wire each link (`Home`, `Services`, `About`, `Contact`, and the 4 service links) to the real matching section IDs (do NOT leave dead `#` anchors).
+
+STYLING RULES:
+- Desktop (`> 720px`): 3 equal columns (`repeat(3, minmax(0, 1fr))`), uppercase tracked column titles (`11px`, `letter-spacing: 0.12em`), underlined links using `border-bottom: 1px solid` that highlight to `#ff8701` on hover.
+- Mobile (`<= 720px`): stack the 3 columns into 1 column cleanly and stack the copyright/tagline row vertically, with zero horizontal overflow.
+
+VERIFY BEFORE FINISHING:
+1. Order matches exactly: Section 06 → 3-col links → © 2026 / Web · Mobile · AI · Agents → 1px divider bar → giant `Jongo` wordmark.
+2. Works cleanly in both light and dark modes with transparent background over `#dotCanvas`.
+3. Every link navigates to a real section or `mailto:connect@jongo.co`.
+4. Existing giant `Jongo` wordmark scroll animation still plays smoothly.
