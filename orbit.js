@@ -1,6 +1,7 @@
 /*
  * Balanced scroll-sync capability orbit split/expand choreography.
- * Orange orbit theme, upright badges, dual split arcs, visible rejoined dot.
+ * GPU-only transforms (no left/top writes), idle-write suppression, and a
+ * single shared requestAnimationFrame loop via window.JongoFrame.
  */
 (function () {
   const stage = document.getElementById('orbitStage');
@@ -38,89 +39,108 @@
   const START_R = 22.4;
   const END_R = 49.4;
 
+  const setAttr = (el, name, value) => {
+    const next = String(value);
+    if (el.getAttribute(name) !== next) el.setAttribute(name, next);
+  };
+  const setStyle = (el, name, value) => {
+    if (el.style[name] !== value) el.style[name] = value;
+  };
+
   // Balanced scroll-sync: starts at 85% vh, completes fully at 4% vh
   function getScrollTarget() {
     const rect = stage.getBoundingClientRect();
     const vh = window.innerHeight || 1;
-    const startY = vh * 0.85;
-    const endY = vh * 0.04;
-    return clamp((startY - rect.top) / (startY - endY));
+    return clamp((vh * 0.85 - rect.top) / (vh * 0.81));
   }
+
+  let current = reducedMotion ? 1 : getScrollTarget();
 
   function renderTimeline(progress, nowSec) {
     const p = clamp(progress);
 
     // Phase 1 (0.00 -> 0.36): Single dot travels down curved incoming path
     const inP = clamp(p / 0.36);
-    incomingPath.setAttribute('stroke-dasharray', `${inP.toFixed(4)} 1`);
+    setAttr(incomingPath, 'stroke-dasharray', `${inP.toFixed(4)} 1`);
     const ptIn = incomingPath.getPointAtLength(inP * incomingLen);
-    singleDot.setAttribute('transform', `translate(${ptIn.x.toFixed(2)}, ${ptIn.y.toFixed(2)})`);
-    const singleOpacity = p < 0.36 ? 1 : clamp(1 - (p - 0.36) / 0.04);
-    singleDot.setAttribute('opacity', singleOpacity.toFixed(3));
+    setAttr(singleDot, 'transform', `translate(${ptIn.x.toFixed(2)}, ${ptIn.y.toFixed(2)})`);
+    setAttr(singleDot, 'opacity', (p < 0.36 ? 1 : clamp(1 - (p - 0.36) / 0.04)).toFixed(3));
 
     // Phase 2 (0.36 -> 0.62): Ring expands, badges glide outward, center text rises
     const openRaw = clamp((p - 0.36) / 0.28);
     const openEased = easeOutExpo(openRaw);
-
     const ringScale = lerp(0.42, 1, openEased);
-    orbitRingWrap.style.transform = `scale(${ringScale.toFixed(4)})`;
-    orbitRingWrap.style.opacity = clamp(openRaw * 2.4).toFixed(3);
+    setStyle(orbitRingWrap, 'transform', `scale(${ringScale.toFixed(4)})`);
+    setStyle(orbitRingWrap, 'opacity', clamp(openRaw * 2.4).toFixed(3));
 
+    const size = stage.clientWidth || 396;
+    const bobEnabled = openRaw > 0.6 && !reducedMotion;
     badgeSlots.forEach((slot, i) => {
       const { startAngle, endAngle } = BADGES[i];
       const angleRad = (lerp(startAngle, endAngle, openEased) * Math.PI) / 180;
       const r = lerp(START_R, END_R, openEased);
-      const x = 50 + Math.cos(angleRad) * r;
-      const y = 50 + Math.sin(angleRad) * r;
-      const bob = openRaw > 0.6 && !reducedMotion ? Math.sin(nowSec * 2 + i * 1.4) * 3 : 0;
-      slot.style.left = `${x.toFixed(3)}%`;
-      slot.style.top = `${y.toFixed(3)}%`;
-      slot.style.transform = `translate(-50%, calc(-50% + ${bob.toFixed(2)}px)) scale(${lerp(1.02, 0.94, openEased).toFixed(3)})`;
+      const xPx = (50 + Math.cos(angleRad) * r) * size / 100;
+      const yPx = (50 + Math.sin(angleRad) * r) * size / 100;
+      const bob = bobEnabled ? Math.sin(nowSec * 2 + i * 1.4) * 3 : 0;
+      const scale = lerp(1.02, 0.94, openEased).toFixed(3);
+      const transform = `translate3d(${xPx.toFixed(2)}px, ${(yPx + bob).toFixed(2)}px, 0) translate(-50%, -50%) scale(${scale})`;
+      setStyle(slot, 'transform', transform);
     });
 
     const text1 = easeOutExpo(clamp((p - 0.42) / 0.18));
     const text2 = easeOutExpo(clamp((p - 0.46) / 0.18));
-    centerLine1.style.transform = `translateY(${lerp(108, 0, text1).toFixed(2)}%)`;
-    centerLine1.style.opacity = clamp(text1 * 1.5).toFixed(3);
-    centerLine2.style.transform = `translateY(${lerp(108, 0, text2).toFixed(2)}%)`;
-    centerLine2.style.opacity = clamp(text2 * 1.5).toFixed(3);
+    setStyle(centerLine1, 'transform', `translateY(${lerp(108, 0, text1).toFixed(2)}%)`);
+    setStyle(centerLine1, 'opacity', clamp(text1 * 1.5).toFixed(3));
+    setStyle(centerLine2, 'transform', `translateY(${lerp(108, 0, text2).toFixed(2)}%)`);
+    setStyle(centerLine2, 'opacity', clamp(text2 * 1.5).toFixed(3));
 
     // Phase 3 (0.36 -> 0.88): Dual split dots race down left & right arcs
     const arcP = clamp((p - 0.36) / 0.52);
     const showArcs = p >= 0.36;
-    arcLeft.setAttribute('opacity', showArcs ? '1' : '0');
-    arcRight.setAttribute('opacity', showArcs ? '1' : '0');
-    arcLeft.setAttribute('stroke-dasharray', `${arcP.toFixed(4)} 1`);
-    arcRight.setAttribute('stroke-dasharray', `${arcP.toFixed(4)} 1`);
+    setAttr(arcLeft, 'opacity', showArcs ? '1' : '0');
+    setAttr(arcRight, 'opacity', showArcs ? '1' : '0');
+    setAttr(arcLeft, 'stroke-dasharray', `${arcP.toFixed(4)} 1`);
+    setAttr(arcRight, 'stroke-dasharray', `${arcP.toFixed(4)} 1`);
 
     const ptL = arcLeft.getPointAtLength(arcP * leftLen);
     const ptR = arcRight.getPointAtLength(arcP * rightLen);
-    dotLeft.setAttribute('transform', `translate(${ptL.x.toFixed(2)}, ${ptL.y.toFixed(2)})`);
-    dotRight.setAttribute('transform', `translate(${ptR.x.toFixed(2)}, ${ptR.y.toFixed(2)})`);
+    setAttr(dotLeft, 'transform', `translate(${ptL.x.toFixed(2)}, ${ptL.y.toFixed(2)})`);
+    setAttr(dotRight, 'transform', `translate(${ptR.x.toFixed(2)}, ${ptR.y.toFixed(2)})`);
     const dualOpacity = showArcs && p < 0.88 ? 1 : (p >= 0.88 && p < 0.90 ? clamp(1 - (p - 0.88) / 0.02) : 0);
-    dotLeft.setAttribute('opacity', dualOpacity.toFixed(2));
-    dotRight.setAttribute('opacity', dualOpacity.toFixed(2));
+    setAttr(dotLeft, 'opacity', dualOpacity.toFixed(2));
+    setAttr(dotRight, 'opacity', dualOpacity.toFixed(2));
 
     // Phase 4 (0.88 -> 1.00): Rejoined glowing dot travels down outgoing line & stays visible
     const outP = clamp((p - 0.88) / 0.12);
-    outgoingPath.setAttribute('stroke-dasharray', `${outP.toFixed(4)} 1`);
+    setAttr(outgoingPath, 'stroke-dasharray', `${outP.toFixed(4)} 1`);
     const ptOut = outgoingPath.getPointAtLength(outP * outgoingLen);
-    rejoinDot.setAttribute('transform', `translate(${ptOut.x.toFixed(2)}, ${ptOut.y.toFixed(2)})`);
-    const rejoinOpacity = p < 0.87 ? 0 : clamp((p - 0.87) / 0.02);
-    rejoinDot.setAttribute('opacity', rejoinOpacity.toFixed(3));
+    setAttr(rejoinDot, 'transform', `translate(${ptOut.x.toFixed(2)}, ${ptOut.y.toFixed(2)})`);
+    setAttr(rejoinDot, 'opacity', (p < 0.87 ? 0 : clamp((p - 0.87) / 0.02)).toFixed(3));
+
+    return bobEnabled;
   }
 
-  let current = reducedMotion ? 1 : getScrollTarget();
   renderTimeline(current, 0);
 
   function tick(now) {
-    if (reducedMotion) return;
-    const target = getScrollTarget();
-    current = lerp(current, target, 0.16);
-    if (Math.abs(target - current) < 0.0005) current = target;
-    renderTimeline(current, now * 0.001);
-    requestAnimationFrame(tick);
+    const target = reducedMotion ? 1 : getScrollTarget();
+    const moving = Math.abs(target - current) >= 0.0005;
+    if (moving) {
+      current = lerp(current, target, 0.16);
+      if (Math.abs(target - current) < 0.0005) current = target;
+    }
+    return renderTimeline(current, now * 0.001) || moving;
   }
 
-  requestAnimationFrame(tick);
+  const frame = window.JongoFrame;
+  if (frame) {
+    frame.add(tick);
+    window.addEventListener('scroll', frame.wake, { passive: true });
+    window.addEventListener('resize', frame.wake, { passive: true });
+  } else {
+    (function loop(now) {
+      const active = tick(now);
+      if (active || !reducedMotion) requestAnimationFrame(loop);
+    })(performance.now());
+  }
 })();

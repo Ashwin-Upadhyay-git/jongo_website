@@ -1,4 +1,5 @@
 (() => {
+  const jongoFrame = window.JongoFrame;
   const root = document.documentElement;
   const body = document.body;
   const preloader = document.querySelector(".preloader");
@@ -290,34 +291,25 @@
     });
   }
 
+  const cardTransforms = [];
   function updateHowWeWork() {
-    if (!howStage || !howSvg || !howLitPath || !howCards.length) return;
+    if (!howStage || !howCards.length) return;
     const sr = howStage.getBoundingClientRect();
     const vh = window.innerHeight;
     const compact = window.innerWidth <= 920;
     const settled = reducedMotion.matches || compact;
     const p = settled ? 1 : clamp((vh * .48 - sr.top) / (vh * .9));
 
-    if (!compact && getComputedStyle(howSvg).display !== "none" && howTotalLen > 1) {
-      howLitPath.setAttribute("stroke-dasharray", `${p.toFixed(4)} 1`);
-    }
-
-    const rootStyles = getComputedStyle(root);
-    const r0 = parseFloat(rootStyles.getPropertyValue("--card-r0"));
-    const g0 = parseFloat(rootStyles.getPropertyValue("--card-g0"));
-    const b0 = parseFloat(rootStyles.getPropertyValue("--card-b0"));
-    const r1 = parseFloat(rootStyles.getPropertyValue("--card-r1"));
-    const g1 = parseFloat(rootStyles.getPropertyValue("--card-g1"));
-    const b1 = parseFloat(rootStyles.getPropertyValue("--card-b1"));
-
     howCards.forEach((card, i) => {
       const hit = howNodeThresholds[i] ?? .82;
       const localP = settled ? 1 : clamp((p - (hit - .04)) / .16);
-      card.style.transform = localP >= .999 ? "none" : `translateY(${lerp(73, 0, localP).toFixed(2)}px)`;
-      card.style.backgroundColor = `rgb(${Math.round(lerp(r0, r1, localP))}, ${Math.round(lerp(g0, g1, localP))}, ${Math.round(lerp(b0, b1, localP))})`;
-      card.querySelectorAll(".step-icon, .step-num, .step-title, .step-desc").forEach((el) => {
-        el.style.opacity = lerp(.27, 1, localP).toFixed(3);
-      });
+      const transform = localP >= .999 ? "none" : `translateY(${Math.round(lerp(73, 0, localP))}px)`;
+      if (cardTransforms[i] !== transform) {
+        card.style.transform = transform;
+        cardTransforms[i] = transform;
+      }
+      // Background and content opacity are CSS class transitions, not per-frame paints.
+      card.classList.toggle("is-revealed", localP >= .5);
       howNodes[i]?.classList.toggle("is-reached", p >= hit);
     });
   }
@@ -388,7 +380,8 @@
   }
 
   function requestScrollUpdate() {
-    if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollState);
+    if (jongoFrame) jongoFrame.wake();
+    else if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollState);
   }
 
   function applyTheme(theme) {
@@ -450,6 +443,22 @@
       });
   }
 
+  // Smooth scrolling only for anchor link clicks; native wheel scroll stays untouched.
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const id = link.getAttribute("href");
+      if (!id || id === "#") return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      event.preventDefault();
+      const behavior = reducedMotion.matches ? "auto" : "smooth";
+      if (id === "#top") window.scrollTo({ top: 0, behavior });
+      else target.scrollIntoView({ behavior, block: "start" });
+      if (window.history?.replaceState) window.history.replaceState(null, "", id);
+    });
+  });
+
+  if (jongoFrame) jongoFrame.add(() => { updateScrollState(); return false; });
   rebuildHowPath();
   window.addEventListener("scroll", requestScrollUpdate, { passive: true });
   window.addEventListener("resize", handleResize, { passive: true });

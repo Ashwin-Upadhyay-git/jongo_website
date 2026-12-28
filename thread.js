@@ -50,11 +50,13 @@
   let keys = [];  // [{ at: scroll position in main, length: drawn length }]
   let total = 0;
   let split = 0; // drawn length at which the line enters the orbit
-  let frame = 0;
   let gaps = [];
   let handoffStart = 0;
   let handoffEnd = 0;
   let lastTip = 0;
+  let samples = null; // cached path points so scroll frames never query SVG geometry
+  let renderDirty = false;
+  let buildDirty = false;
 
   // offsetTop/Left ignore CSS transforms, so reveal animations don't skew this.
   function box(element) {
@@ -222,6 +224,20 @@
     }
 
     total = route.getTotalLength();
+    // Sample the full path once per build; scroll frames read only these arrays.
+    const STEP = 8;
+    const count = Math.max(2, Math.ceil(total / STEP) + 1);
+    const sL = new Float32Array(count);
+    const sX = new Float32Array(count);
+    const sY = new Float32Array(count);
+    for (let i = 0; i < count; i += 1) {
+      const dist = Math.min(total, i * STEP);
+      const pt = route.getPointAtLength(dist);
+      sL[i] = dist;
+      sX[i] = pt.x;
+      sY[i] = pt.y;
+    }
+    samples = { sL, sX, sY, step: STEP };
     gaps = gapsBehindHeadings();
     const rect = (at, fill) => {
       const element = create("rect", "");
@@ -265,7 +281,6 @@
   }
 
   function render() {
-    frame = 0;
     if (!total) return;
     const drawn = drawnLength();
     [[0, split], [split, total]].forEach(([from, to], index) => {
@@ -273,27 +288,52 @@
       lines[index].style.strokeDashoffset = String(to - from - shown);
       lines[index].style.visibility = shown > 0 ? "visible" : "hidden";
     });
-    const point = route.getPointAtLength(drawn);
-    head.setAttribute("cx", point.x);
-    head.setAttribute("cy", point.y);
-    const behind = gaps.some((g) => point.x > g.x && point.x < g.x + g.width && point.y > g.y && point.y < g.y + g.height);
+    const { sL, sX, sY, step } = samples;
+    const idx = Math.min(sL.length - 2, Math.max(0, Math.floor(drawn / step)));
+    const span = sL[idx + 1] - sL[idx];
+    const mix = span > 0 ? (drawn - sL[idx]) / span : 0;
+    const px = sX[idx] + (sX[idx + 1] - sX[idx]) * mix;
+    const py = sY[idx] + (sY[idx + 1] - sY[idx]) * mix;
+    head.setAttribute("cx", px.toFixed(2));
+    head.setAttribute("cy", py.toFixed(2));
+    const behind = gaps.some((g) => px > g.x && px < g.x + g.width && py > g.y && py < g.y + g.height);
     // During the orbit handoff, orbit.js owns the glowing traveling dot.
     const inOrbit = !reducedMotion.matches && lastTip > handoffStart + 1 && lastTip < handoffEnd - 1;
     head.style.opacity = drawn > 0 && !behind && !inOrbit ? "1" : "0";
   }
 
+  const frame = window.JongoFrame;
   const requestRender = () => {
-    if (!frame) frame = requestAnimationFrame(render);
+    renderDirty = true;
+    if (frame) frame.wake();
+    else if (!standaloneFrame) standaloneFrame = requestAnimationFrame(standaloneRun);
   };
+  let standaloneFrame = 0;
+  function standaloneRun() {
+    standaloneFrame = 0;
+    if (buildDirty) { buildDirty = false; build(); }
+    if (renderDirty) { renderDirty = false; render(); }
+  }
 
   // Rebuild geometry once after layout height settles, not on every
   // transition frame of expanding rows and pillars.
   let buildTimer = 0;
   function scheduleBuild() {
     clearTimeout(buildTimer);
-    buildTimer = setTimeout(build, 140);
+    buildTimer = setTimeout(() => {
+      buildDirty = true;
+      requestRender();
+    }, 140);
   }
 
+  build();
+  if (frame) {
+    frame.add(() => {
+      if (buildDirty) { buildDirty = false; build(); renderDirty = false; }
+      if (renderDirty) { renderDirty = false; render(); }
+      return false;
+    });
+  }
   window.addEventListener("scroll", requestRender, { passive: true });
   reducedMotion.addEventListener?.("change", requestRender);
   const observer = new ResizeObserver(scheduleBuild);

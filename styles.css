@@ -102,6 +102,8 @@
   height: 100%;
   z-index: 0;
   pointer-events: none;
+  contain: strict;
+  transform: translateZ(0);
 }
 header, main, footer {
   position: relative;
@@ -111,7 +113,7 @@ header, main, footer {
 
 html {
   background: var(--page);
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: 100px;
   overscroll-behavior-y: none;
   overflow-anchor: none;
@@ -121,6 +123,7 @@ body {
   margin: 0;
   overflow-x: hidden;
   overscroll-behavior-y: none;
+  scroll-behavior: auto;
   background: var(--page);
   color: var(--ink);
   transition: background-color 240ms ease, color 240ms ease;
@@ -244,7 +247,8 @@ button { font: inherit; }
   width: 100%;
   padding: 0 var(--gutter);
   transform: translateX(-50%);
-  transition: top 300ms var(--ease-out), width 300ms var(--ease-out), padding 300ms var(--ease-out);
+  /* Instant class swap on scroll threshold; no layout-property transitions. */
+  transition: box-shadow 180ms ease;
 }
 .header-inner {
   display: flex;
@@ -253,7 +257,7 @@ button { font: inherit; }
   align-items: center;
   justify-content: space-between;
   margin-inline: auto;
-  transition: height 300ms var(--ease-out);
+  transition: none;
 }
 .site-header.is-scrolled {
   top: 14px;
@@ -519,7 +523,7 @@ body.is-typewriting-hero .hero-title__line--accent .hero-title__accent-copy {
   transform: translateX(-50%) translateZ(var(--tile-depth)) rotateY(var(--tile-yaw)) rotateZ(var(--tile-rotation));
   transform-origin: 50% 90%;
   backface-visibility: hidden;
-  will-change: opacity, translate, scale;
+  will-change: transform;
 }
 .hero-preview--mobile {
   --tile-left: 17%;
@@ -777,7 +781,7 @@ body.intro-complete .hero-preview--agents { animation-delay: 460ms; }
   z-index: 2;
   opacity: 0;
   transform: scale(0.42);
-  will-change: transform, opacity;
+  will-change: transform;
 }
 .orbit-ring-svg {
   width: 100%;
@@ -818,7 +822,6 @@ body.intro-complete .hero-preview--agents { animation-delay: 460ms; }
   display: block;
   transform: translateY(108%);
   opacity: 0;
-  will-change: transform, opacity;
 }
 .orbit-center-sub {
   font-family: "Plus Jakarta Sans", Inter, "Segoe UI", sans-serif;
@@ -842,10 +845,10 @@ body.intro-complete .hero-preview--agents { animation-delay: 460ms; }
   width: 32%;
   height: 32%;
   z-index: 10;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  will-change: left, top, transform;
+  left: 0;
+  top: 0;
+  transform: translate3d(0, 0, 0) translate(-50%, -50%);
+  will-change: transform;
 }
 .orbit-badge {
   width: 100%;
@@ -1286,12 +1289,20 @@ h2.tech-title {
   border-radius: 15px;
   background-color: rgb(var(--card-r0), var(--card-g0), var(--card-b0));
   transform: translateY(73px);
-  will-change: transform, background-color;
+  will-change: transform;
+  transition: background-color 300ms ease;
+}
+.step-card.is-revealed {
+  background-color: rgb(var(--card-r1), var(--card-g1), var(--card-b1));
 }
 .step-icon,
 .step-num,
 .step-title,
-.step-desc { opacity: .27; will-change: opacity; }
+.step-desc { opacity: .27; transition: opacity 300ms ease; }
+.step-card.is-revealed .step-icon,
+.step-card.is-revealed .step-num,
+.step-card.is-revealed .step-title,
+.step-card.is-revealed .step-desc { opacity: 1; }
 .step-icon {
   display: grid;
   width: 42px;

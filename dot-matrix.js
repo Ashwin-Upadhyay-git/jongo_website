@@ -36,7 +36,7 @@
   let pointerActive = false;
   let overElement = false;
   let boostCurrent = 0;
-  let rafId = null;
+  let needsDraw = true;
 
   function hash2D(c, r) {
     let n = (c * 374761393 + r * 668265263) ^ 0x5bf03635;
@@ -51,12 +51,16 @@
   }
 
   function draw() {
-    rafId = null;
+    needsDraw = false;
     const boostTarget = (pointerActive && !overElement) ? 1 : 0;
-    boostCurrent += (boostTarget - boostCurrent) * 0.16;
-    if (Math.abs(boostTarget - boostCurrent) < 0.004) boostCurrent = boostTarget;
+    if (Math.abs(boostTarget - boostCurrent) >= 0.004) {
+      boostCurrent += (boostTarget - boostCurrent) * 0.16;
+      needsDraw = true;
+    } else {
+      boostCurrent = boostTarget;
+    }
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const w = window.innerWidth;
     const h = window.innerHeight;
     if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
@@ -132,11 +136,19 @@
       }
     }
 
-    if (Math.abs(boostTarget - boostCurrent) >= 0.004) schedule();
+    return needsDraw;
   }
 
+  const frame = window.JongoFrame;
   function schedule() {
-    if (!rafId) rafId = requestAnimationFrame(draw);
+    needsDraw = true;
+    if (frame) frame.wake();
+    else if (!rafId) rafId = requestAnimationFrame(draw);
+  }
+  let rafId = 0;
+  function standaloneDraw() {
+    rafId = 0;
+    if (draw()) rafId = requestAnimationFrame(standaloneDraw);
   }
 
   window.addEventListener('pointermove', (e) => {
@@ -159,5 +171,9 @@
 
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule, { passive: true });
-  schedule();
+  if (frame) {
+    frame.add(() => (needsDraw ? draw() : false));
+  } else {
+    schedule();
+  }
 })();
