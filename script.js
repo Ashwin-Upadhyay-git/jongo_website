@@ -218,14 +218,12 @@
     });
   }
 
-  let passedServiceIndex = 0;
-
   function applyServiceState(activeIdx, p) {
-    if (activeIdx > passedServiceIndex) passedServiceIndex = activeIdx;
     serviceRows.forEach((row, i) => {
       const isActive = i === activeIdx;
       row.classList.toggle("is-active", isActive);
-      row.classList.toggle("is-passed", i <= passedServiceIndex);
+      // Reversible: passed state follows the current thread point down and back up.
+      row.classList.toggle("is-passed", i <= activeIdx);
       const trigger = row.querySelector(".row-trigger");
       if (!trigger) return;
       if (isActive) trigger.setAttribute("aria-current", "true");

@@ -850,6 +850,17 @@ body.intro-complete .hero-preview--agents { animation-delay: 460ms; }
   transform: translate3d(0, 0, 0) translate(-50%, -50%);
   will-change: transform;
 }
+@keyframes orbitBadgeFloat {
+  0%, 100% { translate: 0 -3px; }
+  50% { translate: 0 3px; }
+}
+.orbit-badge-slot.is-floating .orbit-badge {
+  animation: orbitBadgeFloat 3.1s ease-in-out infinite;
+}
+.orbit-badge-slot[data-badge="1"] .orbit-badge { animation-delay: -0.8s; }
+.orbit-badge-slot[data-badge="2"] .orbit-badge { animation-delay: -1.5s; }
+.orbit-badge-slot[data-badge="3"] .orbit-badge { animation-delay: -2.2s; }
+
 .orbit-badge {
   width: 100%;
   height: 100%;
@@ -983,7 +994,7 @@ h2.tech-title {
   background: var(--accent);
   transform: translate(-50%, -50%) scale(1.3);
 }
-.tech-row.is-passed:not(.is-active) .row-node { border-color: var(--accent); }
+.tech-row.is-passed:not(.is-active) .row-node { border-color: var(--accent); background: var(--accent); }
 .row-trigger {
   display: grid;
   width: 100%;
@@ -1779,7 +1790,7 @@ h2.tech-title {
   .row-arrow { color: var(--ink) !important; }
   .row-branch path { stroke-dashoffset: 0 !important; opacity: 1 !important; }
   .row-top-wipe { transform: scaleX(1) !important; }
-  .row-node { border-color: var(--accent) !important; }
+  .row-node { border-color: var(--accent) !important; background: var(--accent) !important; }
   .service-tech-tag { filter: none !important; opacity: 1 !important; }
   .spotlight-heading-row { transform: none !important; }
   .spotlight-text { color: var(--ink) !important; transform: none !important; }

@@ -44,10 +44,15 @@
     return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
   }
 
-  function distToRect(px, py, r) {
-    const dx = Math.max(r.left - px, 0, px - r.right);
-    const dy = Math.max(r.top - py, 0, py - r.bottom);
-    return Math.hypot(dx, dy);
+  const styleCache = new Map();
+  function fillStyle(rgb, alpha) {
+    const key = `${rgb[0]},${rgb[1]},${rgb[2]}:${alpha}`;
+    let value = styleCache.get(key);
+    if (!value) {
+      value = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha})`;
+      styleCache.set(key, value);
+    }
+    return value;
   }
 
   function draw() {
@@ -76,7 +81,8 @@
 
     const rects = Array.from(document.querySelectorAll(SELECTOR))
       .map((el) => el.getBoundingClientRect())
-      .filter((r) => r.width > 0 && r.height > 0 && r.bottom > -REACH && r.top < h + REACH);
+      .filter((r) => r.width > 0 && r.height > 0 && r.bottom > -REACH && r.top < h + REACH)
+      .sort((a, b) => a.top - b.top);
 
     const cols = Math.ceil(w / SPACING) + 1;
     const rows = Math.ceil(h / SPACING) + 1;
@@ -85,16 +91,29 @@
 
     const baseNeutralAlpha = isDark ? 0.14 : 0.16;
     const baseColorAlpha = isDark ? 0.44 : 0.40;
+    const neutralRgb = isDark ? [244, 242, 237] : [23, 25, 28];
+    let firstRect = 0;
 
     for (let r = 0; r < rows; r++) {
       const y = oy + r * SPACING;
+      // Only rects whose vertical band overlaps this dot row can be within REACH.
+      while (firstRect < rects.length && rects[firstRect].bottom + REACH < y) firstRect += 1;
+      const rowRects = [];
+      for (let i = firstRect; i < rects.length; i += 1) {
+        if (rects[i].top - REACH > y) break;
+        rowRects.push(rects[i]);
+      }
       for (let c = 0; c < cols; c++) {
         const x = ox + c * SPACING;
 
         let minDist = Infinity;
-        for (let i = 0; i < rects.length; i++) {
-          const d = distToRect(x, y, rects[i]);
-          if (d < minDist) minDist = d;
+        for (let i = 0; i < rowRects.length; i++) {
+          const rect = rowRects[i];
+          const dx = Math.max(rect.left - x, 0, x - rect.right);
+          if (dx >= minDist) continue;
+          const dy = Math.max(rect.top - y, 0, y - rect.bottom);
+          if (dy >= minDist) continue;
+          minDist = Math.hypot(dx, dy);
           if (minDist === 0) break;
         }
         const t = Math.max(0, Math.min(1, 1 - minDist / REACH));
@@ -115,20 +134,13 @@
         const baseR = BASE_RADIUS * (isColored ? 1.08 : 1.0) * (0.55 + 0.45 * vis);
         const radius = baseR + pBoost * 0.9;
 
-        if (isColored) {
-          const rgb = JONGO_COLORS[Math.floor(hash2D(c + 101, r + 211) * JONGO_COLORS.length)];
-          const restAlpha = baseColorAlpha * vis;
-          const alpha = restAlpha + Math.max(0, CURSOR_MAX_ALPHA - restAlpha) * pBoost;
-          if (alpha < 0.008) continue;
-          ctx.fillStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha.toFixed(3)})`;
-        } else {
-          const restAlpha = baseNeutralAlpha * vis;
-          const alpha = restAlpha + Math.max(0, CURSOR_MAX_ALPHA - restAlpha) * pBoost;
-          if (alpha < 0.008) continue;
-          ctx.fillStyle = isDark
-            ? `rgba(244, 242, 237, ${alpha.toFixed(3)})`
-            : `rgba(23, 25, 28, ${alpha.toFixed(3)})`;
-        }
+        const rgb = isColored
+          ? JONGO_COLORS[Math.floor(hash2D(c + 101, r + 211) * JONGO_COLORS.length)]
+          : neutralRgb;
+        const restAlpha = isColored ? baseColorAlpha * vis : baseNeutralAlpha * vis;
+        const alpha = restAlpha + Math.max(0, CURSOR_MAX_ALPHA - restAlpha) * pBoost;
+        if (alpha < 0.008) continue;
+        ctx.fillStyle = fillStyle(rgb, alpha.toFixed(3));
 
         ctx.beginPath();
         ctx.arc(x, y, radius, 0, Math.PI * 2);

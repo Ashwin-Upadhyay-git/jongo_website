@@ -280,26 +280,40 @@
     return from.length + (to.length - from.length) * ((tip - from.at) / Math.max(1, to.at - from.at));
   }
 
+  let lastDrawn = -1;
+  let lastHeadOpacity = "";
   function render() {
     if (!total) return;
     const drawn = drawnLength();
-    [[0, split], [split, total]].forEach(([from, to], index) => {
-      const shown = Math.min(to, Math.max(from, drawn)) - from;
-      lines[index].style.strokeDashoffset = String(to - from - shown);
-      lines[index].style.visibility = shown > 0 ? "visible" : "hidden";
-    });
+    const moved = Math.abs(drawn - lastDrawn) >= 0.05;
+    if (moved) {
+      lastDrawn = drawn;
+      [[0, split], [split, total]].forEach(([from, to], index) => {
+        const shown = Math.min(to, Math.max(from, drawn)) - from;
+        const offset = String(to - from - shown);
+        if (lines[index].style.strokeDashoffset !== offset) lines[index].style.strokeDashoffset = offset;
+        const visibility = shown > 0 ? "visible" : "hidden";
+        if (lines[index].style.visibility !== visibility) lines[index].style.visibility = visibility;
+      });
+    }
     const { sL, sX, sY, step } = samples;
     const idx = Math.min(sL.length - 2, Math.max(0, Math.floor(drawn / step)));
     const span = sL[idx + 1] - sL[idx];
     const mix = span > 0 ? (drawn - sL[idx]) / span : 0;
     const px = sX[idx] + (sX[idx + 1] - sX[idx]) * mix;
     const py = sY[idx] + (sY[idx + 1] - sY[idx]) * mix;
-    head.setAttribute("cx", px.toFixed(2));
-    head.setAttribute("cy", py.toFixed(2));
+    if (moved || !head.hasAttribute("cx")) {
+      head.setAttribute("cx", px.toFixed(2));
+      head.setAttribute("cy", py.toFixed(2));
+    }
     const behind = gaps.some((g) => px > g.x && px < g.x + g.width && py > g.y && py < g.y + g.height);
     // During the orbit handoff, orbit.js owns the glowing traveling dot.
     const inOrbit = !reducedMotion.matches && lastTip > handoffStart + 1 && lastTip < handoffEnd - 1;
-    head.style.opacity = drawn > 0 && !behind && !inOrbit ? "1" : "0";
+    const opacity = drawn > 0 && !behind && !inOrbit ? "1" : "0";
+    if (opacity !== lastHeadOpacity) {
+      head.style.opacity = opacity;
+      lastHeadOpacity = opacity;
+    }
   }
 
   const frame = window.JongoFrame;

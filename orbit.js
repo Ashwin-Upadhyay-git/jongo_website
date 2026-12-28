@@ -56,7 +56,8 @@
 
   let current = reducedMotion ? 1 : getScrollTarget();
 
-  function renderTimeline(progress, nowSec) {
+  let floating = false;
+  function renderTimeline(progress) {
     const p = clamp(progress);
 
     // Phase 1 (0.00 -> 0.36): Single dot travels down curved incoming path
@@ -75,15 +76,18 @@
 
     const size = stage.clientWidth || 396;
     const bobEnabled = openRaw > 0.6 && !reducedMotion;
+    if (bobEnabled !== floating) {
+      floating = bobEnabled;
+      badgeSlots.forEach((slot) => slot.classList.toggle('is-floating', bobEnabled));
+    }
     badgeSlots.forEach((slot, i) => {
       const { startAngle, endAngle } = BADGES[i];
       const angleRad = (lerp(startAngle, endAngle, openEased) * Math.PI) / 180;
       const r = lerp(START_R, END_R, openEased);
       const xPx = (50 + Math.cos(angleRad) * r) * size / 100;
       const yPx = (50 + Math.sin(angleRad) * r) * size / 100;
-      const bob = bobEnabled ? Math.sin(nowSec * 2 + i * 1.4) * 3 : 0;
       const scale = lerp(1.02, 0.94, openEased).toFixed(3);
-      const transform = `translate3d(${xPx.toFixed(2)}px, ${(yPx + bob).toFixed(2)}px, 0) translate(-50%, -50%) scale(${scale})`;
+      const transform = `translate3d(${xPx.toFixed(2)}px, ${yPx.toFixed(2)}px, 0) translate(-50%, -50%) scale(${scale})`;
       setStyle(slot, 'transform', transform);
     });
 
@@ -117,19 +121,19 @@
     setAttr(rejoinDot, 'transform', `translate(${ptOut.x.toFixed(2)}, ${ptOut.y.toFixed(2)})`);
     setAttr(rejoinDot, 'opacity', (p < 0.87 ? 0 : clamp((p - 0.87) / 0.02)).toFixed(3));
 
-    return bobEnabled;
   }
 
-  renderTimeline(current, 0);
+  renderTimeline(current);
 
-  function tick(now) {
+  function tick() {
     const target = reducedMotion ? 1 : getScrollTarget();
     const moving = Math.abs(target - current) >= 0.0005;
     if (moving) {
       current = lerp(current, target, 0.16);
       if (Math.abs(target - current) < 0.0005) current = target;
+      renderTimeline(current);
     }
-    return renderTimeline(current, now * 0.001) || moving;
+    return moving;
   }
 
   const frame = window.JongoFrame;
