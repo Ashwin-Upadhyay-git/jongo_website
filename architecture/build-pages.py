@@ -157,6 +157,7 @@ def build():
             content = upgrade_service_tags(content)
         content = wrap_tech_labels(content)
         content = reorder_filter_pills(content)
+        content = content.replace('Built around your goals, not hype.', 'Built around <span class="grad-text">your goals.</span>')
         content = content.replace('<p class="eyebrow">', '<p class="pages-eyebrow">')
         header = HEADER.format(
             about_active=' class="is-active"' if name == 'about' else '',
