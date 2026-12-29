@@ -112,11 +112,15 @@
     schedule();
   }
 
-  function draw() {
+  let lastDrawTime = performance.now();
+  function draw(now) {
     needsDraw = false;
+    now = now || performance.now();
+    const dt = Math.min(64, Math.max(0, now - lastDrawTime));
+    lastDrawTime = now;
     const boostTarget = (pointerActive && !overElement) ? 1 : 0;
     if (Math.abs(boostTarget - boostCurrent) >= 0.004) {
-      boostCurrent += (boostTarget - boostCurrent) * 0.16;
+      boostCurrent += (boostTarget - boostCurrent) * (1 - Math.pow(0.84, dt / 16.667));
       needsDraw = true;
     } else {
       boostCurrent = boostTarget;
@@ -232,12 +236,14 @@
     else if (!rafId) rafId = requestAnimationFrame(standaloneDraw);
   }
   let rafId = 0;
-  function standaloneDraw() {
+  function standaloneDraw(now) {
     rafId = 0;
-    if (draw()) rafId = requestAnimationFrame(standaloneDraw);
+    if (draw(now)) rafId = requestAnimationFrame(standaloneDraw);
   }
 
   window.addEventListener('pointermove', (e) => {
+    // Touch scrolling should never trigger spotlight repaints.
+    if (e.pointerType === 'touch') return;
     pointerX = e.clientX;
     pointerY = e.clientY;
     pointerActive = true;
@@ -266,7 +272,7 @@
   window.addEventListener('jongo:home-ready', scheduleMeasure);
   document.fonts?.ready.then(scheduleMeasure);
   if (frame) {
-    frame.add(() => (needsDraw ? draw() : false));
+    frame.add((now) => (needsDraw ? draw(now) : false));
   } else {
     schedule();
   }

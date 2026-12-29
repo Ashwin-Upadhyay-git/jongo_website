@@ -5,7 +5,7 @@
  */
 @property --jongo-angle {
   syntax: "<angle>";
-  initial-value: 0deg;
+  initial-value: 120deg;
   inherits: false;
 }
 
@@ -432,6 +432,7 @@ body.home-subpage .thread { display: none; }
 /* 0.5s dwell-hover + click-to-pin preview cards & core service rows */
 .service-row {
   position: relative;
+  contain: layout style;
   padding: 24px 16px;
   margin: 0 -16px;
   border-bottom: 1px solid var(--line);
@@ -604,6 +605,7 @@ body.home-subpage .thread { display: none; }
 .filter-pill.is-active { background: var(--ink); color: var(--bg-page); border-color: var(--ink); }
 .catalog-hint { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
 .catalog-group {
+  contain: layout style;
   margin-bottom: 34px;
   padding: 26px;
   border: 1px solid var(--line);

@@ -42,9 +42,9 @@ REF = ROOT / "untracked-reference(its_just_for temporary_reference)" / "JONGO â€
 HEADER = '''    <header class="site-header" id="top">
       <div class="header-inner">
         <a class="brand" href="/" aria-label="JONGO home">
-          <img class="brand__wordmark" src="../assets/jongo-wordmark.png" alt="JONGO">
+          <img class="brand__wordmark" src="../assets/jongo-wordmark.png" alt="JONGO" fetchpriority="high" decoding="async">
         </a>
-        <nav class="nav-links" aria-label="Main navigation">
+        <nav class="nav-links" id="site-navigation" aria-label="Main navigation">
           <a href="/about"{about_active}>About</a>
           <a href="/capabilities"{cap_active}>Capabilities</a>
           <a href="/services"{svc_active}>Services</a>
@@ -56,6 +56,7 @@ HEADER = '''    <header class="site-header" id="top">
             <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
           </button>
           <a class="button button--gradient" href="mailto:connect@jongo.co">Let's talk <span aria-hidden="true">â†—</span></a>
+          <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span></button>
         </div>
       </div>
     </header>'''

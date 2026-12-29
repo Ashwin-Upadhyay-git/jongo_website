@@ -13,9 +13,12 @@
   const flash = document.getElementById("techFlash");
   const flashText = document.getElementById("techFlashText");
   let flashTimer = null;
+  let flashSwapTimer = null;
   function stopFlash() {
     if (flashTimer) clearInterval(flashTimer);
+    if (flashSwapTimer) clearTimeout(flashSwapTimer);
     flashTimer = null;
+    flashSwapTimer = null;
     flash?.classList.remove("is-visible");
   }
 
@@ -137,9 +140,10 @@
           flashTimer = setInterval(() => {
             idx = (idx + 1) % items.length;
             flashText.classList.add("is-swapping");
-            setTimeout(() => {
+            flashSwapTimer = setTimeout(() => {
               flashText.textContent = items[idx];
               flashText.classList.remove("is-swapping");
+              flashSwapTimer = null;
             }, 220);
           }, 1150);
         }

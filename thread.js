@@ -288,6 +288,7 @@
 
   let lastDrawn = -1;
   let lastHeadOpacity = "";
+  let lastLeftOrbit = null;
   function render() {
     if (!total || document.body.classList.contains("home-subpage")) return;
     // The line waits at the orbit until the orbit's own dot has finished its journey.
@@ -296,7 +297,10 @@
     let drawn = drawnLength();
     if (orbit < 0.999) drawn = Math.min(drawn, split);
     const leftOrbit = drawn > split + 1;
-    main.classList.toggle("thread-left-orbit", leftOrbit);
+    if (lastLeftOrbit !== leftOrbit) {
+      lastLeftOrbit = leftOrbit;
+      main.classList.toggle("thread-left-orbit", leftOrbit);
+    }
     const moved = Math.abs(drawn - lastDrawn) >= 0.05;
     if (moved) {
       lastDrawn = drawn;

@@ -117,6 +117,7 @@ header, main, footer {
 html {
   background: var(--page);
   scroll-behavior: auto;
+  scrollbar-gutter: stable;
   scroll-padding-top: 100px;
   overscroll-behavior-y: none;
   overflow-anchor: none;

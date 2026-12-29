@@ -8,6 +8,29 @@
   const frame = window.JongoFrame;
   const wake = () => (frame ? frame.wake() : requestAnimationFrame(update));
 
+  // ---------- Mobile navigation ----------
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navigation = document.querySelector("#site-navigation");
+  function closeMenu() {
+    if (!menuToggle || !navigation) return;
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+    navigation.classList.remove("is-open");
+  }
+  menuToggle?.addEventListener("click", () => {
+    const open = menuToggle.getAttribute("aria-expanded") !== "true";
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    navigation?.classList.toggle("is-open", open);
+  });
+  navigation?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenu();
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (navigation?.classList.contains("is-open") && !event.target.closest(".header-inner")) closeMenu();
+  });
+
   // ---------- Theme ----------
   const toggle = document.querySelector(".theme-toggle");
   function applyTheme(theme) {
@@ -162,9 +185,12 @@
   const flash = document.getElementById("techFlash");
   const flashText = document.getElementById("techFlashText");
   let flashTimer = null;
+  let flashSwapTimer = null;
   function stopFlash() {
     if (flashTimer) clearInterval(flashTimer);
+    if (flashSwapTimer) clearTimeout(flashSwapTimer);
     flashTimer = null;
+    flashSwapTimer = null;
     flash?.classList.remove("is-visible");
   }
   if (flash && flashText) {
@@ -185,9 +211,10 @@
           flashTimer = setInterval(() => {
             idx = (idx + 1) % items.length;
             flashText.classList.add("is-swapping");
-            setTimeout(() => {
+            flashSwapTimer = setTimeout(() => {
               flashText.textContent = items[idx];
               flashText.classList.remove("is-swapping");
+              flashSwapTimer = null;
             }, 220);
           }, 1150);
         }
