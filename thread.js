@@ -14,14 +14,15 @@
   const capabilities = document.querySelector("#capabilities");
   const orbitScene = document.querySelector(".orbit-scene");
   const orbitArcs = document.querySelector(".orbit-arcs-svg");
+  const scrollCue = document.querySelector(".hero__scroll span");
   const servicesRail = document.querySelector(".left-rail");
   const whyRail = document.querySelector(".spotlight-rail");
   const howStage = document.querySelector("#howStage");
-  if (!main || !about || !contact || !orbitStub || !orbitIncoming || !services || !capabilities || !orbitScene || !orbitArcs || !servicesRail || !whyRail || !howStage || !("ResizeObserver" in window)) return;
+  if (!main || !about || !contact || !orbitStub || !orbitIncoming || !services || !capabilities || !orbitScene || !orbitArcs || !scrollCue || !servicesRail || !whyRail || !howStage || !("ResizeObserver" in window)) return;
 
   const TIP_AT = 0.65;          // the tip sits this far down the viewport
   const SIDEWAYS_SCROLL = 0.45; // px of scroll per px of horizontal line
-  const CORNER = 18;
+  const CORNER = 34;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const create = (tag, className) => {
@@ -51,9 +52,7 @@
   let total = 0;
   let split = 0; // drawn length at which the line enters the orbit
   let gaps = [];
-  let handoffStart = 0;
-  let handoffEnd = 0;
-  let lastTip = 0;
+  let seenOrbit;
   let samples = null; // cached path points so scroll frames never query SVG geometry
   let renderDirty = false;
   let buildDirty = false;
@@ -80,20 +79,25 @@
     const viewport = window.innerHeight;
     // Hand off exactly at the orbit's incoming start and outgoing end.
     // orbit.js maps 85vh -> 4vh of stage top; TIP_AT = 0.65 converts that to scan coords.
-    const incomingX = ring.left - origin.left + 128 * scale;
+    const incomingX = ring.left - origin.left + 48 * scale;
     // Inline SVGs use xMidYMid meet, so account for vertical letterboxing on scaled stages.
     const entryY = orbitIncoming.getBoundingClientRect().top + (124 - 124 * scale) / 2 - origin.top;
     const outgoingX = ring.left - origin.left + 198 * scale;
     const exitY = stub.bottom - origin.top - (76 - 76 * scale) / 2;
     const incomingAt = stageTop - viewport * (0.85 - TIP_AT);
     const outgoingAt = stageTop + viewport * (TIP_AT - 0.04);
-    handoffStart = incomingAt;
-    handoffEnd = outgoingAt;
-    const points = [{ x: gutter, y: shell.y }];
-    const aboutCopy = box(about.querySelector(".statement__content .eyebrow"));
-    points.push({ x: gutter, y: aboutCopy.y + aboutCopy.height / 2 });
+    // Start under "Scroll to explore" and stay in that column unless About's content needs it.
+    const cue = box(scrollCue);
+    const cueX = cue.x + cue.width / 2;
+    const points = [{ x: cueX, y: cue.y + cue.height + 4 }];
+    let lane = cueX;
+    const crowded = [...about.querySelectorAll(".eyebrow, h2, p, img")].some((el) => box(el).x < cueX + 16);
+    if (crowded) {
+      points.push({ x: cueX, y: shell.y + 36 }, { x: gutter, y: shell.y + 36 });
+      lane = gutter;
+    }
     points.push(
-      { x: gutter, y: entryY, at: incomingAt - 140 },
+      { x: lane, y: entryY, at: incomingAt - 140 },
       { x: incomingX, y: entryY, at: incomingAt },
     );
     // The orbit owns the split arcs and outgoing path until the rejoined dot.
@@ -111,7 +115,8 @@
     const crossToWhy = box(document.querySelector("#why .eyebrow")).y - 80;
     const whyBottom = why4.y + why4.height + 24;
     points.push(
-      { x: servicesX, y: exitY, at: outgoingAt + 80 },
+      { x: outgoingX, y: exitY + CORNER * 2 },
+      { x: servicesX, y: exitY + CORNER * 2, at: outgoingAt + 220 },
       { x: servicesX, y: services3.y - 12, at: focus(services3.y - 12, 0.56) },
       { x: servicesX, y: services3.y + services3.height, at: focus(services3.y + services3.height, 0.56) },
       { x: servicesX, y: crossToWhy },
@@ -135,7 +140,6 @@
       const length = (railY - top) + (right - left) + (bottom - railY);
       const when = (travelled) => stage.y + viewport * (TIP_AT - 0.48 + 0.9 * (travelled / length));
       points.push(
-        { x: whyX, y: whyBottom },
         { x: left, y: whyBottom },
         { x: left, y: railY, at: when(railY - top), radius: 34 },
         { x: right, y: railY, at: when(railY - top + right - left), radius: 34 },
@@ -270,7 +274,6 @@
     const mainTop = main.getBoundingClientRect().top + window.scrollY;
     const base = window.scrollY - mainTop + viewport * TIP_AT;
     const tip = base + Math.max(0, keys[keys.length - 1].at - base) * nearEnd;
-    lastTip = tip;
 
     if (tip <= keys[0].at) return 0;
     const index = keys.findIndex((key) => key.at >= tip);
@@ -284,7 +287,13 @@
   let lastHeadOpacity = "";
   function render() {
     if (!total) return;
-    const drawn = drawnLength();
+    // The line waits at the orbit until the orbit's own dot has finished its journey.
+    const orbit = reducedMotion.matches ? 1 : (window.JongoOrbitProgress ?? 1);
+    seenOrbit = window.JongoOrbitProgress;
+    let drawn = drawnLength();
+    if (orbit < 0.999) drawn = Math.min(drawn, split);
+    const leftOrbit = drawn > split + 1;
+    main.classList.toggle("thread-left-orbit", leftOrbit);
     const moved = Math.abs(drawn - lastDrawn) >= 0.05;
     if (moved) {
       lastDrawn = drawn;
@@ -307,8 +316,8 @@
       head.setAttribute("cy", py.toFixed(2));
     }
     const behind = gaps.some((g) => px > g.x && px < g.x + g.width && py > g.y && py < g.y + g.height);
-    // During the orbit handoff, orbit.js owns the glowing traveling dot.
-    const inOrbit = !reducedMotion.matches && lastTip > handoffStart + 1 && lastTip < handoffEnd - 1;
+    // Only one dot at a time: orbit.js owns it from the orbit's entry until the line moves on.
+    const inOrbit = !reducedMotion.matches && !leftOrbit && drawn >= split - 1 && orbit > 0.002;
     const opacity = drawn > 0 && !behind && !inOrbit ? "1" : "0";
     if (opacity !== lastHeadOpacity) {
       head.style.opacity = opacity;
@@ -344,6 +353,7 @@
   if (frame) {
     frame.add(() => {
       if (buildDirty) { buildDirty = false; build(); renderDirty = false; }
+      if (window.JongoOrbitProgress !== seenOrbit) renderDirty = true;
       if (renderDirty) { renderDirty = false; render(); }
       return false;
     });
