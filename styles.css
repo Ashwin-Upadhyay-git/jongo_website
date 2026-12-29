@@ -1818,3 +1818,4 @@ h2.tech-title {
 .thread-ready .tech-row.is-passed:not(.is-active) .row-node { border-color: var(--orange); }
 .thread-ready .node-outer.is-reached { box-shadow: inset 0 0 0 1px var(--orange); }
 .thread-ready .node-outer.is-reached .node-inner { background: var(--orange); }
+.thread-left-orbit #rejoinDot { display: none; }

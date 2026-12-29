@@ -62,10 +62,14 @@
 
     // Phase 1 (0.00 -> 0.36): Single dot travels down curved incoming path
     const inP = clamp(p / 0.36);
+    // No waiting dot: it appears only once the page thread has reached the orbit.
+    const started = p > 0.002;
+    window.JongoOrbitProgress = p;
+    incomingPath.style.visibility = started ? 'visible' : 'hidden';
     setAttr(incomingPath, 'stroke-dasharray', `${inP.toFixed(4)} 1`);
     const ptIn = incomingPath.getPointAtLength(inP * incomingLen);
     setAttr(singleDot, 'transform', `translate(${ptIn.x.toFixed(2)}, ${ptIn.y.toFixed(2)})`);
-    setAttr(singleDot, 'opacity', (p < 0.36 ? 1 : clamp(1 - (p - 0.36) / 0.04)).toFixed(3));
+    setAttr(singleDot, 'opacity', (!started ? 0 : p < 0.36 ? 1 : clamp(1 - (p - 0.36) / 0.04)).toFixed(3));
 
     // Phase 2 (0.36 -> 0.62): Ring expands, badges glide outward, center text rises
     const openRaw = clamp((p - 0.36) / 0.28);
