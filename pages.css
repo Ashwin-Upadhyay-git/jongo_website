@@ -173,6 +173,14 @@ body.home-subpage .thread { display: none; }
   letter-spacing: -.025em;
 }
 .band-lead { max-width: 460px; margin: 0; font-size: 15.5px; color: var(--muted); }
+.inline-wordmark {
+  display: inline-block;
+  width: auto;
+  height: .74em;
+  margin-left: .06em;
+  vertical-align: -.07em;
+  object-fit: contain;
+}
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
