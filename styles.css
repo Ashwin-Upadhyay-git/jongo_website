@@ -663,8 +663,8 @@ body.is-typewriting-hero .hero-title__line--accent .hero-title__accent-copy {
 .hero__scroll span { width: 24px; height: 24px; border: 1px solid var(--line); border-radius: 50%; background: linear-gradient(180deg, transparent 48%, var(--coral) 49%, var(--amber) 50%, var(--orange) 51%, var(--emerald) 52%, var(--cyan) 53%, transparent 54%) center 6px / 1px 12px no-repeat; }
 
 body.intro-complete .hero__copy > :not(h1) { animation: hero-copy-rise 760ms var(--ease-out) both; }
-body.intro-complete .hero__copy > :nth-child(1) { animation-delay: 50ms; }
-body.intro-complete .hero__copy > :nth-child(3) { animation-delay: 250ms; }
+body.intro-complete .hero__copy > .eyebrow { animation-delay: 50ms; }
+body.intro-complete .hero__copy > .hero__meta { animation-delay: 180ms; }
 body.intro-complete .hero-preview { animation: hero-tile-arrive 920ms var(--ease-out) both; }
 body.intro-complete .hero-preview--mobile { animation-delay: 180ms; }
 body.intro-complete .hero-preview--web { animation-delay: 280ms; }
