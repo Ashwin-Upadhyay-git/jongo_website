@@ -45,6 +45,8 @@
   --sweep-accent: #aa2934;
   --jongo-grad-vivid: linear-gradient(90deg, var(--coral) 0%, var(--amber) 25%, var(--orange) 50%, var(--emerald) 75%, var(--cyan) 100%);
   --jongo-grad-contrast: linear-gradient(90deg, #b4233b 0%, #805000 25%, #a84300 50%, #17643c 75%, #006b85 100%);
+  /* Two identical JONGO color cycles so background-position 0% -> 100% loops seamlessly. */
+  --jongo-motion-grad: linear-gradient(90deg, #b4233b 0%, #805000 10%, #a84300 20%, #17643c 30%, #006b85 40%, #b4233b 50%, #805000 60%, #a84300 70%, #17643c 80%, #006b85 90%, #b4233b 100%);
   --j-coral: #ff565c;
   --j-amber: #fe9e17;
   --j-orange: #ff8701;
@@ -90,6 +92,7 @@
   --sweep-soft: #ff9a9e;
   --sweep-accent: #ff747a;
   --jongo-grad-contrast: linear-gradient(90deg, #ff747a 0%, #ffc066 25%, #ffad52 50%, #58e6a1 75%, #65e0f3 100%);
+  --jongo-motion-grad: linear-gradient(90deg, #ff747a 0%, #ffc066 10%, #ffad52 20%, #58e6a1 30%, #65e0f3 40%, #ff747a 50%, #ffc066 60%, #ffad52 70%, #58e6a1 80%, #65e0f3 90%, #ff747a 100%);
   --btn-surface: #17191c;
   --btn-ink: #f4f2ed;
 }
@@ -126,7 +129,7 @@ body {
   scroll-behavior: auto;
   background: var(--page);
   color: var(--ink);
-  transition: background-color 240ms ease, color 240ms ease;
+  transition: color 240ms ease;
 }
 
 button, a { color: inherit; }
@@ -246,7 +249,7 @@ button { font: inherit; }
   left: 50%;
   width: 100%;
   padding: 0 var(--gutter);
-  transform: translateX(-50%);
+  transform: translate3d(-50%, 0, 0);
   /* Instant class swap on scroll threshold; no layout-property transitions. */
   transition: box-shadow 180ms ease;
 }
@@ -265,9 +268,9 @@ button { font: inherit; }
   padding: 0 22px;
   border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--page) 84%, transparent);
+  background: color-mix(in srgb, var(--page) 90%, transparent);
   box-shadow: 0 14px 36px rgb(22 24 21 / 8%);
-  backdrop-filter: blur(14px);
+  backdrop-filter: blur(8px);
 }
 .site-header.is-scrolled .header-inner { height: 64px; }
 .brand, .header-actions, .nav-links { display: flex; align-items: center; }
@@ -443,9 +446,16 @@ h1, h2, h3, p { margin-top: 0; }
   width: fit-content;
   max-width: 100%;
   padding-bottom: .25em;
-  background: var(--jongo-grad-contrast);
+  background: var(--jongo-motion-grad);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  animation: jongoGradientFlow 8s linear infinite;
+}
+@keyframes jongoGradientFlow {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
 }
 .hero-title__accent-copy::after {
   position: absolute;
@@ -459,7 +469,7 @@ h1, h2, h3, p { margin-top: 0; }
   pointer-events: none;
 }
 .hero-title__line--accent.is-shadow-revealed .hero-title__accent-copy {
-  animation: hero-accent-shadow-reveal 760ms var(--ease-out) both;
+  animation: hero-accent-shadow-reveal 760ms var(--ease-out) both, jongoGradientFlow 8s linear infinite;
 }
 .hero-title__line--accent.is-shadow-revealed .hero-title__accent-copy::after {
   animation: hero-accent-noise-clear 820ms ease-out both;
@@ -712,9 +722,12 @@ body.intro-complete .hero-preview--agents { animation-delay: 460ms; }
 }
 .capabilities__copy h2 { font-size: clamp(40px, 3.7vw, 54px); }
 .gradient-text {
-  background: var(--jongo-grad-contrast);
+  background: var(--jongo-motion-grad);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  animation: jongoGradientFlow 9s linear infinite;
 }
 .capabilities__copy > p:not(.eyebrow) { margin-bottom: 25px; }
 .capabilities__note { display: flex; align-items: center; gap: 14px; margin-top: 48px; color: var(--muted); font-size: 8px; font-weight: 700; letter-spacing: .12em; }
@@ -1376,11 +1389,15 @@ h2.tech-title {
 .contact-band h2 { margin-bottom: 20px; font-size: clamp(45px, 6.4vw, 77px); font-weight: 580; letter-spacing: -.07em; line-height: .98; }
 .contact-band h2 span { color: #b5b8b2; }
 .contact-band__real {
-  background: linear-gradient(100deg, #ff565c 0%, #fe9e17 25%, #ff8701 50%, #00ccfe 75%, #31d795 100%);
+  /* Two identical JONGO color cycles for a seamless moving gradient. */
+  background: linear-gradient(100deg, #ff565c 0%, #fe9e17 10%, #ff8701 20%, #00ccfe 30%, #31d795 40%, #ff565c 50%, #fe9e17 60%, #ff8701 70%, #00ccfe 80%, #31d795 90%, #ff565c 100%);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
+  animation: jongoGradientFlow 7s linear infinite;
 }
 .contact-band__content > p:not(.eyebrow) { max-width: 440px; margin-bottom: 25px; color: #b5b8b2; font-size: 12px; line-height: 1.8; }
 .contact-band__actions { display: flex; align-items: center; gap: 23px; }

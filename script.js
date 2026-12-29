@@ -40,6 +40,16 @@
   let introFrame = 0;
   let howTotalLen = 1;
   let howNodeThresholds = [0.22, 0.42, 0.62, 0.82];
+  // Cached scroll-frame metrics: updated only on layout/theme changes, never per frame.
+  let cachedMaxScroll = 1;
+  let docTops = { statement: 0, services: 0, why: 0, how: 0, wm: 0 };
+  let lastProgress = -1;
+  let lastHeaderScrolled = null;
+  let lastScrollBtnVisible = null;
+  let lastCircleOffset = "";
+  let metricsDirty = false;
+  let sweepColors = { ink: "#171817", muted: "#666962", soft: "#b8424b", accent: "#aa2934" };
+  const lastWordColors = new Map();
 
   function readStorage(key) {
     try {
@@ -180,41 +190,73 @@
     return channels.slice(0, 3).map(Number);
   }
 
-  function blendColor(first, second, progress) {
-    const start = parseColor(first);
-    const end = parseColor(second);
+  function blendRgb(start, end, progress) {
     const channel = (index) => Math.round(start[index] + (end[index] - start[index]) * progress);
     return `rgb(${channel(0)} ${channel(1)} ${channel(2)})`;
   }
 
+  function refreshTokens() {
+    const cs = getComputedStyle(root);
+    sweepColors = {
+      ink: cs.getPropertyValue("--ink").trim(),
+      muted: cs.getPropertyValue("--muted").trim(),
+      soft: cs.getPropertyValue("--sweep-soft").trim(),
+      accent: cs.getPropertyValue("--sweep-accent").trim(),
+    };
+    sweepColors.rgb = {
+      ink: parseColor(sweepColors.ink),
+      muted: parseColor(sweepColors.muted),
+      soft: parseColor(sweepColors.soft),
+      accent: parseColor(sweepColors.accent),
+    };
+    lastWordColors.clear();
+  }
+
+  function refreshMetrics() {
+    const y = window.scrollY;
+    cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const topOf = (el) => (el ? el.getBoundingClientRect().top + y : 0);
+    docTops = {
+      statement: statement ? statement.offsetTop : 0,
+      statementHeight: statement ? statement.offsetHeight : 0,
+      services: topOf(servicesWrap),
+      servicesHeight: servicesWrap ? servicesWrap.offsetHeight : 1,
+      why: topOf(whyWrap),
+      whyHeight: whyWrap ? whyWrap.offsetHeight : 1,
+      how: topOf(howStage),
+      wm: topOf(wmStage),
+    };
+  }
+
   function updateWordSweep(scrollY) {
     if (!statement || !sweepWords.length) return;
-    const ink = getComputedStyle(root).getPropertyValue("--ink").trim();
+    const { ink, muted, soft, accent, rgb } = sweepColors;
     if (reducedMotion.matches) {
-      sweepWords.forEach((word) => { word.style.color = ink; });
+      sweepWords.forEach((word) => {
+        if (lastWordColors.get(word) !== ink) {
+          word.style.color = ink;
+          lastWordColors.set(word, ink);
+        }
+      });
       return;
     }
-    const start = statement.offsetTop - window.innerHeight * 0.78;
-    const finish = statement.offsetTop + statement.offsetHeight - window.innerHeight * 0.35;
+    const start = docTops.statement - window.innerHeight * 0.78;
+    const finish = docTops.statement + docTops.statementHeight - window.innerHeight * 0.35;
     const progress = clamp((scrollY - start) / Math.max(1, finish - start));
-    const muted = getComputedStyle(root).getPropertyValue("--muted").trim();
-    const softAccent = getComputedStyle(root).getPropertyValue("--sweep-soft").trim();
-    const accent = getComputedStyle(root).getPropertyValue("--sweep-accent").trim();
     const count = sweepWords.length;
 
     sweepWords.forEach((word, index) => {
       const amount = clamp(progress * count - index);
       let color;
-      if (amount < 0.34) {
-        color = blendColor(muted, softAccent, amount / 0.34);
-      } else if (amount < 0.72) {
-        color = blendColor(softAccent, accent, (amount - 0.34) / 0.38);
-      } else {
-        color = blendColor(accent, ink, (amount - 0.72) / 0.28);
-      }
       if (amount === 0) color = muted;
-      if (amount === 1) color = ink;
-      word.style.color = color;
+      else if (amount === 1) color = ink;
+      else if (amount < 0.34) color = blendRgb(rgb.muted, rgb.soft, amount / 0.34);
+      else if (amount < 0.72) color = blendRgb(rgb.soft, rgb.accent, (amount - 0.34) / 0.38);
+      else color = blendRgb(rgb.accent, rgb.ink, (amount - 0.72) / 0.28);
+      if (lastWordColors.get(word) !== color) {
+        word.style.color = color;
+        lastWordColors.set(word, color);
+      }
     });
   }
 
@@ -239,8 +281,7 @@
       applyServiceState(0, 0);
       return;
     }
-    const rect = servicesWrap.getBoundingClientRect();
-    const p = clamp((window.innerHeight * .56 - rect.top) / Math.max(1, rect.height));
+    const p = clamp((window.innerHeight * .56 - (docTops.services - window.scrollY)) / Math.max(1, docTops.servicesHeight));
     const activeIdx = Math.min(serviceRows.length - 1, Math.floor(clamp(p, 0, .999) * serviceRows.length));
     applyServiceState(activeIdx, p);
   }
@@ -261,8 +302,7 @@
       applyWhyState(0, 0);
       return;
     }
-    const rect = whyWrap.getBoundingClientRect();
-    const p = clamp((window.innerHeight * .58 - rect.top) / Math.max(1, rect.height));
+    const p = clamp((window.innerHeight * .58 - (docTops.why - window.scrollY)) / Math.max(1, docTops.whyHeight));
     const activeIdx = Math.min(whyItems.length - 1, Math.floor(clamp(p, 0, .999) * whyItems.length));
     applyWhyState(activeIdx, p);
   }
@@ -292,11 +332,10 @@
   const cardTransforms = [];
   function updateHowWeWork() {
     if (!howStage || !howCards.length) return;
-    const sr = howStage.getBoundingClientRect();
     const vh = window.innerHeight;
     const compact = window.innerWidth <= 920;
     const settled = reducedMotion.matches || compact;
-    const p = settled ? 1 : clamp((vh * .48 - sr.top) / (vh * .9));
+    const p = settled ? 1 : clamp((vh * .48 - (docTops.how - window.scrollY)) / (vh * .9));
 
     howCards.forEach((card, i) => {
       const hit = howNodeThresholds[i] ?? .82;
@@ -338,11 +377,8 @@
       wmInks.forEach((el) => (el.style.transform = "none"));
       return;
     }
-    const rect = wmStage.getBoundingClientRect();
-    const stageTop = rect.top + window.scrollY;
-    const start = stageTop - window.innerHeight;
-    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    const p = clamp((window.scrollY - start) / Math.max(1, maxScroll - start));
+    const start = docTops.wm - window.innerHeight;
+    const p = clamp((window.scrollY - start) / Math.max(1, cachedMaxScroll - start));
     const spread = wmInks.length > 1 ? 0.42 : 0;
     wmInks.forEach((el, i) => {
       const start = wmInks.length > 1 ? (i / (wmInks.length - 1)) * spread : 0;
@@ -353,13 +389,33 @@
 
   function updateScrollState() {
     scrollFrame = 0;
+    if (metricsDirty) {
+      metricsDirty = false;
+      refreshMetrics();
+    }
     const scrollY = window.scrollY;
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    const pageProgress = scrollable > 0 ? clamp(scrollY / scrollable) : 0;
-    root.style.setProperty("--scroll-progress", String(pageProgress));
-    document.querySelector(".site-header")?.classList.toggle("is-scrolled", scrollY > 80);
-    scrollButton?.classList.toggle("is-visible", scrollY > 420);
-    scrollCircle?.style.setProperty("stroke-dashoffset", String(125.66 * (1 - pageProgress)));
+    const pageProgress = clamp(scrollY / cachedMaxScroll);
+    if (Math.abs(pageProgress - lastProgress) >= 0.0005) {
+      lastProgress = pageProgress;
+      root.style.setProperty("--scroll-progress", pageProgress.toFixed(4));
+      if (scrollCircle) {
+        const offset = (125.66 * (1 - pageProgress)).toFixed(2);
+        if (lastCircleOffset !== offset) {
+          scrollCircle.style.setProperty("stroke-dashoffset", offset);
+          lastCircleOffset = offset;
+        }
+      }
+    }
+    const headerScrolled = scrollY > 80;
+    if (lastHeaderScrolled !== headerScrolled) {
+      lastHeaderScrolled = headerScrolled;
+      document.querySelector(".site-header")?.classList.toggle("is-scrolled", headerScrolled);
+    }
+    const btnVisible = scrollY > 420;
+    if (lastScrollBtnVisible !== btnVisible) {
+      lastScrollBtnVisible = btnVisible;
+      scrollButton?.classList.toggle("is-visible", btnVisible);
+    }
 
     const heroProgress = reducedMotion.matches ? 0 : clamp(scrollY / Math.max(1, window.innerHeight * 0.9));
     heroCopy?.style.setProperty("--hero-scale", String(1 - heroProgress * 0.045));
@@ -372,9 +428,14 @@
     updateFooterWordmark();
   }
 
+  function markMetricsDirty() {
+    metricsDirty = true;
+    requestScrollUpdate();
+  }
+
   function handleResize() {
     rebuildHowPath();
-    requestScrollUpdate();
+    markMetricsDirty();
   }
 
   function requestScrollUpdate() {
@@ -390,6 +451,7 @@
     const themeColor = document.querySelector('meta[name="theme-color"]');
     themeColor?.setAttribute("content", theme === "dark" ? "#111312" : "#f5f4f0");
     writeStorage("jongo-theme", theme);
+    refreshTokens();
     requestScrollUpdate();
   }
 
@@ -456,23 +518,29 @@
     });
   });
 
+  refreshTokens();
+  refreshMetrics();
   if (jongoFrame) jongoFrame.add(() => { updateScrollState(); return false; });
   rebuildHowPath();
   window.addEventListener("scroll", requestScrollUpdate, { passive: true });
   window.addEventListener("resize", handleResize, { passive: true });
+  window.addEventListener("jongo:home-ready", handleResize);
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(markMetricsDirty).observe(document.body);
+  }
   window.addEventListener("load", () => {
     rebuildHowPath();
-    requestScrollUpdate();
+    markMetricsDirty();
   }, { once: true });
   if (document.fonts?.ready) {
     document.fonts.ready.then(() => {
       rebuildHowPath();
-      requestScrollUpdate();
+      markMetricsDirty();
     });
   }
   reducedMotion.addEventListener?.("change", () => {
     rebuildHowPath();
-    requestScrollUpdate();
+    markMetricsDirty();
   });
   if (reducedMotion.matches) cancelAnimationFrame(introFrame);
   requestScrollUpdate();

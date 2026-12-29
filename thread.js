@@ -181,6 +181,9 @@
   }
 
   function build() {
+    // Never measure geometry while the homepage view is hidden by a sub-view;
+    // hidden sections report zero offsets and would draw a stray segment at (0,0).
+    if (document.body.classList.contains("home-subpage") || !about.offsetWidth) return;
     const points = plan();
     svg.setAttribute("width", main.clientWidth);
     svg.setAttribute("height", main.offsetHeight);
@@ -286,7 +289,7 @@
   let lastDrawn = -1;
   let lastHeadOpacity = "";
   function render() {
-    if (!total) return;
+    if (!total || document.body.classList.contains("home-subpage")) return;
     // The line waits at the orbit until the orbit's own dot has finished its journey.
     const orbit = reducedMotion.matches ? 1 : (window.JongoOrbitProgress ?? 1);
     seenOrbit = window.JongoOrbitProgress;
@@ -344,6 +347,7 @@
   function scheduleBuild() {
     clearTimeout(buildTimer);
     buildTimer = setTimeout(() => {
+      if (document.body.classList.contains("home-subpage")) return;
       buildDirty = true;
       requestRender();
     }, 140);
@@ -358,6 +362,11 @@
       return false;
     });
   }
+  window.addEventListener("jongo:home-ready", () => {
+    clearTimeout(buildTimer);
+    build();
+    render();
+  });
   window.addEventListener("scroll", requestRender, { passive: true });
   reducedMotion.addEventListener?.("change", requestRender);
   const observer = new ResizeObserver(scheduleBuild);
