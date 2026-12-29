@@ -6,7 +6,7 @@
 
 :root {
   color-scheme: light;
-  --page: #f5f4f0;
+  --page: #faf8f4;
   --surface: #eeede8;
   --surface-strong: #e6e4de;
   --ink: #171817;
@@ -66,7 +66,7 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --page: #111312;
+  --page: #0d121a;
   --surface: #191c1a;
   --surface-strong: #222623;
   --ink: #f4f3ef;

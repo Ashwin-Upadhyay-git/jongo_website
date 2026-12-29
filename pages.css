@@ -10,8 +10,8 @@
 }
 
 body.pages-body {
-  --page: #faf9f5;
-  --bg-page: #faf9f5;
+  --page: #faf8f4;
+  --bg-page: #faf8f4;
   --surface: #ffffff;
   --surface-soft: rgb(255 255 255 / 72%);
   --ink: #17191c;
@@ -31,8 +31,8 @@ body.pages-body {
   color: var(--ink-soft);
 }
 [data-theme="dark"] body.pages-body {
-  --page: #0f1113;
-  --bg-page: #0f1113;
+  --page: #0d121a;
+  --bg-page: #0d121a;
   --surface: #171a1e;
   --surface-soft: rgb(23 26 30 / 78%);
   --ink: #f4f5f6;

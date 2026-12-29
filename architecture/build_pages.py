@@ -39,27 +39,42 @@ def reorder_filter_pills(html):
 ROOT = Path(__file__).resolve().parents[1]
 REF = ROOT / "untracked-reference(its_just_for temporary_reference)" / "JONGO — About · Capabilities · Services · Process.html"
 
-HEADER = '''    <header class="site-header" id="top">
+NAV_ITEMS = [
+    ("web", "/web-development", "#31d795", "Web Development"),
+    ("mobile", "/mobile-applications", "#00ccfe", "Mobile Applications"),
+    ("automation", "/ai-automation", "#ff8701", "AI Automation"),
+    ("agents", "/ai-agents", "#fe9e17", "AI Agents"),
+]
+
+def build_header(asset_prefix="../", active_cap=""):
+    items = "\n".join(
+        f'''          <div class="nav-item" data-cap="{key}" style="--item-accent:{accent};">
+            <a class="nav-trigger" href="{url}" aria-expanded="false"><span class="nav-dot"></span>{label}<svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>'''
+        for key, url, accent, label in NAV_ITEMS
+    )
+    if active_cap:
+        items = items.replace(f'data-cap="{active_cap}"', f'data-cap="{active_cap}" data-active="true"', 1)
+    return f'''    <header class="site-header" id="top">
       <div class="header-inner">
         <a class="brand" href="/" aria-label="JONGO home">
-          <img class="brand__wordmark" src="../assets/jongo-wordmark.png" alt="JONGO" fetchpriority="high" decoding="async">
+          <img class="brand__wordmark" src="{asset_prefix}assets/jongo-wordmark.png" alt="JONGO" fetchpriority="high" decoding="async">
         </a>
-        <nav class="nav-links" id="site-navigation" aria-label="Main navigation">
-          <a href="/about"{about_active}>About</a>
-          <a href="/capabilities"{cap_active}>Capabilities</a>
-          <a href="/services"{svc_active}>Services</a>
-          <a href="/process"{proc_active}>Process</a>
+        <nav class="primary-nav" id="site-navigation" aria-label="Core capabilities">
+{items}
         </nav>
         <div class="header-actions">
           <button class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
             <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
             <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
           </button>
-          <a class="button button--gradient" href="mailto:connect@jongo.co">Let's talk <span aria-hidden="true">↗</span></a>
-          <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span></button>
+          <a class="button button--small button--gradient header-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+          <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileDrawer"><span></span><span></span></button>
         </div>
+        <div class="mega-panel" id="megaPanel" role="region" aria-label="Capability supersections menu"></div>
       </div>
-    </header>'''
+    </header>
+    <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation"></div>'''
 
 CTA = '''    <section class="cta-band">
       <div class="pages-container">
@@ -76,26 +91,28 @@ FOOTER = '''    <footer class="site-footer jongo-footer" id="jongoFooter">
           <nav class="footer-col" aria-label="Navigate">
             <h3 class="footer-col-title">Navigate</h3>
             <ul>
+              <li><a href="/">Home</a></li>
               <li><a href="/about">About</a></li>
               <li><a href="/capabilities">Capabilities</a></li>
               <li><a href="/services">Services</a></li>
               <li><a href="/process">Process</a></li>
+              <li><a href="#contact">Contact</a></li>
             </ul>
           </nav>
-          <nav class="footer-col" aria-label="Services">
-            <h3 class="footer-col-title">Services</h3>
+          <nav class="footer-col" aria-label="Capabilities">
+            <h3 class="footer-col-title">Capabilities</h3>
             <ul>
-              <li><a href="/services">Web Development</a></li>
-              <li><a href="/services">Mobile Applications</a></li>
-              <li><a href="/services">AI Automation</a></li>
-              <li><a href="/services">AI Agents</a></li>
+              <li><a href="/web-development">Web Development</a></li>
+              <li><a href="/mobile-applications">Mobile Applications</a></li>
+              <li><a href="/ai-automation">AI Automation</a></li>
+              <li><a href="/ai-agents">AI Agents</a></li>
             </ul>
           </nav>
           <div class="footer-col">
             <h3 class="footer-col-title">Contact</h3>
             <ul>
               <li><a href="mailto:connect@jongo.co">connect@jongo.co</a></li>
-              <li><a href="#top">Start a conversation</a></li>
+              <li><a href="#contact">Start a conversation</a></li>
               <li><a href="https://www.linkedin.com/company/jongo-tech" target="_blank" rel="noopener noreferrer">linkedin.com/company/jongo-tech</a></li>
             </ul>
           </div>
@@ -169,31 +186,29 @@ def build():
         content = content.replace('Built around your goals, not hype.', 'Built around <span class="grad-text">your goals.</span>')
         content = content.replace('Why teams entrust projects to JONGO.', 'Why teams entrust projects to <img class="inline-wordmark" src="../assets/jongo-wordmark.png" alt="Jongo">')
         content = content.replace('<p class="eyebrow">', '<p class="pages-eyebrow">')
-        header = HEADER.format(
-            about_active=' class="is-active"' if name == 'about' else '',
-            cap_active=' class="is-active"' if name == 'capabilities' else '',
-            svc_active=' class="is-active"' if name == 'services' else '',
-            proc_active=' class="is-active"' if name == 'process' else '',
-        )
+        header = build_header()
         title, _ = TITLES[name]
         html = f'''<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#faf9f5">
+  <meta name="theme-color" content="#faf8f4">
   <title>{title}</title>
-  <style>html{{background:#faf9f5}}html[data-theme="dark"]{{background:#0f1113}}</style>
-  <script>(function(){{try{{var t=localStorage.getItem('jongo-theme');if(t==='dark'||t==='light'){{document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#0f1113':'#faf9f5';}}}}catch(_){{}}}})();</script>
+  <style>html{{background:#faf8f4}}html[data-theme="dark"]{{background:#0d121a}}</style>
+  <script>(function(){{try{{var t=localStorage.getItem('jongo-theme');if(t==='dark'||t==='light'){{document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#0d121a':'#faf8f4';}}}}catch(_){{}}}})();</script>
   <link rel="icon" href="../assets/jongo-favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../pages.css">
+  <link rel="stylesheet" href="../mega-nav.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <script src="../frame-hub.js" defer></script>
   <script src="../dot-matrix.js" defer></script>
+  <script src="../capabilities-data.js" defer></script>
+  <script src="../mega-nav.js" defer></script>
   <script src="../catalog-data.js" defer></script>
   <script src="../service-explore.js" defer></script>
   <script src="../pages.js" defer></script>
@@ -214,4 +229,7 @@ def build():
         print("wrote", out, len(html))
 
 if __name__ == "__main__":
-    build()
+    if REF.exists():
+        build()
+    else:
+        print("reference HTML unavailable; keeping existing generated pages unchanged")

@@ -449,7 +449,7 @@
     themeToggle?.setAttribute("aria-label", `Switch to ${nextTheme} theme`);
     themeToggle?.setAttribute("title", `Switch to ${nextTheme} theme`);
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    themeColor?.setAttribute("content", theme === "dark" ? "#111312" : "#f5f4f0");
+    themeColor?.setAttribute("content", theme === "dark" ? "#0d121a" : "#faf8f4");
     writeStorage("jongo-theme", theme);
     refreshTokens();
     requestScrollUpdate();
