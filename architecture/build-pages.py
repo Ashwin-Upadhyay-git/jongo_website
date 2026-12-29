@@ -12,12 +12,8 @@ def wrap_tech_labels(html):
     )
 
 def polish_services(html):
-    """Remove the Hot Picks showcase and use a restrained catalog heading."""
-    start = html.find('<div class="band">\n        <div class="pages-container">\n          <div class="hot-picks-wrap">')
-    if start != -1:
-        end = html.find('<!-- Filterable Industry & Function Catalog -->', start)
-        if end != -1:
-            html = html[:start].rstrip() + '\n\n      <div class="band">\n        <div class="pages-container">\n          ' + html[end:]
+    """Drop the Hot Picks badge and use a restrained catalog heading."""
+    html = html.replace('            <span class="hot-badge">&#128293; Hot Picks — Automation in Demand</span>\n', '')
     html = html.replace('Preempt what your team needs — by industry.', 'Explore automations by the work your team does.')
     html = html.replace('Pick a track to explore ready-to-build automations across our core 4 capabilities.', 'Choose a track to see practical automations across our four capabilities.')
     return html
