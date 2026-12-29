@@ -11,6 +11,17 @@ def wrap_tech_labels(html):
         flags=re.S,
     )
 
+def polish_services(html):
+    """Remove the Hot Picks showcase and use a restrained catalog heading."""
+    start = html.find('<div class="band">\n        <div class="pages-container">\n          <div class="hot-picks-wrap">')
+    if start != -1:
+        end = html.find('<!-- Filterable Industry & Function Catalog -->', start)
+        if end != -1:
+            html = html[:start].rstrip() + '\n\n      <div class="band">\n        <div class="pages-container">\n          ' + html[end:]
+    html = html.replace('Preempt what your team needs — by industry.', 'Explore automations by the work your team does.')
+    html = html.replace('Pick a track to explore ready-to-build automations across our core 4 capabilities.', 'Choose a track to see practical automations across our four capabilities.')
+    return html
+
 FILTER_ORDER = ["all", "sales", "marketing", "support", "research", "ops", "healthcare", "education"]
 
 def reorder_filter_pills(html):
@@ -155,6 +166,7 @@ def build():
         content = content.replace('class="jongo-edge-btn"', 'class="button button--gradient"')
         if name == "services":
             content = upgrade_service_tags(content)
+            content = polish_services(content)
         content = wrap_tech_labels(content)
         content = reorder_filter_pills(content)
         content = content.replace('Built around your goals, not hype.', 'Built around <span class="grad-text">your goals.</span>')
