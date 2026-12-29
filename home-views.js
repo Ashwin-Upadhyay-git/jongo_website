@@ -4,18 +4,10 @@
  * full page reload and no jarring transition back to the homepage.
  */
 (function () {
-  const names = ["about", "capabilities", "services", "process", "web-development", "mobile-applications", "ai-automation", "ai-agents"];
+  const names = ["about", "capabilities", "services", "process"];
   const views = names.map((name) => document.getElementById("view-" + name));
   const home = document.getElementById("view-home");
-  const navLinks = [...document.querySelectorAll('.primary-nav a[href^="/"]')];
-  const titles = {
-    "about": "About — JONGO", "capabilities": "Capabilities — JONGO",
-    "services": "Services — JONGO", "process": "Process — JONGO",
-    "web-development": "Web Development — JONGO",
-    "mobile-applications": "Mobile Applications — JONGO",
-    "ai-automation": "AI Automation — JONGO",
-    "ai-agents": "AI Agents — JONGO",
-  };
+  const navLinks = [...document.querySelectorAll('.nav-links a[href^="/"]')];
   const frame = window.JongoFrame;
   const wake = () => (frame ? frame.wake() : window.dispatchEvent(new Event("scroll")));
   const flash = document.getElementById("techFlash");
@@ -36,57 +28,41 @@
   }
 
   let currentView = "home";
-  function showView(name, push = true, hashPart = "") {
+  function showView(name, push = true) {
     const target = name === "home" ? "home" : name;
     currentView = target;
     home?.classList.toggle("is-active", target === "home");
     document.body.classList.toggle("home-subpage", target !== "home");
     views.forEach((view, i) => view?.classList.toggle("is-active", names[i] === target));
     navLinks.forEach((link) => link.classList.toggle("is-active", link.getAttribute("href") === "/" + target));
-    document.title = target === "home" ? "JONGO — Building Digital Experiences" : (titles[target] || `${target[0].toUpperCase()}${target.slice(1)} — JONGO`);
+    document.title = target === "home" ? "JONGO — Building Digital Experiences" : `${target[0].toUpperCase()}${target.slice(1)} — JONGO`;
     if (push && location.pathname !== "/" + target) {
       history.pushState({ view: target }, "", target === "home" ? "/" : "/" + target);
     }
-    const hash = hashPart ? "#" + hashPart : location.hash;
     window.scrollTo({ top: 0, behavior: "auto" });
     stopFlash();
-    document.getElementById("megaPanel")?.classList.remove("is-open");
-    document.getElementById("mobileDrawer")?.classList.remove("is-open");
     if (target === "services") renderCatalog("all");
-    if (views[names.indexOf(target)]) window.JongoCapabilities?.wire(views[names.indexOf(target)]);
     // Flush layout and rebuild the global thread synchronously so no stale
     // hidden-state geometry can flash at the corner when returning home.
     void document.body.offsetHeight;
     window.dispatchEvent(new Event("jongo:home-ready"));
     window.dispatchEvent(new Event("resize"));
     wake();
-    if (hash) {
-      requestAnimationFrame(() => {
-        const active = views[names.indexOf(target)] || home;
-        const anchor = active.querySelector(hash);
-        if (anchor) anchor.scrollIntoView({ behavior: "auto", block: "start" });
-      });
-    }
   }
 
   document.addEventListener("click", (event) => {
     const link = event.target.closest('a[href^="/"]');
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const href = link.getAttribute("href");
-    const [pathPart, hashPart] = href.split("#");
-    const name = pathPart === "/" ? "home" : pathPart.replace(/^\/+|\/+$/g, "").toLowerCase();
+    const path = link.getAttribute("href");
+    const name = path === "/" ? "home" : path.replace(/^\/+|\/+$/g, "").toLowerCase();
     if (name !== "home" && !names.includes(name)) return;
-    event.preventDefault();
     if (name === currentView) {
-      if (hashPart) {
-        const scope = views[names.indexOf(name)] || home;
-        scope.querySelector("#" + hashPart)?.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
-    showView(name, true, hashPart);
+    event.preventDefault();
+    showView(name);
   });
 
   window.addEventListener("popstate", () => showView(viewFromPath(), false));
