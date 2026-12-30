@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4f0">
+    <meta
+      name="description"
+      content="JONGO designs and engineers bespoke web, mobile and AI products for businesses ready to build what's next."
+    >
+    <title>Mobile Applications — JONGO</title>
+  <style>html{background:#f5f4f0}html[data-theme="dark"]{background:#111312}</style>
+  <script>(function(){try{var t=localStorage.getItem('jongo-theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#111312':'#f5f4f0';}}catch(_){}})();</script>
+  <link rel="icon" href="../assets/jongo-favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/jongo-favicon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../pages.css">
+  <link rel="stylesheet" href="../mega-nav.css">
+  <link rel="stylesheet" href="../delivery-dialog.css">
+  <script src="../capabilities-data.js" defer></script>
+  <script src="../mega-nav.js" defer></script>
+  <script src="../gradient-perf.js" defer></script>
+  <script src="../frame-hub.js" defer></script>
+  <script src="../dot-matrix.js" defer></script>
+  <script src="../delivery-methods.js" defer></script>
+  <script src="../delivery-dialog.js" defer></script>
+  <script src="../capability-examples.js" defer></script>
+  <script src="../capability-view.js" defer></script>
+  <script src="../pages.js" defer></script>
+</head>
+<body class="pages-body">
+  <canvas id="dotCanvas" aria-hidden="true"></canvas>
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="JONGO home">
+          <img class="brand__wordmark" src="../assets/jongo-wordmark.png" alt="JONGO" fetchpriority="high" decoding="async">
+        </a>
+        <nav class="nav-links" id="site-navigation" aria-label="Core capabilities">
+          <div class="nav-item" data-cap="web" style="--item-accent:#31d795;">
+            <a class="nav-trigger" href="/web-development" aria-expanded="false" aria-controls="megaPanel">Web Development</a>
+          </div>
+          <div class="nav-item" data-cap="mobile" data-active="true" style="--item-accent:#00ccfe;">
+            <a class="nav-trigger" href="/mobile-applications" aria-expanded="false" aria-controls="megaPanel">Mobile Applications</a>
+          </div>
+          <div class="nav-item" data-cap="automation" style="--item-accent:#9b72f2;">
+            <a class="nav-trigger" href="/ai-automation" aria-expanded="false" aria-controls="megaPanel">AI Automation</a>
+          </div>
+          <div class="nav-item" data-cap="agents" style="--item-accent:#6f9dff;">
+            <a class="nav-trigger" href="/ai-agents" aria-expanded="false" aria-controls="megaPanel">AI Agents</a>
+          </div>
+        </nav>
+        <div class="mega-panel" id="megaPanel" role="region" aria-label="Capability supersections menu"></div>
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+            <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3.5"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+            </svg>
+            <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path>
+            </svg>
+          </button>
+          <a class="button button--small button--gradient header-cta" href="#contact">
+            Let’s talk <span aria-hidden="true">↗</span>
+          </a>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="site-navigation"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+  <main id="main" class="pages-main">
+      <div class="pages-container">
+        <section class="page-hero">
+          <p class="pages-eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>02 — Mobile Applications</p>
+          <h1 class="hero-title">Mobile apps engineered for <span class="grad-text">everyday reliability.</span></h1>
+          <p class="hero-sub">We build fluid iOS and Android applications that respond instantly, tolerate weak networks, and connect cleanly to your backend systems.</p>
+          <div class="hero-cta-row">
+            <a class="button button--gradient" href="#contact">Start your project <span aria-hidden="true">&#8599;</span></a>
+            <a class="link-subtle" href="#solutions">Explore disciplines <span aria-hidden="true">&#8595;</span></a>
+          </div>
+          <div class="tag-row" style="margin-top: 26px;">
+            <a class="tag" href="#standards">Approach</a>
+            <a class="tag" href="#solutions">Disciplines</a>
+            <a class="tag" href="#stack">Tech Stack</a>
+            <a class="tag" href="#industries">Industries</a>
+            <a class="tag" href="#process-mini">Process</a>
+            <a class="tag" href="#faq">FAQ</a>
+          </div>
+        </section>
+      </div>
+
+      <section class="band" id="standards">
+        <div class="pages-container">
+          <div class="band-head">
+            <h2 class="band-title">Engineered for long-term clarity.</h2>
+            <p class="band-lead">Three practical standards that keep every engagement straightforward and maintainable.</p>
+          </div>
+          <div class="grid-3">
+            <article class="card">
+              <span class="card-num coral">01</span>
+              <h3 class="card-title">Native feel</h3>
+              <p class="card-copy">Navigation patterns, gestures, and typography respect each platform’s expectations.</p>
+            </article>
+            <article class="card">
+              <span class="card-num orange">02</span>
+              <h3 class="card-title">Resilient by default</h3>
+              <p class="card-copy">Local queues, loading states, and retry logic handle spotty mobile networks gracefully.</p>
+            </article>
+            <article class="card">
+              <span class="card-num cyan">03</span>
+              <h3 class="card-title">Release discipline</h3>
+              <p class="card-copy">Automated test builds and store checklists remove last-minute launch surprises.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="solutions">
+        <div class="pages-container">
+          <div class="band-head">
+            <h2 class="band-title">What we build inside Mobile Applications.</h2>
+            <p class="band-lead">Hover any discipline for 0.5 seconds or click to inspect a concise real-world example.</p>
+          </div>
+          <div class="grid-2">
+            <article class="card" data-preview data-example-key="mobile:cross-platform" id="sol-cross-platform" tabindex="0" role="button" aria-expanded="false">
+              <div class="agent-top"><span class="agent-pill">CROSS-PLATFORM</span><span class="agent-expand-hint">Preview &#8594;</span></div>
+              <h3 class="card-title">Cross-Platform Development</h3>
+              <p class="card-copy">Ship iOS and Android apps together from one clean, maintainable codebase.</p>
+              <div class="tag-row">
+                <a type="button" class="tech-tag" href="#sol-cross-platform" data-stack="[&quot;Widget Tree&quot;, &quot;Riverpod&quot;, &quot;GoRouter&quot;, &quot;Impeller&quot;]" data-example-field="Flutter"><span class="tech-tag-label">Flutter</span></a><a type="button" class="tech-tag" href="#sol-cross-platform" data-stack="[&quot;Expo&quot;, &quot;Metro&quot;, &quot;Native Modules&quot;, &quot;Reanimated&quot;]" data-example-field="React Native"><span class="tech-tag-label">React Native</span></a><a type="button" class="tech-tag" href="#sol-cross-platform" data-stack="[&quot;EAS Build&quot;, &quot;Expo Router&quot;, &quot;OTA Updates&quot;, &quot;Dev Client&quot;]" data-example-field="Expo"><span class="tech-tag-label">Expo</span></a><a type="button" class="tech-tag" href="#sol-cross-platform" data-stack="[&quot;Monorepo&quot;, &quot;Turborepo&quot;, &quot;Shared Contracts&quot;, &quot;Clean Architecture&quot;]" data-example-field="Shared Codebases"><span class="tech-tag-label">Shared Codebases</span></a>
+              </div>
+              <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
+                <div class="bubble-user">We need iPhone and Android features shipping on the same timeline.</div>
+                <div class="bubble-ai">We share core logic and UI components across both platforms while respecting native gestures.</div>
+                <div class="agent-meta"><span>Flutter · React Native</span><span>One roadmap</span></div>
+              </div></div></div>
+            </article>
+            <article class="card" data-preview data-example-key="mobile:native-engineering" id="sol-native-engineering" tabindex="0" role="button" aria-expanded="false">
+              <div class="agent-top"><span class="agent-pill">NATIVE</span><span class="agent-expand-hint">Preview &#8594;</span></div>
+              <h3 class="card-title">Native App Engineering</h3>
+              <p class="card-copy">Access deep platform APIs when hardware performance or widgets matter most.</p>
+              <div class="tag-row">
+                <a type="button" class="tech-tag" href="#sol-native-engineering" data-stack="[&quot;SwiftUI&quot;, &quot;Combine&quot;, &quot;Swift Concurrency&quot;, &quot;Human Interface Guidelines&quot;]" data-example-field="iOS (Swift)"><span class="tech-tag-label">iOS (Swift)</span></a><a type="button" class="tech-tag" href="#sol-native-engineering" data-stack="[&quot;Kotlin Coroutines&quot;, &quot;Jetpack Compose&quot;, &quot;WorkManager&quot;, &quot;Material 3&quot;]" data-example-field="Android (Kotlin)"><span class="tech-tag-label">Android (Kotlin)</span></a><a type="button" class="tech-tag" href="#sol-native-engineering" data-stack="[&quot;CameraX / AVFoundation&quot;, &quot;Biometrics&quot;, &quot;Keychain / Keystore&quot;]" data-example-field="Device APIs"><span class="tech-tag-label">Device APIs</span></a><a type="button" class="tech-tag" href="#sol-native-engineering" data-stack="[&quot;WidgetKit&quot;, &quot;App Intents&quot;, &quot;Glance&quot;, &quot;Shared Data Layer&quot;]" data-example-field="Widgets"><span class="tech-tag-label">Widgets</span></a>
+              </div>
+              <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
+                <div class="bubble-user">Our workflow depends on home-screen widgets and reliable camera capture.</div>
+                <div class="bubble-ai">We implement native modules for device features and bridge them cleanly into your app.</div>
+                <div class="agent-meta"><span>Swift · Kotlin</span><span>Device APIs</span></div>
+              </div></div></div>
+            </article>
+            <article class="card" data-preview data-example-key="mobile:offline-sync" id="sol-offline-sync" tabindex="0" role="button" aria-expanded="false">
+              <div class="agent-top"><span class="agent-pill">ARCHITECTURE</span><span class="agent-expand-hint">Preview &#8594;</span></div>
+              <h3 class="card-title">Offline &amp; Sync Architecture</h3>
+              <p class="card-copy">Keep forms, catalogs, and checklists working smoothly when signal drops.</p>
+              <div class="tag-row">
+                <a type="button" class="tech-tag" href="#sol-offline-sync" data-stack="[&quot;SQLite&quot;, &quot;Dragons / WatermelonDB&quot;, &quot;Optimistic UI&quot;]" data-example-field="Local-First DB"><span class="tech-tag-label">Local-First DB</span></a><a type="button" class="tech-tag" href="#sol-offline-sync" data-stack="[&quot;Retry Queue&quot;, &quot;WorkManager&quot;, &quot;BGTaskScheduler&quot;, &quot;Outbox Pattern&quot;]" data-example-field="Background Sync"><span class="tech-tag-label">Background Sync</span></a><a type="button" class="tech-tag" href="#sol-offline-sync" data-stack="[&quot;Vector Clocks&quot;, &quot;Last-Write-Wins Rules&quot;, &quot;Version Vectors&quot;]" data-example-field="Conflict Resolution"><span class="tech-tag-label">Conflict Resolution</span></a>
+              </div>
+              <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
+                <div class="bubble-user">Field teams lose inspection entries whenever connectivity drops.</div>
+                <div class="bubble-ai">Entries save to a local database immediately and sync safely once the connection returns.</div>
+                <div class="agent-meta"><span>Local DB · Queue</span><span>Offline-safe</span></div>
+              </div></div></div>
+            </article>
+            <article class="card" data-preview data-example-key="mobile:realtime-connected" id="sol-realtime-connected" tabindex="0" role="button" aria-expanded="false">
+              <div class="agent-top"><span class="agent-pill">REAL-TIME</span><span class="agent-expand-hint">Preview &#8594;</span></div>
+              <h3 class="card-title">Real-Time &amp; Connected Apps</h3>
+              <p class="card-copy">Stream live status, notifications, and messaging across users and teams.</p>
+              <div class="tag-row">
+                <a type="button" class="tech-tag" href="#sol-realtime-connected" data-stack="[&quot;WebSockets&quot;, &quot;Geofencing&quot;, &quot;Event Streams&quot;]" data-example-field="Live Tracking"><span class="tech-tag-label">Live Tracking</span></a><a type="button" class="tech-tag" href="#sol-realtime-connected" data-stack="[&quot;Message Queues&quot;, &quot;Delivery Receipts&quot;, &quot;WebSockets&quot;]" data-example-field="In-App Chat"><span class="tech-tag-label">In-App Chat</span></a><a type="button" class="tech-tag" href="#sol-realtime-connected" data-stack="[&quot;FCM&quot;, &quot;APNs&quot;, &quot;Topic Subscriptions&quot;, &quot;Preference Guards&quot;]" data-example-field="Push Alerts"><span class="tech-tag-label">Push Alerts</span></a><a type="button" class="tech-tag" href="#sol-realtime-connected" data-stack="[&quot;Authenticated Channels&quot;, &quot;Reconnect Backoff&quot;, &quot;Event Replay&quot;]" data-example-field="WebSockets"><span class="tech-tag-label">WebSockets</span></a>
+              </div>
+              <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
+                <div class="bubble-user">Customers expect live delivery or booking updates without refreshing.</div>
+                <div class="bubble-ai">We stream events to the app and pair them with clear push notifications.</div>
+                <div class="agent-meta"><span>Sockets · Push</span><span>Live updates</span></div>
+              </div></div></div>
+            </article>
+            <article class="card" data-preview data-example-key="mobile:ai-mobile-features" id="sol-ai-mobile-features" tabindex="0" role="button" aria-expanded="false">
+              <div class="agent-top"><span class="agent-pill">AI MOBILE</span><span class="agent-expand-hint">Preview &#8594;</span></div>
+              <h3 class="card-title">AI-Powered Mobile Features</h3>
+              <p class="card-copy">Integrate voice, vision, and smart search cleanly inside everyday mobile flows.</p>
+              <div class="tag-row">
+                <a type="button" class="tech-tag" href="#sol-ai-mobile-features" data-stack="[&quot;Speech-to-Text&quot;, &quot;Vision API&quot;, &quot;Structured Extraction&quot;]" data-example-field="Voice &amp; Vision"><span class="tech-tag-label">Voice &amp; Vision</span></a><a type="button" class="tech-tag" href="#sol-ai-mobile-features" data-stack="[&quot;Embeddings&quot;, &quot;Fuzzy Matching&quot;, &quot;Faceted Filters&quot;]" data-example-field="Smart Search"><span class="tech-tag-label">Smart Search</span></a><a type="button" class="tech-tag" href="#sol-ai-mobile-features" data-stack="[&quot;Core ML&quot;, &quot;TensorFlow Lite&quot;, &quot;Quantisation&quot;]" data-example-field="On-Device Models"><span class="tech-tag-label">On-Device Models</span></a>
+              </div>
+              <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
+                <div class="bubble-user">Can staff snap a photo or speak notes instead of typing long forms?</div>
+                <div class="bubble-ai">We turn guided voice or image capture into structured entries with a quick review step.</div>
+                <div class="agent-meta"><span>Vision · Voice</span><span>Structured input</span></div>
+              </div></div></div>
+            </article>
+            <article class="card" data-preview data-example-key="mobile:modernization-release" id="sol-modernization-release" tabindex="0" role="button" aria-expanded="false">
+              <div class="agent-top"><span class="agent-pill">RELEASE OPS</span><span class="agent-expand-hint">Preview &#8594;</span></div>
+              <h3 class="card-title">App Modernization &amp; Release</h3>
+              <p class="card-copy">Upgrade legacy apps smoothly and manage App Store and Play Store readiness.</p>
+              <div class="tag-row">
+                <a type="button" class="tech-tag" href="#sol-modernization-release" data-stack="[&quot;Design System&quot;, &quot;Component Audit&quot;, &quot;Accessibility&quot;]" data-example-field="UI Overhauls"><span class="tech-tag-label">UI Overhauls</span></a><a type="button" class="tech-tag" href="#sol-modernization-release" data-stack="[&quot;Strangler Pattern&quot;, &quot;Feature Flags&quot;, &quot;Phased Rollout&quot;]" data-example-field="Legacy Migrations"><span class="tech-tag-label">Legacy Migrations</span></a><a type="button" class="tech-tag" href="#sol-modernization-release" data-stack="[&quot;TestFlight&quot;, &quot;App Review Guidelines&quot;, &quot;Privacy Labels&quot;]" data-example-field="App Store Launch"><span class="tech-tag-label">App Store Launch</span></a><a type="button" class="tech-tag" href="#sol-modernization-release" data-stack="[&quot;Signed AAB&quot;, &quot;Release Tracks&quot;, &quot;Staged Rollout&quot;]" data-example-field="Play Console"><span class="tech-tag-label">Play Console</span></a>
+              </div>
+              <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
+                <div class="bubble-user">Our older app crashes on newer OS releases and stalls during review.</div>
+                <div class="bubble-ai">We update dependencies, refresh the UI, and prepare repeatable store builds.</div>
+                <div class="agent-meta"><span>TestFlight · Play</span><span>Store ready</span></div>
+              </div></div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="stack">
+        <div class="pages-container">
+          <div class="band-head">
+            <h2 class="band-title">Tools we pair thoughtfully.</h2>
+            <p class="band-lead">Hover any pill to cycle through representative technologies in that layer.</p>
+          </div>
+          <div class="tag-row">
+            <a type="button" class="tech-tag" href="#stack" data-stack="[&quot;Flutter&quot;, &quot;React Native&quot;, &quot;Expo&quot;]"><span class="tech-tag-label">Cross-Platform</span></a>
+            <a type="button" class="tech-tag" href="#stack" data-stack="[&quot;Swift&quot;, &quot;Kotlin&quot;, &quot;Widgets&quot;]"><span class="tech-tag-label">Native</span></a>
+            <a type="button" class="tech-tag" href="#stack" data-stack="[&quot;SQLite&quot;, &quot;Queued Sync&quot;, &quot;Conflicts&quot;]"><span class="tech-tag-label">Offline Sync</span></a>
+            <a type="button" class="tech-tag" href="#stack" data-stack="[&quot;WebSockets&quot;, &quot;Push Alerts&quot;, &quot;Chat&quot;]"><span class="tech-tag-label">Real-Time</span></a>
+            <a type="button" class="tech-tag" href="#stack" data-stack="[&quot;TestFlight&quot;, &quot;Play Console&quot;, &quot;CI Builds&quot;]"><span class="tech-tag-label">Release Ops</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="industries">
+        <div class="pages-container">
+          <div class="band-head">
+            <h2 class="band-title">Applied across real industries.</h2>
+            <p class="band-lead">Concrete ways this capability supports day-to-day workflows in different fields.</p>
+          </div>
+          <div class="slogan-grid">
+            <article class="slogan-card">
+              <span class="slogan-sector">Healthcare</span>
+              <p class="slogan-line">Tele-visit apps, appointment reminders, and calm patient updates.</p>
+            </article>
+            <article class="slogan-card">
+              <span class="slogan-sector">Education &amp; LMS</span>
+              <p class="slogan-line">Mobile learning companions, quizzes, and instant class alerts.</p>
+            </article>
+            <article class="slogan-card">
+              <span class="slogan-sector">Retail &amp; D2C</span>
+              <p class="slogan-line">One-tap reorders, order tracking, and mobile loyalty wallets.</p>
+            </article>
+            <article class="slogan-card">
+              <span class="slogan-sector">B2B &amp; SaaS</span>
+              <p class="slogan-line">On-the-go approvals, field checklists, and offline job capture.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="process-mini">
+        <div class="pages-container">
+          <div class="band-head">
+            <h2 class="band-title">From conversation to production.</h2>
+            <a class="link-subtle" href="/process">Full Process page <span aria-hidden="true">&#8594;</span></a>
+          </div>
+          <div class="grid-4">
+            <article class="card delivery-card" data-delivery="mobile:understand" tabindex="0" role="button" aria-controls="methodDialog" aria-expanded="false">
+              <span class="card-num coral">01</span>
+              <h3 class="card-title">Understand</h3>
+              <p class="card-copy">We study the device contexts, gestures, and network conditions your app must handle.</p>
+              <span class="agent-expand-hint">Engineering method &#8594;</span>
+            </article>
+            <article class="card delivery-card" data-delivery="mobile:plan" tabindex="0" role="button" aria-controls="methodDialog" aria-expanded="false">
+              <span class="card-num orange">02</span>
+              <h3 class="card-title">Plan</h3>
+              <p class="card-copy">We choose the right architecture and release path before writing app code.</p>
+              <span class="agent-expand-hint">Engineering method &#8594;</span>
+            </article>
+            <article class="card delivery-card" data-delivery="mobile:build" tabindex="0" role="button" aria-controls="methodDialog" aria-expanded="false">
+              <span class="card-num cyan">03</span>
+              <h3 class="card-title">Build</h3>
+              <p class="card-copy">We ship structured app increments with clean separation between interface, state, and data.</p>
+              <span class="agent-expand-hint">Engineering method &#8594;</span>
+            </article>
+            <article class="card delivery-card" data-delivery="mobile:refine" tabindex="0" role="button" aria-controls="methodDialog" aria-expanded="false">
+              <span class="card-num mint">04</span>
+              <h3 class="card-title">Refine</h3>
+              <p class="card-copy">We profile real device behavior and prepare a clean, monitored store release.</p>
+              <span class="agent-expand-hint">Engineering method &#8594;</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="faq">
+        <div class="pages-container">
+          <div class="band-head">
+            <h2 class="band-title">Common questions.</h2>
+            <p class="band-lead">Direct answers on stack choices, ownership, and working together.</p>
+          </div>
+          <div class="grid-2">
+            <article class="card faq-item is-open">
+              <button class="faq-q" type="button" aria-expanded="true"><span class="card-title">Should we build with Flutter, React Native, or fully native code?</span><span class="faq-plus" aria-hidden="true">+</span></button>
+              <div class="faq-a-wrap"><div class="faq-a-inner"><p class="card-copy">Cross-platform works well for most product launches, while native modules are added whenever specific OS hardware features require them.</p></div></div>
+            </article>
+            <article class="card faq-item">
+              <button class="faq-q" type="button" aria-expanded="false"><span class="card-title">Can you connect the app to our existing website or backend?</span><span class="faq-plus" aria-hidden="true">+</span></button>
+              <div class="faq-a-wrap"><div class="faq-a-inner"><p class="card-copy">Yes—we integrate directly with your existing REST/GraphQL APIs, authentication, and payment providers.</p></div></div>
+            </article>
+            <article class="card faq-item">
+              <button class="faq-q" type="button" aria-expanded="false"><span class="card-title">Do you help with App Store and Google Play submissions?</span><span class="faq-plus" aria-hidden="true">+</span></button>
+              <div class="faq-a-wrap"><div class="faq-a-inner"><p class="card-copy">Yes—we prepare release builds, compliance checklists, and store metadata so reviews proceed smoothly.</p></div></div>
+            </article>
+            <article class="card faq-item">
+              <button class="faq-q" type="button" aria-expanded="false"><span class="card-title">How do updates work after the first release?</span><span class="faq-plus" aria-hidden="true">+</span></button>
+              <div class="faq-a-wrap"><div class="faq-a-inner"><p class="card-copy">Clean CI builds and modular screens let us ship bug fixes and new features incrementally without full rewrites.</p></div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+  </main>
+<section class="contact-band section-shell" id="contact" aria-labelledby="contact-title">
+        <div class="contact-band__glow" aria-hidden="true"></div>
+        <div class="contact-band__content">
+          <p class="eyebrow">06 — START A PROJECT</p>
+          <h2 id="contact-title">Let’s make your<br><span>next idea <span class="contact-band__real">real.</span></span></h2>
+          <p>Tell us what you’re working on. We’ll start with a thoughtful conversation.</p>
+          <div class="contact-band__actions">
+            <a class="button button--gradient" href="mailto:connect@jongo.co?subject=Let%27s%20build%20something">
+              Start your project <span aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-band__email" href="mailto:connect@jongo.co">connect@jongo.co</a>
+          </div>
+        </div>
+        <div class="contact-band__mark">
+          <div class="brand-glyph brand-glyph--contact"><img src="../assets/jongo-wordmark-0.png" alt=""></div>
+          <span>THINK. CRAFT. DELIVER.</span>
+        </div>
+      </section>
+    <footer class="site-footer jongo-footer" id="jongoFooter">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <nav class="footer-col" aria-label="Navigate">
+            <h3 class="footer-col-title">Navigate</h3>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/about">About</a></li>
+              <li><a href="/capabilities">Capabilities</a></li>
+              <li><a href="/services">Services</a></li>
+              <li><a href="/process">Process</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-label="Capabilities">
+            <h3 class="footer-col-title">Capabilities</h3>
+            <ul>
+              <li><a href="/web-development">Web Development</a></li>
+              <li><a href="/mobile-applications">Mobile Applications</a></li>
+              <li><a href="/ai-automation">AI Automation</a></li>
+              <li><a href="/ai-agents">AI Agents</a></li>
+            </ul>
+          </nav>
+
+          <div class="footer-col">
+            <h3 class="footer-col-title">Contact</h3>
+            <ul>
+              <li><a href="mailto:connect@jongo.co">connect@jongo.co</a></li>
+              <li><a href="#contact">Start a conversation</a></li>
+              <li><a href="https://www.linkedin.com/company/jongo-tech" target="_blank" rel="noopener noreferrer">linkedin.com/company/jongo-tech</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="footer-divider-bar" />
+
+        <div class="footer-utility-bar">
+          <span>© 2026 JONGO. All rights reserved.</span>
+
+          <div class="footer-utility-right">
+            <nav class="footer-legal" aria-label="Legal">
+              <a href="/terms">Terms and Conditions</a>
+              <span class="sep" aria-hidden="true"></span>
+              <a href="/privacy">Privacy Policy</a>
+            </nav>
+
+            <div class="footer-socials" aria-label="Social media">
+              <a class="social-circle" href="https://www.linkedin.com/company/jongo-tech" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.07 12.11 17.07 13.6V19.5H20.44V13.02Z"/></svg>
+              </a>
+              <a class="social-circle" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a class="social-circle" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21V13.2H16.2L16.6 10.1H13.5V8.1C13.5 7.2 13.8 6.6 15.1 6.6H16.7V3.8C16.4 3.8 15.4 3.7 14.3 3.7C11.9 3.7 10.3 5.1 10.3 7.8V10.1H7.6V13.2H10.3V21H13.5Z"/></svg>
+              </a>
+              <a class="social-circle" href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2C21.4 6.3 20.7 5.6 19.8 5.4C18.2 5 12 5 12 5C12 5 5.8 5 4.2 5.4C3.3 5.6 2.6 6.3 2.4 7.2C2 8.8 2 12 2 12C2 12 2 15.2 2.4 16.8C2.6 17.7 3.3 18.4 4.2 18.6C5.8 19 12 19 12 19C12 19 18.2 19 19.8 18.6C20.7 18.4 21.4 17.7 21.6 16.8C22 15.2 22 12 22 12C22 12 22 8.8 21.6 7.2ZM10 15V9L15.2 12L10 15Z"/></svg>
+              </a>
+              <a class="social-circle" href="https://slack.com" target="_blank" rel="noopener noreferrer" aria-label="Slack channel">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zm10.122 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-wordmark-stage" id="wmStage">
+        <div class="footer-wordmark-row" role="img" aria-label="Jongo">
+          <span class="sr-only">Jongo</span>
+          <span aria-hidden="true" class="wm-mask" style="flex:179 1 0%;aspect-ratio:179/323"><img class="wm-ink" src="../assets/jongo-wordmark-0.png" alt="" draggable="false" decoding="async"></span>
+          <span aria-hidden="true" class="wm-mask" style="flex:200 1 0%;aspect-ratio:200/323"><img class="wm-ink" src="../assets/jongo-wordmark-1.png" alt="" draggable="false" decoding="async"></span>
+          <span aria-hidden="true" class="wm-mask" style="flex:166 1 0%;aspect-ratio:166/323"><img class="wm-ink" src="../assets/jongo-wordmark-2.png" alt="" draggable="false" decoding="async"></span>
+          <span aria-hidden="true" class="wm-mask" style="flex:183 1 0%;aspect-ratio:183/323"><img class="wm-ink" src="../assets/jongo-wordmark-3.png" alt="" draggable="false" decoding="async"></span>
+          <span aria-hidden="true" class="wm-mask" style="flex:197 1 0%;aspect-ratio:197/323"><img class="wm-ink" src="../assets/jongo-wordmark-4.png" alt="" draggable="false" decoding="async"></span>
+        </div>
+      </div>
+    </footer>
+<a
+      class="whatsapp-float"
+      href="https://wa.me/?text=Hi%20JONGO%2C%20I%27d%20like%20to%20discuss%20a%20project."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Open WhatsApp to share a project inquiry"
+      title="Share a project inquiry via WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.371-.273.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.874 1.213 3.072.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.999-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.002-5.45 4.437-9.884 9.888-9.884 2.64.001 5.12 1.03 6.986 2.898a9.825 9.825 0 012.893 6.992c-.003 5.45-4.438 9.886-9.884 9.886m8.413-18.297A11.815 11.815 0 0012.05 0C5.45 0 0 5.45 0 12.15c0 2.14.56 4.23 1.63 6.07L0 24l5.93-1.55a11.97 11.97 0 006.11 1.66h.005c6.6 0 12.05-5.45 12.055-12.15a12.02 12.02 0 00-3.636-8.472"></path>
+      </svg>
+    </a>
+
+    <button class="scroll-top" type="button" aria-label="Scroll to top" title="Scroll to top">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle class="scroll-top__track" cx="24" cy="24" r="20"></circle>
+        <circle class="scroll-top__progress" cx="24" cy="24" r="20"></circle>
+      </svg>
+      <span aria-hidden="true">↑</span>
+    </button>
+      <div class="tech-flash" id="techFlash" aria-hidden="true"><span class="tech-flash-text" id="techFlashText"></span></div>
+</body>
+</html>

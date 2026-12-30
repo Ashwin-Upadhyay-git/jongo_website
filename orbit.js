@@ -96,7 +96,9 @@
     setAttr(incomingPath, 'stroke-dasharray', `${inP.toFixed(4)} 1`);
     atIncoming(inP, pt);
     setAttr(singleDot, 'transform', `translate(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)})`);
-    setAttr(singleDot, 'opacity', (!started ? 0 : p < 0.36 ? 1 : clamp(1 - (p - 0.36) / 0.04)).toFixed(3));
+    // The on-track thread head is the only visible dot; orbit dots stay hidden
+    // so no glowing ball can appear detached on the thin scaled arcs.
+    setAttr(singleDot, 'opacity', '0');
 
     // Phase 2 (0.36 -> 0.62): Ring expands, badges glide outward, center text rises
     const openRaw = clamp((p - 0.36) / 0.28);
@@ -139,16 +141,15 @@
     setAttr(dotLeft, 'transform', `translate(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)})`);
     atRightArc(arcP, pt);
     setAttr(dotRight, 'transform', `translate(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)})`);
-    const dualOpacity = showArcs && p < 0.88 ? 1 : (p >= 0.88 && p < 0.90 ? clamp(1 - (p - 0.88) / 0.02) : 0);
-    setAttr(dotLeft, 'opacity', dualOpacity.toFixed(2));
-    setAttr(dotRight, 'opacity', dualOpacity.toFixed(2));
+    setAttr(dotLeft, 'opacity', '0');
+    setAttr(dotRight, 'opacity', '0');
 
     // Phase 4 (0.88 -> 1.00): Rejoined glowing dot travels down outgoing line & stays visible
     const outP = clamp((p - 0.88) / 0.12);
     setAttr(outgoingPath, 'stroke-dasharray', `${outP.toFixed(4)} 1`);
     atOutgoing(outP, pt);
     setAttr(rejoinDot, 'transform', `translate(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)})`);
-    setAttr(rejoinDot, 'opacity', (p < 0.87 ? 0 : clamp((p - 0.87) / 0.02)).toFixed(3));
+    setAttr(rejoinDot, 'opacity', '0');
   }
 
   renderTimeline(current);

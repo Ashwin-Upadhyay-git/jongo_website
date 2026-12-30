@@ -316,16 +316,21 @@
     const idx = Math.min(sL.length - 2, Math.max(0, Math.floor(drawn / step)));
     const span = sL[idx + 1] - sL[idx];
     const mix = span > 0 ? (drawn - sL[idx]) / span : 0;
-    const px = sX[idx] + (sX[idx + 1] - sX[idx]) * mix;
-    const py = sY[idx] + (sY[idx + 1] - sY[idx]) * mix;
-    if (moved || !head.hasAttribute("cx")) {
-      head.setAttribute("cx", px.toFixed(2));
-      head.setAttribute("cy", py.toFixed(2));
-    }
+    // Never interpolate across the orbit's M-jump: that would place the head in
+    // empty space between the incoming line end and the outgoing line start.
+    const jump = Math.hypot(sX[idx + 1] - sX[idx], sY[idx + 1] - sY[idx]) > step * 3;
+    const px = jump ? sX[mix < 0.5 ? idx : idx + 1] : sX[idx] + (sX[idx + 1] - sX[idx]) * mix;
+    const py = jump ? sY[mix < 0.5 ? idx : idx + 1] : sY[idx] + (sY[idx + 1] - sY[idx]) * mix;
+    // Always sync head to the current sampled geometry, even if drawn did not
+    // change after a rebuild (otherwise stale coordinates linger off-track).
+    const cx = px.toFixed(2);
+    const cy = py.toFixed(2);
+    if (head.getAttribute("cx") !== cx) head.setAttribute("cx", cx);
+    if (head.getAttribute("cy") !== cy) head.setAttribute("cy", cy);
     const behind = gaps.some((g) => px > g.x && px < g.x + g.width && py > g.y && py < g.y + g.height);
-    // Only one dot at a time: orbit.js owns it from the orbit's entry until the line moves on.
-    const inOrbit = !reducedMotion.matches && !leftOrbit && drawn >= split - 1 && orbit > 0.002;
-    const opacity = drawn > 0 && !behind && !inOrbit ? "1" : "0";
+    // Keep the single dot on the drawn line: it waits at the line end while the
+    // orbit animates, then continues along the line with no off-track jump.
+    const opacity = drawn > 0 && !behind ? "1" : "0";
     if (opacity !== lastHeadOpacity) {
       head.style.opacity = opacity;
       lastHeadOpacity = opacity;
@@ -374,8 +379,16 @@
   window.addEventListener("scroll", requestRender, { passive: true });
   reducedMotion.addEventListener?.("change", requestRender);
   const observer = new ResizeObserver(scheduleBuild);
-  // The rails' wrappers change height as service rows and pillars open.
-  [main, servicesRail.parentElement, whyRail.parentElement, howStage].forEach((el) => observer.observe(el));
+  // Observe the orbit stage too: font/layout shifts move its top even when main's
+  // total height stays fixed, which otherwise leaves a stale handoff point.
+  [main, orbitScene, servicesRail.parentElement, whyRail.parentElement, howStage].forEach((el) => el && observer.observe(el));
   window.addEventListener("resize", scheduleBuild);
-  document.fonts?.ready.then(scheduleBuild);
+  function settleGeometry() {
+    if (document.body.classList.contains("home-subpage")) return;
+    clearTimeout(buildTimer);
+    build();
+    render();
+  }
+  document.fonts?.ready.then(() => { settleGeometry(); setTimeout(scheduleBuild, 500); });
+  window.addEventListener("load", () => { settleGeometry(); setTimeout(settleGeometry, 600); }, { once: true });
 })();

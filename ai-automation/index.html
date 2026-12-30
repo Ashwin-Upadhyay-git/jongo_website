@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4f0">
+    <meta
+      name="description"
+      content="JONGO designs and engineers bespoke web, mobile and AI products for businesses ready to build what's next."
+    >
+    <title>AI Automation — JONGO</title>
+  <style>html{background:#f5f4f0}html[data-theme="dark"]{background:#111312}</style>
+  <script>(function(){try{var t=localStorage.getItem('jongo-theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#111312':'#f5f4f0';}}catch(_){}})();</script>
+  <link rel="icon" href="../assets/jongo-favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/jongo-favicon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../pages.css">
+  <link rel="stylesheet" href="../mega-nav.css">
+  <link rel="stylesheet" href="../delivery-dialog.css">
+  <script src="../capabilities-data.js" defer></script>
+  <script src="../mega-nav.js" defer></script>
+  <script src="../gradient-perf.js" defer></script>
+  <script src="../frame-hub.js" defer></script>
+  <script src="../dot-matrix.js" defer></script>
+  <script src="../delivery-methods.js" defer></script>
+  <script src="../delivery-dialog.js" defer></script>
+  <script src="../capability-examples.js" defer></script>
+  <script src="../capability-view.js" defer></script>
+  <script src="../pages.js" defer></script>
+</head>
+<body class="pages-body">
+  <canvas id="dotCanvas" aria-hidden="true"></canvas>
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="JONGO home">
+          <img class="brand__wordmark" src="../assets/jongo-wordmark.png" alt="JONGO" fetchpriority="high" decoding="async">
+        </a>
+        <nav class="nav-links" id="site-navigation" aria-label="Core capabilities">
+          <div class="nav-item" data-cap="web" style="--item-accent:#31d795;">
+            <a class="nav-trigger" href="/web-development" aria-expanded="false" aria-controls="megaPanel">Web Development</a>
+          </div>
+          <div class="nav-item" data-cap="mobile" style="--item-accent:#00ccfe;">
+            <a class="nav-trigger" href="/mobile-applications" aria-expanded="false" aria-controls="megaPanel">Mobile Applications</a>
+          </div>
+          <div class="nav-item" data-cap="automation" data-active="true" style="--item-accent:#9b72f2;">
+            <a class="nav-trigger" href="/ai-automation" aria-expanded="false" aria-controls="megaPanel">AI Automation</a>
+          </div>
+          <div class="nav-item" data-cap="agents" style="--item-accent:#6f9dff;">
+            <a class="nav-trigger" href="/ai-agents" aria-expanded="false" aria-controls="megaPanel">AI Agents</a>
+          </div>
+        </nav>
+        <div class="mega-panel" id="megaPanel" role="region" aria-label="Capability supersections menu"></div>
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+            <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3.5"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+            </svg>
+            <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path>
+            </svg>
+          </button>
+          <a class="button button--small button--gradient header-cta" href="#contact">
+            Let’s talk <span aria-hidden="true">↗</span>
+          </a>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="site-navigation"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+  <main id="main" class="pages-main">
+      <div class="pages-container">
+        <section class="page-hero">
+          <p class="pages-eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>03 — AI Automation</p>
+          <h1 class="hero-title"><span class="grad-text">Reliable workflows</span> built to outlast quick zaps.</h1>
+          <p class="hero-sub">We pair predictable API logic with bounded AI steps so your operations run quietly with schema checks, retries, and clear ownership.</p>
+          <div class="hero-cta-row">
+            <a class="button button--gradient" href="#contact">Start your project <span aria-hidden="true">&#8599;</span></a>
+            <a class="link-subtle" href="#solutions">Explore disciplines <span aria-hidden="true">&#8595;</span></a>
+          </div>
+          <div class="tag-row" style="margin-top: 26px;">
+            <a class="tag" href="#standards">Approach</a>
+            <a class="tag" href="#solutions">Disciplines</a>
+            <a class="tag" href="#stack">Tech Stack</a>
+            <a class="tag" href="#industries">Industries</a>
+            <a class="tag" href="#process-mini">Process</a>
+            <a class="tag" href="#faq">FAQ</a>
+          </div>
+        </section>
+      </div>
+
+      <section class="band" id="standards">
+        <div class="pages-container">
+          <div class="band-head">
+            <h2 class="band-title">Engineered for long-term clarity.</h2>
+            <p class="band-lead">Three practical standards that keep every engagement straightforward and maintainable.</p>
+          </div>
+          <div class="grid-3">
+            <article class="card">
+              <span class="card-num coral">01</span>
+              <h3 class="card-title">Deterministic backbone</h3>
+              <p class="card-copy">Exact routing, matching, and record updates stay rule-based and testable.</p>
+            </article>
+            <article class="card">
+              <span class="card-num orange">02</span>
+              <h3 class="card-title">Bounded AI steps</h3>
+              <p class="card-copy">Language models parse messy text into validated schemas with exception paths.</p>
+            </article>
+            <article class="card">
+              <span class="card-num cyan">03</span>
+              <h3 class="card-title">Visible operations</h3>
+              <p class="card-copy">Structured logs and alerts surface issues immediately instead of failing silently.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="solutions">
+        <div class="pages-container">
+          <div class="band-head">
+            <h2 class="band-title">What we build inside AI Automation.</h2>
+            <p class="band-lead">Hover any discipline for 0.5 seconds or click to inspect a concise real-world example.</p>
+          </div>
+          <div class="grid-2">
+            <article class="card" data-preview data-example-key="automation:workflow-orchestration" id="sol-workflow-orchestration" tabindex="0" role="button" aria-expanded="false">
+              <div class="agent-top"><span class="agent-pill">WORKFLOWS</span><span class="agent-expand-hint">Preview &#8594;</span></div>
+              <h3 class="card-title">Workflow Orchestration</h3>
+              <p class="card-copy">Connect your software stack using the right engine for volume and maintainability.</p>
+              <div class="tag-row">
+                <a type="button" class="tech-tag" href="#sol-workflow-orchestration" data-stack="[&quot;Self-Hosted Workers&quot;, &quot;Versioned Flows&quot;, &quot;Error Branches&quot;]" data-example-field="n8n"><span class="tech-tag-label">n8n</span></a><a type="button" class="tech-tag" href="#sol-workflow-orchestration" data-stack="[&quot;Scenarios&quot;, &quot;Module Guardrails&quot;, &quot;Error Routes&quot;]" data-example-field="Make"><span class="tech-tag-label">Make</span></a><a type="button" class="tech-tag" href="#sol-workflow-orchestration" data-stack="[&quot;Filters&quot;, &quot;Formatters&quot;, &quot;Idempotent Actions&quot;]" data-example-field="Zapier"><span class="tech-tag-label">Zapier</span></a><a type="button" class="tech-tag" href="#sol-workflow-orchestration" data-stack="[&quot;Queue Workers&quot;, &quot;Cron / Scheduled Jobs&quot;, &quot;Structured Logging&quot;]" data-example-field="Custom Workers"><span class="tech-tag-label">Custom Workers</span></a>
+              </div>
+              <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
+                <div class="bubble-user">Our team copies the same form data into three tools every day.</div>
+                <div class="bubble-ai">We connect the trigger to each destination with validation and a clear failure path.</div>
+                <div class="agent-meta"><span>n8n · Make</span><span>No manual steps</span></div>
+              </div></div></div>
+            </article>
+            <article class="card" data-preview data-example-key="automation:data-pipelines" id="sol-data-pipelines" tabindex="0" role="button" aria-expanded="false">
+              <div class="agent-top"><span class="agent-pill">DATA SYNC</span><span class="agent-expand-hint">Preview &#8594;</span></div>
+              <h3 class="card-title">Deterministic Data Pipelines</h3>
+              <p class="card-copy">Keep CRMs, ERPs, and databases cleanly synchronized without duplicate records.</p>
+              <div class="tag-row">
+                <a type="button" class="tech-tag" href="#sol-data-pipelines" data-stack="[&quot;Field Mapping&quot;, &quot;Conflict Rules&quot;, &quot;HubSpot / Zoho APIs&quot;]" data-example-field="CRM &amp; ERP Sync"><span class="tech-tag-label">CRM &amp; ERP Sync</span></a><a type="button" class="tech-tag" href="#sol-data-pipelines" data-stack="[&quot;HMAC Signatures&quot;, &quot;Idempotency Keys&quot;, &quot;Replay Protection&quot;]" data-example-field="Webhooks"><span class="tech-tag-label">Webhooks</span></a><a type="button" class="tech-tag" href="#sol-data-pipelines" data-stack="[&quot;Normalisation&quot;, &quot;Fuzzy Matching&quot;, &quot;Canonical Records&quot;]" data-example-field="Deduplication"><span class="tech-tag-label">Deduplication</span></a><a type="button" class="tech-tag" href="#sol-data-pipelines" data-stack="[&quot;Transactional Outbox&quot;, &quot;Change Data Capture&quot;, &quot;Batch Validation&quot;]" data-example-field="SQL Sync"><span class="tech-tag-label">SQL Sync</span></a>
+              </div>
+              <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
+                <div class="bubble-user">Leads and records drift out of sync across our CRM and spreadsheet.</div>
+                <div class="bubble-ai">We define one canonical record and sync changes with deduplication and error alerts.</div>
+                <div class="agent-meta"><span>APIs · Webhooks</span><span>Single source</span></div>
+              </div></div></div>
+            </article>
+            <article class="card" data-preview data-example-key="automation:document-vision-ai" id="sol-document-vision-ai" tabindex="0" role="button" aria-expanded="false">
+              <div class="agent-top"><span class="agent-pill">DOCUMENT AI</span><span class="agent-expand-hint">Preview &#8594;</span></div>
+              <h3 class="card-title">Document &amp; Vision AI</h3>
+              <p class="card-copy">Convert vendor PDFs, forms, and receipts into verified structured records.</p>
+              <div class="tag-row">
+                <a type="button" class="tech-tag" href="#sol-document-vision-ai" data-stack="[&quot;OCR Pipeline&quot;, &quot;Line-Item Parsing&quot;, &quot;Confidence Thresholds&quot;]" data-example-field="Invoice OCR"><span class="tech-tag-label">Invoice OCR</span></a><a type="button" class="tech-tag" href="#sol-document-vision-ai" data-stack="[&quot;Layout Parsing&quot;, &quot;Table Detection&quot;, &quot;Source Anchors&quot;]" data-example-field="PDF Extraction"><span class="tech-tag-label">PDF Extraction</span></a><a type="button" class="tech-tag" href="#sol-document-vision-ai" data-stack="[&quot;Field Detection&quot;, &quot;Exception Review&quot;, &quot;Schema Mapping&quot;]" data-example-field="Form Parsing"><span class="tech-tag-label">Form Parsing</span></a><a type="button" class="tech-tag" href="#sol-document-vision-ai" data-stack="[&quot;JSON Schema&quot;, &quot;Type Guards&quot;, &quot;Guarded Writes&quot;]" data-example-field="Schema Validation"><span class="tech-tag-label">Schema Validation</span></a>
+              </div>
+              <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
+                <div class="bubble-user">Someone has to retype every vendor invoice into our tracker.</div>
+                <div class="bubble-ai">We extract the fields, validate them against expected schemas, and route exceptions for review.</div>
+                <div class="agent-meta"><span>OCR · Schema</span><span>Review-ready</span></div>
+              </div></div></div>
+            </article>
+            <article class="card" data-preview data-example-key="automation:sales-marketing-ops" id="sol-sales-marketing-ops" tabindex="0" role="button" aria-expanded="false">
+              <div class="agent-top"><span class="agent-pill">SALES OPS</span><span class="agent-expand-hint">Preview &#8594;</span></div>
+              <h3 class="card-title">Sales &amp; Marketing Ops</h3>
+              <p class="card-copy">Streamline lead enrichment, instant follow-up, and content repurposing.</p>
+              <div class="tag-row">
+                <a type="button" class="tech-tag" href="#sol-sales-marketing-ops" data-stack="[&quot;Public Firmographics&quot;, &quot;Field Normalisation&quot;, &quot;CRM Mapping&quot;]" data-example-field="Lead Enrichment"><span class="tech-tag-label">Lead Enrichment</span></a><a type="button" class="tech-tag" href="#sol-sales-marketing-ops" data-stack="[&quot;Instant Triggers&quot;, &quot;Routing Rules&quot;, &quot;Tailored Acks&quot;]" data-example-field="Speed-to-Lead"><span class="tech-tag-label">Speed-to-Lead</span></a><a type="button" class="tech-tag" href="#sol-sales-marketing-ops" data-stack="[&quot;Approved Sources&quot;, &quot;Channel Templates&quot;, &quot;Review Gates&quot;]" data-example-field="Content Repurposing"><span class="tech-tag-label">Content Repurposing</span></a><a type="button" class="tech-tag" href="#sol-sales-marketing-ops" data-stack="[&quot;Crawl Analysis&quot;, &quot;Metadata Checks&quot;, &quot;Indexability&quot;]" data-example-field="SEO Audits"><span class="tech-tag-label">SEO Audits</span></a>
+              </div>
+              <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
+                <div class="bubble-user">New website inquiries wait hours before anyone follows up.</div>
+                <div class="bubble-ai">We score the inquiry, route it to the right owner, and send an immediate acknowledgement.</div>
+                <div class="agent-meta"><span>CRM · Messaging</span><span>Fast response</span></div>
+              </div></div></div>
+            </article>
+            <article class="card" data-preview data-example-key="automation:reporting-alerting" id="sol-reporting-alerting" tabindex="0" role="button" aria-expanded="false">
+              <div class="agent-top"><span class="agent-pill">REPORTING</span><span class="agent-expand-hint">Preview &#8594;</span></div>
+              <h3 class="card-title">Reporting &amp; Alerting</h3>
+              <p class="card-copy">Send scheduled KPI digests and anomaly flags before small issues grow.</p>
+              <div class="tag-row">
+                <a type="button" class="tech-tag" href="#sol-reporting-alerting" data-stack="[&quot;Cron Schedules&quot;, &quot;Live Metric Queries&quot;, &quot;Email / Slack&quot;]" data-example-field="Scheduled Digests"><span class="tech-tag-label">Scheduled Digests</span></a><a type="button" class="tech-tag" href="#sol-reporting-alerting" data-stack="[&quot;Baseline Ranges&quot;, &quot;Threshold Rules&quot;, &quot;Owner Routing&quot;]" data-example-field="Anomaly Flags"><span class="tech-tag-label">Anomaly Flags</span></a><a type="button" class="tech-tag" href="#sol-reporting-alerting" data-stack="[&quot;Severity Routing&quot;, &quot;Run Links&quot;, &quot;Escalation Paths&quot;]" data-example-field="Slack / Email Alerts"><span class="tech-tag-label">Slack / Email Alerts</span></a>
+              </div>
+              <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
+                <div class="bubble-user">We build the same weekly status deck by hand every Monday.</div>
+                <div class="bubble-ai">We pull live metrics into a scheduled brief and flag unusual changes automatically.</div>
+                <div class="agent-meta"><span>Scheduled digest</span><span>Always current</span></div>
+              </div></div></div>
+            </article>
+            <article class="card" data-preview data-example-key="automation:reliability-governance" id="sol-reliability-governance" tabindex="0" role="button" aria-expanded="false">
+              <div class="agent-top"><span class="agent-pill">GOVERNANCE</span><span class="agent-expand-hint">Preview &#8594;</span></div>
+              <h3 class="card-title">Reliability &amp; Governance</h3>
+              <p class="card-copy">Operational safeguards that keep every workflow observable and dependable.</p>
+              <div class="tag-row">
+                <a type="button" class="tech-tag" href="#sol-reliability-governance" data-stack="[&quot;Exponential Backoff&quot;, &quot;Jitter&quot;, &quot;Circuit Breakers&quot;]" data-example-field="Retries &amp; Backoff"><span class="tech-tag-label">Retries &amp; Backoff</span></a><a type="button" class="tech-tag" href="#sol-reliability-governance" data-stack="[&quot;Isolated Failures&quot;, &quot;Replay Tools&quot;, &quot;Review Queues&quot;]" data-example-field="Dead-Letter Queues"><span class="tech-tag-label">Dead-Letter Queues</span></a><a type="button" class="tech-tag" href="#sol-reliability-governance" data-stack="[&quot;Immutable Events&quot;, &quot;Timestamps&quot;, &quot;Actor Attribution&quot;]" data-example-field="Audit Logs"><span class="tech-tag-label">Audit Logs</span></a><a type="button" class="tech-tag" href="#sol-reliability-governance" data-stack="[&quot;Approval Gates&quot;, &quot;Timeouts&quot;, &quot;Context Summaries&quot;]" data-example-field="Human Approvals"><span class="tech-tag-label">Human Approvals</span></a>
+              </div>
+              <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
+                <div class="bubble-user">A temporary API outage once caused duplicate entries.</div>
+                <div class="bubble-ai">We add retries with backoff, dead-letter queues, and audit logs around every critical step.</div>
+                <div class="agent-meta"><span>Retries · Audit</span><span>Dependable runs</span></div>
+              </div></div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="stack">
+        <div class="pages-container">
+          <div class="band-head">
+            <h2 class="band-title">Tools we pair thoughtfully.</h2>
+            <p class="band-lead">Hover any pill to cycle through representative technologies in that layer.</p>
+          </div>
+          <div class="tag-row">
+            <a type="button" class="tech-tag" href="#stack" data-stack="[&quot;n8n&quot;, &quot;Make&quot;, &quot;Zapier \u00b7 Workers&quot;]"><span class="tech-tag-label">Engines</span></a>
+            <a type="button" class="tech-tag" href="#stack" data-stack="[&quot;Webhooks&quot;, &quot;CRM Sync&quot;, &quot;SQL&quot;]"><span class="tech-tag-label">Pipelines</span></a>
+            <a type="button" class="tech-tag" href="#stack" data-stack="[&quot;Invoice OCR&quot;, &quot;PDF Parse&quot;, &quot;Schemas&quot;]"><span class="tech-tag-label">Document AI</span></a>
+            <a type="button" class="tech-tag" href="#stack" data-stack="[&quot;Enrichment&quot;, &quot;Speed-to-Lead&quot;, &quot;SEO&quot;]"><span class="tech-tag-label">Growth Ops</span></a>
+            <a type="button" class="tech-tag" href="#stack" data-stack="[&quot;Retries&quot;, &quot;Audit Logs&quot;, &quot;Approvals&quot;]"><span class="tech-tag-label">Reliability</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="industries">
+        <div class="pages-container">
+          <div class="band-head">
+            <h2 class="band-title">Applied across real industries.</h2>
+            <p class="band-lead">Concrete ways this capability supports day-to-day workflows in different fields.</p>
+          </div>
+          <div class="slogan-grid">
+            <article class="slogan-card">
+              <span class="slogan-sector">Healthcare</span>
+              <p class="slogan-line">Intake routing, follow-up nudges, and billing prep workflows.</p>
+            </article>
+            <article class="slogan-card">
+              <span class="slogan-sector">Education &amp; LMS</span>
+              <p class="slogan-line">Admission inquiry sorting, fee reminders, and attendance digests.</p>
+            </article>
+            <article class="slogan-card">
+              <span class="slogan-sector">Retail &amp; D2C</span>
+              <p class="slogan-line">Low-stock alerts, order sync, and supplier purchase drafts.</p>
+            </article>
+            <article class="slogan-card">
+              <span class="slogan-sector">B2B &amp; SaaS</span>
+              <p class="slogan-line">Lead enrichment, onboarding checklists, and renewal reminders.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="process-mini">
+        <div class="pages-container">
+          <div class="band-head">
+            <h2 class="band-title">From conversation to production.</h2>
+            <a class="link-subtle" href="/process">Full Process page <span aria-hidden="true">&#8594;</span></a>
+          </div>
+          <div class="grid-4">
+            <article class="card delivery-card" data-delivery="automation:understand" tabindex="0" role="button" aria-controls="methodDialog" aria-expanded="false">
+              <span class="card-num coral">01</span>
+              <h3 class="card-title">Understand</h3>
+              <p class="card-copy">We document the actual workflow, its exceptions, and the systems that hold the data.</p>
+              <span class="agent-expand-hint">Engineering method &#8594;</span>
+            </article>
+            <article class="card delivery-card" data-delivery="automation:plan" tabindex="0" role="button" aria-controls="methodDialog" aria-expanded="false">
+              <span class="card-num orange">02</span>
+              <h3 class="card-title">Plan</h3>
+              <p class="card-copy">We separate deterministic steps from model-assisted ones so outcomes stay predictable.</p>
+              <span class="agent-expand-hint">Engineering method &#8594;</span>
+            </article>
+            <article class="card delivery-card" data-delivery="automation:build" tabindex="0" role="button" aria-controls="methodDialog" aria-expanded="false">
+              <span class="card-num cyan">03</span>
+              <h3 class="card-title">Build</h3>
+              <p class="card-copy">We implement the orchestration with validation, retries, and clear ownership at each step.</p>
+              <span class="agent-expand-hint">Engineering method &#8594;</span>
+            </article>
+            <article class="card delivery-card" data-delivery="automation:refine" tabindex="0" role="button" aria-controls="methodDialog" aria-expanded="false">
+              <span class="card-num mint">04</span>
+              <h3 class="card-title">Refine</h3>
+              <p class="card-copy">We validate against real payloads and make every run traceable after launch.</p>
+              <span class="agent-expand-hint">Engineering method &#8594;</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="faq">
+        <div class="pages-container">
+          <div class="band-head">
+            <h2 class="band-title">Common questions.</h2>
+            <p class="band-lead">Direct answers on stack choices, ownership, and working together.</p>
+          </div>
+          <div class="grid-2">
+            <article class="card faq-item is-open">
+              <button class="faq-q" type="button" aria-expanded="true"><span class="card-title">How do you choose between n8n, Make, Zapier, and custom code?</span><span class="faq-plus" aria-hidden="true">+</span></button>
+              <div class="faq-a-wrap"><div class="faq-a-inner"><p class="card-copy">We match the tool to your volume, hosting requirements, branching complexity, and who will maintain it day to day.</p></div></div>
+            </article>
+            <article class="card faq-item">
+              <button class="faq-q" type="button" aria-expanded="false"><span class="card-title">Will sensitive records be modified automatically without oversight?</span><span class="faq-plus" aria-hidden="true">+</span></button>
+              <div class="faq-a-wrap"><div class="faq-a-inner"><p class="card-copy">Actions affecting money, external customers, or key records include schema checks and optional human approval gates.</p></div></div>
+            </article>
+            <article class="card faq-item">
+              <button class="faq-q" type="button" aria-expanded="false"><span class="card-title">Can you audit and stabilize automations we already built?</span><span class="faq-plus" aria-hidden="true">+</span></button>
+              <div class="faq-a-wrap"><div class="faq-a-inner"><p class="card-copy">Yes—we refactor brittle chains into documented flows with deduplication, retries, and centralized credentials.</p></div></div>
+            </article>
+            <article class="card faq-item">
+              <button class="faq-q" type="button" aria-expanded="false"><span class="card-title">Where do the workflows live?</span><span class="faq-plus" aria-hidden="true">+</span></button>
+              <div class="faq-a-wrap"><div class="faq-a-inner"><p class="card-copy">Every workflow runs inside your organization’s own cloud or automation accounts, never on a personal login.</p></div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+  </main>
+<section class="contact-band section-shell" id="contact" aria-labelledby="contact-title">
+        <div class="contact-band__glow" aria-hidden="true"></div>
+        <div class="contact-band__content">
+          <p class="eyebrow">06 — START A PROJECT</p>
+          <h2 id="contact-title">Let’s make your<br><span>next idea <span class="contact-band__real">real.</span></span></h2>
+          <p>Tell us what you’re working on. We’ll start with a thoughtful conversation.</p>
+          <div class="contact-band__actions">
+            <a class="button button--gradient" href="mailto:connect@jongo.co?subject=Let%27s%20build%20something">
+              Start your project <span aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-band__email" href="mailto:connect@jongo.co">connect@jongo.co</a>
+          </div>
+        </div>
+        <div class="contact-band__mark">
+          <div class="brand-glyph brand-glyph--contact"><img src="../assets/jongo-wordmark-0.png" alt=""></div>
+          <span>THINK. CRAFT. DELIVER.</span>
+        </div>
+      </section>
+    <footer class="site-footer jongo-footer" id="jongoFooter">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <nav class="footer-col" aria-label="Navigate">
+            <h3 class="footer-col-title">Navigate</h3>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/about">About</a></li>
+              <li><a href="/capabilities">Capabilities</a></li>
+              <li><a href="/services">Services</a></li>
+              <li><a href="/process">Process</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-label="Capabilities">
+            <h3 class="footer-col-title">Capabilities</h3>
+            <ul>
+              <li><a href="/web-development">Web Development</a></li>
+              <li><a href="/mobile-applications">Mobile Applications</a></li>
+              <li><a href="/ai-automation">AI Automation</a></li>
+              <li><a href="/ai-agents">AI Agents</a></li>
+            </ul>
+          </nav>
+
+          <div class="footer-col">
+            <h3 class="footer-col-title">Contact</h3>
+            <ul>
+              <li><a href="mailto:connect@jongo.co">connect@jongo.co</a></li>
+              <li><a href="#contact">Start a conversation</a></li>
+              <li><a href="https://www.linkedin.com/company/jongo-tech" target="_blank" rel="noopener noreferrer">linkedin.com/company/jongo-tech</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="footer-divider-bar" />
+
+        <div class="footer-utility-bar">
+          <span>© 2026 JONGO. All rights reserved.</span>
+
+          <div class="footer-utility-right">
+            <nav class="footer-legal" aria-label="Legal">
+              <a href="/terms">Terms and Conditions</a>
+              <span class="sep" aria-hidden="true"></span>
+              <a href="/privacy">Privacy Policy</a>
+            </nav>
+
+            <div class="footer-socials" aria-label="Social media">
+              <a class="social-circle" href="https://www.linkedin.com/company/jongo-tech" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.07 12.11 17.07 13.6V19.5H20.44V13.02Z"/></svg>
+              </a>
+              <a class="social-circle" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a class="social-circle" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21V13.2H16.2L16.6 10.1H13.5V8.1C13.5 7.2 13.8 6.6 15.1 6.6H16.7V3.8C16.4 3.8 15.4 3.7 14.3 3.7C11.9 3.7 10.3 5.1 10.3 7.8V10.1H7.6V13.2H10.3V21H13.5Z"/></svg>
+              </a>
+              <a class="social-circle" href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2C21.4 6.3 20.7 5.6 19.8 5.4C18.2 5 12 5 12 5C12 5 5.8 5 4.2 5.4C3.3 5.6 2.6 6.3 2.4 7.2C2 8.8 2 12 2 12C2 12 2 15.2 2.4 16.8C2.6 17.7 3.3 18.4 4.2 18.6C5.8 19 12 19 12 19C12 19 18.2 19 19.8 18.6C20.7 18.4 21.4 17.7 21.6 16.8C22 15.2 22 12 22 12C22 12 22 8.8 21.6 7.2ZM10 15V9L15.2 12L10 15Z"/></svg>
+              </a>
+              <a class="social-circle" href="https://slack.com" target="_blank" rel="noopener noreferrer" aria-label="Slack channel">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zm10.122 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-wordmark-stage" id="wmStage">
+        <div class="footer-wordmark-row" role="img" aria-label="Jongo">
+          <span class="sr-only">Jongo</span>
+          <span aria-hidden="true" class="wm-mask" style="flex:179 1 0%;aspect-ratio:179/323"><img class="wm-ink" src="../assets/jongo-wordmark-0.png" alt="" draggable="false" decoding="async"></span>
+          <span aria-hidden="true" class="wm-mask" style="flex:200 1 0%;aspect-ratio:200/323"><img class="wm-ink" src="../assets/jongo-wordmark-1.png" alt="" draggable="false" decoding="async"></span>
+          <span aria-hidden="true" class="wm-mask" style="flex:166 1 0%;aspect-ratio:166/323"><img class="wm-ink" src="../assets/jongo-wordmark-2.png" alt="" draggable="false" decoding="async"></span>
+          <span aria-hidden="true" class="wm-mask" style="flex:183 1 0%;aspect-ratio:183/323"><img class="wm-ink" src="../assets/jongo-wordmark-3.png" alt="" draggable="false" decoding="async"></span>
+          <span aria-hidden="true" class="wm-mask" style="flex:197 1 0%;aspect-ratio:197/323"><img class="wm-ink" src="../assets/jongo-wordmark-4.png" alt="" draggable="false" decoding="async"></span>
+        </div>
+      </div>
+    </footer>
+<a
+      class="whatsapp-float"
+      href="https://wa.me/?text=Hi%20JONGO%2C%20I%27d%20like%20to%20discuss%20a%20project."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Open WhatsApp to share a project inquiry"
+      title="Share a project inquiry via WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.371-.273.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.874 1.213 3.072.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.999-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.002-5.45 4.437-9.884 9.888-9.884 2.64.001 5.12 1.03 6.986 2.898a9.825 9.825 0 012.893 6.992c-.003 5.45-4.438 9.886-9.884 9.886m8.413-18.297A11.815 11.815 0 0012.05 0C5.45 0 0 5.45 0 12.15c0 2.14.56 4.23 1.63 6.07L0 24l5.93-1.55a11.97 11.97 0 006.11 1.66h.005c6.6 0 12.05-5.45 12.055-12.15a12.02 12.02 0 00-3.636-8.472"></path>
+      </svg>
+    </a>
+
+    <button class="scroll-top" type="button" aria-label="Scroll to top" title="Scroll to top">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle class="scroll-top__track" cx="24" cy="24" r="20"></circle>
+        <circle class="scroll-top__progress" cx="24" cy="24" r="20"></circle>
+      </svg>
+      <span aria-hidden="true">↑</span>
+    </button>
+      <div class="tech-flash" id="techFlash" aria-hidden="true"><span class="tech-flash-text" id="techFlashText"></span></div>
+</body>
+</html>

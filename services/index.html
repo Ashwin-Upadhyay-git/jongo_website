@@ -12,8 +12,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../pages.css">
+  <link rel="stylesheet" href="../mega-nav.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
+  <script src="../capabilities-data.js" defer></script>
+  <script src="../mega-nav.js" defer></script>
+  <script src="../gradient-perf.js" defer></script>
   <script src="../frame-hub.js" defer></script>
   <script src="../dot-matrix.js" defer></script>
   <script src="../catalog-data.js" defer></script>
@@ -27,12 +31,21 @@
         <a class="brand" href="/" aria-label="JONGO home">
           <img class="brand__wordmark" src="../assets/jongo-wordmark.png" alt="JONGO" fetchpriority="high" decoding="async">
         </a>
-        <nav class="nav-links" id="site-navigation" aria-label="Main navigation">
-          <a href="/about">About</a>
-          <a href="/capabilities">Capabilities</a>
-          <a href="/services" class="is-active">Services</a>
-          <a href="/process">Process</a>
+        <nav class="nav-links" id="site-navigation" aria-label="Core capabilities">
+          <div class="nav-item" data-cap="web" style="--item-accent:#31d795;">
+            <a class="nav-trigger" href="/web-development" aria-expanded="false" aria-controls="megaPanel">Web Development</a>
+          </div>
+          <div class="nav-item" data-cap="mobile" style="--item-accent:#00ccfe;">
+            <a class="nav-trigger" href="/mobile-applications" aria-expanded="false" aria-controls="megaPanel">Mobile Applications</a>
+          </div>
+          <div class="nav-item" data-cap="automation" style="--item-accent:#9b72f2;">
+            <a class="nav-trigger" href="/ai-automation" aria-expanded="false" aria-controls="megaPanel">AI Automation</a>
+          </div>
+          <div class="nav-item" data-cap="agents" style="--item-accent:#6f9dff;">
+            <a class="nav-trigger" href="/ai-agents" aria-expanded="false" aria-controls="megaPanel">AI Agents</a>
+          </div>
         </nav>
+        <div class="mega-panel" id="megaPanel" role="region" aria-label="Capability supersections menu"></div>
         <div class="header-actions">
           <button class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
             <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
@@ -71,7 +84,7 @@
                 <a type="button" class="tech-tag" data-stack="[&quot;LCP Tuning&quot;, &quot;Lazy Assets&quot;, &quot;Edge Caching&quot;, &quot;GPU Motion&quot;]" data-user="Make our slow pages feel instant on mobile" data-ai="Tuned images, caching, and rendering for faster loads and smoother interaction." data-meta1="Performance" data-meta2="Optimized" href="/services"><span class="tech-tag-label"><span class="tech-tag-label">Speed &amp; Core Web Vitals</span></span></a>
               </div>
             </div>
-            <a href="mailto:connect@jongo.co?subject=Web%20Development" class="link-subtle service-row-cta" onclick="event.stopPropagation()" data-stack="[&quot;React&quot;, &quot;Next.js&quot;, &quot;Node.js&quot;, &quot;PostgreSQL&quot;]" data-user="We&#x27;re ready to start a web project" data-ai="Tell us your goals and we&#x27;ll map the cleanest path to a reliable launch." data-meta1="Web" data-meta2="Let&#x27;s talk">Go for web &#8599;</a>
+            <a href="mailto:connect@jongo.co?subject=Web%20Development" class="link-subtle service-row-cta" onclick="event.stopPropagation()" data-stack="[&quot;React&quot;, &quot;Next.js&quot;, &quot;Node.js&quot;, &quot;PostgreSQL&quot;]" data-user="We&#x27;re ready to start a web project" data-ai="Tell us your goals and we&#x27;ll map the cleanest path to a reliable launch." data-meta1="Web" data-meta2="Let&#x27;s talk">Discuss web work &#8599;</a>
             <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
               <div class="bubble-user">Rebuild our slow site &amp; storefront for mobile speed</div>
               <div class="bubble-ai">Delivered clean responsive UI, Core Web Vitals tuning, and seamless CMS/Shopify migration.</div>
@@ -90,7 +103,7 @@
                 <a type="button" class="tech-tag" data-stack="[&quot;Play Console&quot;, &quot;TestFlight&quot;, &quot;Store Assets&quot;, &quot;Crash Alerts&quot;]" data-user="Get our app ready for both app stores" data-ai="Prepared store assets, release builds, and crash monitoring for submission." data-meta1="Release" data-meta2="Store ready" href="/services"><span class="tech-tag-label"><span class="tech-tag-label">Store Readiness</span></span></a>
               </div>
             </div>
-            <a href="mailto:connect@jongo.co?subject=Mobile%20Applications" class="link-subtle service-row-cta" onclick="event.stopPropagation()" data-stack="[&quot;Flutter&quot;, &quot;React Native&quot;, &quot;Swift&quot;, &quot;Kotlin&quot;]" data-user="We need an app our customers love using" data-ai="Share your use cases and we&#x27;ll shape a smooth cross-platform experience." data-meta1="Mobile" data-meta2="Let&#x27;s talk">Go for mobile &#8599;</a>
+            <a href="mailto:connect@jongo.co?subject=Mobile%20Applications" class="link-subtle service-row-cta" onclick="event.stopPropagation()" data-stack="[&quot;Flutter&quot;, &quot;React Native&quot;, &quot;Swift&quot;, &quot;Kotlin&quot;]" data-user="We need an app our customers love using" data-ai="Share your use cases and we&#x27;ll shape a smooth cross-platform experience." data-meta1="Mobile" data-meta2="Let&#x27;s talk">Discuss mobile work &#8599;</a>
             <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
               <div class="bubble-user">Need one smooth app for both Android and iOS users</div>
               <div class="bubble-ai">Built with fluid navigation, offline caching, push notifications, and store submission support.</div>
@@ -109,7 +122,7 @@
                 <a type="button" class="tech-tag" data-stack="[&quot;Audit Traces&quot;, &quot;Access Controls&quot;, &quot;Monitoring&quot;, &quot;Alerts&quot;]" data-user="Keep our automations reliable and secure" data-ai="Added audit trails, guarded access, and monitoring with instant failure alerts." data-meta1="Monitored" data-meta2="Guarded" href="/services"><span class="tech-tag-label"><span class="tech-tag-label">Ongoing Care &amp; Security</span></span></a>
               </div>
             </div>
-            <a href="mailto:connect@jongo.co?subject=AI%20Automation" class="link-subtle service-row-cta" onclick="event.stopPropagation()" data-stack="[&quot;n8n&quot;, &quot;REST APIs&quot;, &quot;Webhooks&quot;, &quot;Python&quot;]" data-user="We want to automate repetitive workflows" data-ai="Tell us what slows your team down and we&#x27;ll design dependable automations." data-meta1="Automation" data-meta2="Let&#x27;s talk">Automate now &#8599;</a>
+            <a href="mailto:connect@jongo.co?subject=AI%20Automation" class="link-subtle service-row-cta" onclick="event.stopPropagation()" data-stack="[&quot;n8n&quot;, &quot;REST APIs&quot;, &quot;Webhooks&quot;, &quot;Python&quot;]" data-user="We want to automate repetitive workflows" data-ai="Tell us what slows your team down and we&#x27;ll design dependable automations." data-meta1="Automation" data-meta2="Let&#x27;s talk">Discuss automation &#8599;</a>
             <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
               <div class="bubble-user">Connect our forms, CRM, Slack, and weekly reports</div>
               <div class="bubble-ai">Zero manual copy-paste: leads sync automatically, alerts fire instantly, and reports send themselves.</div>
@@ -129,7 +142,7 @@
                 <a type="button" class="tech-tag" data-stack="[&quot;Escalation Rules&quot;, &quot;Slack Alerts&quot;, &quot;Context Summary&quot;, &quot;Ownership&quot;]" data-user="Escalate tricky conversations to a real person" data-ai="Set up escalation rules that pass full context to the right teammate." data-meta1="Escalation" data-meta2="In control" href="/services"><span class="tech-tag-label"><span class="tech-tag-label">Human Handoff</span></span></a>
               </div>
             </div>
-            <a href="mailto:connect@jongo.co?subject=AI%20Agents" class="link-subtle service-row-cta" onclick="event.stopPropagation()" data-stack="[&quot;LangGraph&quot;, &quot;MCP&quot;, &quot;WhatsApp API&quot;, &quot;Human approvals&quot;]" data-user="We want an agent our team can trust" data-ai="Describe the busywork and we&#x27;ll build an agent with people in control." data-meta1="Agents" data-meta2="Let&#x27;s talk">Build an agent &#8599;</a>
+            <a href="mailto:connect@jongo.co?subject=AI%20Agents" class="link-subtle service-row-cta" onclick="event.stopPropagation()" data-stack="[&quot;LangGraph&quot;, &quot;MCP&quot;, &quot;WhatsApp API&quot;, &quot;Human approvals&quot;]" data-user="We want an agent our team can trust" data-ai="Describe the busywork and we&#x27;ll build an agent with people in control." data-meta1="Agents" data-meta2="Let&#x27;s talk">Discuss an agent &#8599;</a>
             <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
               <div class="bubble-user">Handle WhatsApp FAQs, book slots, and escalate edge cases</div>
               <div class="bubble-ai">Agent answers from your docs, confirms bookings live, and hands complex chats straight to your team.</div>
@@ -143,28 +156,28 @@
         <div class="pages-container">
           <div class="hot-picks-wrap">
             <div class="band-head" style="margin-bottom: 22px;">
-              <h2 class="band-title">Most-requested automations right now.</h2>
-              <p class="band-lead">Hover any pick to preview how it works before you even scope it.</p>
+              <h2 class="band-title">Frequent automation requests.</h2>
+              <p class="band-lead">Hover any card to inspect a concise example workflow.</p>
             </div>
             <div class="agent-showcase">
               <article class="agent-card" tabindex="0">
                 <div class="agent-top"><span class="agent-pill">WhatsApp AI</span><span class="agent-expand-hint">Preview &#8594;</span></div>
                 <h3 class="card-title">WhatsApp Customer Handler</h3>
-                <p class="card-copy">Replies 24/7 with live order, pricing, and catalog answers before escalating complex chats to your team.</p>
+                <p class="card-copy">Answers order and catalog questions from live data and passes complex chats to your team.</p>
                 <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
-                  <div class="bubble-user">Is order #4021 out for delivery?</div>
-                  <div class="bubble-ai">Yes—it&apos;s out with the courier now and arriving today. Want me to ping support?</div>
+                  <div class="bubble-user">Can you confirm the delivery status of our latest order?</div>
+                  <div class="bubble-ai">The order is with the courier and due today; I can connect you with support if needed.</div>
                   <div class="agent-meta"><span>Shopify / CRM sync</span><span>Human handoff</span></div>
                 </div></div></div>
               </article>
 
               <article class="agent-card" tabindex="0">
                 <div class="agent-top"><span class="agent-pill">Lead Gen</span><span class="agent-expand-hint">Preview &#8594;</span></div>
-                <h3 class="card-title">Speed-to-Lead &amp; Outbound Engine</h3>
-                <p class="card-copy">Discovers matching prospects, enriches records, and replies to new inquiries within seconds to book calls.</p>
+                <h3 class="card-title">Lead Response &amp; Outbound Workflow</h3>
+                <p class="card-copy">Identifies relevant prospects, enriches records, and acknowledges inquiries promptly to schedule calls.</p>
                 <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
                   <div class="bubble-user">New inbound inquiry from website form</div>
-                  <div class="bubble-ai">Lead scored, routed to CRM, and instant WhatsApp + email reply queued for booking.</div>
+                  <div class="bubble-ai">The lead is scored, routed to your CRM, and acknowledged with a booking link.</div>
                   <div class="agent-meta"><span>CRM + Slack alerts</span><span>Opt-in safe</span></div>
                 </div></div></div>
               </article>
@@ -176,7 +189,7 @@
                 <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
                   <div class="bubble-user">Missed call at 8:42 PM — clinic inquiry</div>
                   <div class="bubble-ai">Captured caller details, answered clinic hours, and sent a booking link on WhatsApp.</div>
-                  <div class="agent-meta"><span>24/7 coverage</span><span>Summary logged</span></div>
+                  <div class="agent-meta"><span>After-hours coverage</span><span>Summary logged</span></div>
                 </div></div></div>
               </article>
 
@@ -238,25 +251,45 @@
       </div>
     </section>
   </main>
+<section class="contact-band section-shell" id="contact" aria-labelledby="contact-title">
+        <div class="contact-band__glow" aria-hidden="true"></div>
+        <div class="contact-band__content">
+          <p class="eyebrow">06 — START A PROJECT</p>
+          <h2 id="contact-title">Let’s make your<br><span>next idea <span class="contact-band__real">real.</span></span></h2>
+          <p>Tell us what you’re working on. We’ll start with a thoughtful conversation.</p>
+          <div class="contact-band__actions">
+            <a class="button button--gradient" href="mailto:connect@jongo.co?subject=Let%27s%20build%20something">
+              Start your project <span aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-band__email" href="mailto:connect@jongo.co">connect@jongo.co</a>
+          </div>
+        </div>
+        <div class="contact-band__mark">
+          <div class="brand-glyph brand-glyph--contact"><img src="../assets/jongo-wordmark-0.png" alt=""></div>
+          <span>THINK. CRAFT. DELIVER.</span>
+        </div>
+      </section>
     <footer class="site-footer jongo-footer" id="jongoFooter">
       <div class="footer-inner">
         <div class="footer-grid">
           <nav class="footer-col" aria-label="Navigate">
             <h3 class="footer-col-title">Navigate</h3>
             <ul>
+              <li><a href="/">Home</a></li>
               <li><a href="/about">About</a></li>
               <li><a href="/capabilities">Capabilities</a></li>
               <li><a href="/services">Services</a></li>
               <li><a href="/process">Process</a></li>
+              <li><a href="#contact">Contact</a></li>
             </ul>
           </nav>
-          <nav class="footer-col" aria-label="Services">
-            <h3 class="footer-col-title">Services</h3>
+          <nav class="footer-col" aria-label="Capabilities">
+            <h3 class="footer-col-title">Capabilities</h3>
             <ul>
-              <li><a href="/services">Web Development</a></li>
-              <li><a href="/services">Mobile Applications</a></li>
-              <li><a href="/services">AI Automation</a></li>
-              <li><a href="/services">AI Agents</a></li>
+              <li><a href="/web-development">Web Development</a></li>
+              <li><a href="/mobile-applications">Mobile Applications</a></li>
+              <li><a href="/ai-automation">AI Automation</a></li>
+              <li><a href="/ai-agents">AI Agents</a></li>
             </ul>
           </nav>
           <div class="footer-col">

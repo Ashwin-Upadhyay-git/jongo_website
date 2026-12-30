@@ -275,14 +275,35 @@ button { font: inherit; }
 }
 .site-header.is-scrolled .header-inner { height: 64px; }
 .brand, .header-actions, .nav-links { display: flex; align-items: center; }
+.brand, .header-actions { flex-shrink: 0; }
+.nav-links { gap: clamp(22px, 3vw, 44px); min-width: 0; }
+.site-header.is-scrolled .nav-links { gap: clamp(16px, 1.8vw, 28px); }
+.site-header.is-scrolled .nav-links a { font-size: 11.5px; }
 .brand__wordmark { display: block; width: auto; height: clamp(26px, 2vw, 34px); object-fit: contain; }
-.nav-links { gap: clamp(19px, 3vw, 39px); }
 .nav-links a {
   color: var(--ink-soft);
   font-size: 12px;
   font-weight: 550;
+  white-space: nowrap;
   transition: color 180ms ease;
 }
+.nav-links a { position: relative; }
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--j-coral), var(--j-orange), var(--j-amber), var(--j-mint), var(--j-cyan));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 280ms var(--ease-out);
+}
+.nav-links a:hover::after,
+.nav-links a.is-active::after,
+.nav-item[data-active="true"] .nav-trigger::after { transform: scaleX(1); }
 .nav-links a:hover { color: var(--coral); }
 .header-actions { gap: 12px; }
 .theme-toggle, .menu-toggle {
@@ -458,6 +479,13 @@ h1, h2, h3, p { margin-top: 0; }
   from { background-position: 0% 50%; }
   to { background-position: 100% 50%; }
 }
+/* Off-screen decorative gradients stay paused without losing position. */
+.gradient-perf :is(.grad-text, .gradient-text, .hero-title__accent-copy, .contact-band__real, .tech-tag-label, .row-title, .service-row-cta) {
+  animation-play-state: paused;
+}
+.gradient-perf :is(.grad-text, .gradient-text, .hero-title__accent-copy, .contact-band__real, .tech-tag-label, .row-title, .service-row-cta).gradient-live {
+  animation-play-state: running;
+}
 .hero-title__accent-copy::after {
   position: absolute;
   z-index: 1;
@@ -498,6 +526,40 @@ body.is-typewriting-hero .hero-title__line--accent .hero-title__accent-copy {
   letter-spacing: .015em;
 }
 .hero__footnote-line { width: 30px; height: 1px; background: var(--line); }
+.company-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 20px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.company-links__label { color: var(--ink-soft); }
+.company-links a {
+  position: relative;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+.company-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: var(--j-orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms var(--ease-out);
+}
+.company-links a:hover { color: var(--ink); }
+.company-links a:hover::after { transform: scaleX(1); }
 .hero-showcase {
   position: relative;
   height: clamp(270px, 30vw, 360px);
@@ -660,7 +722,7 @@ body.is-typewriting-hero .hero-title__line--accent .hero-title__accent-copy {
   font-weight: 700;
   letter-spacing: .13em;
 }
-.hero__scroll span { width: 24px; height: 24px; border: 1px solid var(--line); border-radius: 50%; background: linear-gradient(180deg, transparent 48%, var(--coral) 49%, var(--amber) 50%, var(--orange) 51%, var(--emerald) 52%, var(--cyan) 53%, transparent 54%) center 6px / 1px 12px no-repeat; }
+.hero__scroll span { width: 18px; height: 18px; border: 1px solid var(--orange); border-radius: 50%; background: var(--orange); }
 
 body.intro-complete .hero__copy > :not(h1) { animation: hero-copy-rise 760ms var(--ease-out) both; }
 body.intro-complete .hero__copy > .eyebrow { animation-delay: 50ms; }
@@ -1656,6 +1718,28 @@ h2.tech-title {
 @keyframes body-appear { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 
 @media (max-width: 980px) {
+  .nav-links {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 10px;
+    left: 10px;
+    display: none;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--page);
+    box-shadow: 0 16px 38px rgb(0 0 0 / 10%);
+  }
+  .nav-links.is-open { display: flex; }
+  .nav-links a { display: flex; min-height: 44px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .nav-links a::after { display: none; }
+  .nav-links a:last-child { border-bottom: 0; }
+  .menu-toggle { display: grid; }
+  .header-actions { gap: 7px; }
+  .theme-toggle, .menu-toggle { width: 35px; height: 35px; }
   .hero h1 { font-size: clamp(48px, 7.4vw, 82px); }
   .hero-showcase { height: clamp(260px, 34vw, 330px); }
   .hero-preview--mobile { --tile-height: 250px; }
@@ -1705,7 +1789,8 @@ h2.tech-title {
     box-shadow: 0 16px 38px rgb(0 0 0 / 10%);
   }
   .nav-links.is-open { display: flex; }
-  .nav-links a { padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .nav-links a { display: flex; min-height: 44px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .nav-links a::after { display: none; }
   .nav-links a:last-child { border-bottom: 0; }
   .menu-toggle { display: grid; }
   .header-actions { gap: 7px; }
@@ -1828,6 +1913,9 @@ h2.tech-title {
 .thread__track { stroke: var(--line); stroke-width: 1; }
 .thread__line { stroke: var(--orange); stroke-width: 2.5; }
 .thread__head { fill: var(--orange); stroke: color-mix(in srgb, var(--orange) 28%, transparent); stroke-width: 10; }
+/* Orbit SVG dots ride the thin scaled arcs and can look detached; keep the
+   on-track thread head as the single traveling dot. */
+#singleDot, #dotLeft, #dotRight, #rejoinDot { display: none !important; }
 /* The global thread masks out the orbit column; the orbit owns its lead-in/outgoing paths. */
 .thread-ready :is(.left-rail, .spotlight-rail, #howStage > svg) { visibility: hidden; }
 .thread-ready .row-branch path { stroke: var(--orange); }

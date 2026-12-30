@@ -18,6 +18,10 @@
   if (!ctx) return;
 
   const SELECTOR = 'h1, h2, h3, p, button, a, img, .button, .row-title, .spotlight-text, .step-title, .eyebrow, [data-dot-clear]';
+  // The fixed header counts as one fade element so the dot matrix dims cleanly
+  // behind the navigation without changing nav appearance or dot-matrix config.
+  const NAV_CLEAR = '.header-inner';
+  const NAV_CLEAR_PAD = 18;
   const FIXED_ANCESTOR = '.site-header, .whatsapp-float, .scroll-top, .tech-flash, .preloader, .footer-wordmark-stage';
   const SPACING = 24;
   const REACH = 57;
@@ -46,6 +50,9 @@
   let boostCurrent = 0;
   let needsDraw = true;
   let cacheDirty = true;
+  let navDirty = true;
+  let navClearRect = null;
+  let lastHeaderScrolled = null;
   let measureTimer = 0;
 
   function hash2D(c, r) {
@@ -109,6 +116,7 @@
 
   function scheduleMeasure() {
     cacheDirty = true;
+    navDirty = true;
     schedule();
   }
 
@@ -157,6 +165,27 @@
         rects.push({ left: m.left, right: m.right, top, bottom });
       }
     }
+    // Fixed clear zone around the navigation pane; measured only when its
+    // geometry changes (resize or header pill state), never on every frame.
+    const headerScrolled = scrollY > 80;
+    if (navDirty || headerScrolled !== lastHeaderScrolled) {
+      navDirty = false;
+      lastHeaderScrolled = headerScrolled;
+      const navClear = document.querySelector(NAV_CLEAR);
+      navClearRect = null;
+      if (navClear) {
+        const r = navClear.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) {
+          navClearRect = {
+            left: r.left - NAV_CLEAR_PAD,
+            right: r.right + NAV_CLEAR_PAD,
+            top: r.top - NAV_CLEAR_PAD,
+            bottom: r.bottom + NAV_CLEAR_PAD,
+          };
+        }
+      }
+    }
+    if (navClearRect) rects.push(navClearRect);
     rects.sort((a, b) => a.top - b.top);
 
     const { cols, dots } = dotCache;

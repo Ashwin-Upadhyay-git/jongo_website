@@ -12,8 +12,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../pages.css">
+  <link rel="stylesheet" href="../mega-nav.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
+  <script src="../capabilities-data.js" defer></script>
+  <script src="../mega-nav.js" defer></script>
+  <script src="../gradient-perf.js" defer></script>
   <script src="../frame-hub.js" defer></script>
   <script src="../dot-matrix.js" defer></script>
   <script src="../catalog-data.js" defer></script>
@@ -27,12 +31,21 @@
         <a class="brand" href="/" aria-label="JONGO home">
           <img class="brand__wordmark" src="../assets/jongo-wordmark.png" alt="JONGO" fetchpriority="high" decoding="async">
         </a>
-        <nav class="nav-links" id="site-navigation" aria-label="Main navigation">
-          <a href="/about">About</a>
-          <a href="/capabilities">Capabilities</a>
-          <a href="/services">Services</a>
-          <a href="/process" class="is-active">Process</a>
+        <nav class="nav-links" id="site-navigation" aria-label="Core capabilities">
+          <div class="nav-item" data-cap="web" style="--item-accent:#31d795;">
+            <a class="nav-trigger" href="/web-development" aria-expanded="false" aria-controls="megaPanel">Web Development</a>
+          </div>
+          <div class="nav-item" data-cap="mobile" style="--item-accent:#00ccfe;">
+            <a class="nav-trigger" href="/mobile-applications" aria-expanded="false" aria-controls="megaPanel">Mobile Applications</a>
+          </div>
+          <div class="nav-item" data-cap="automation" style="--item-accent:#9b72f2;">
+            <a class="nav-trigger" href="/ai-automation" aria-expanded="false" aria-controls="megaPanel">AI Automation</a>
+          </div>
+          <div class="nav-item" data-cap="agents" style="--item-accent:#6f9dff;">
+            <a class="nav-trigger" href="/ai-agents" aria-expanded="false" aria-controls="megaPanel">AI Agents</a>
+          </div>
         </nav>
+        <div class="mega-panel" id="megaPanel" role="region" aria-label="Capability supersections menu"></div>
         <div class="header-actions">
           <button class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
             <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
@@ -155,25 +168,45 @@
       </div>
     </section>
   </main>
+<section class="contact-band section-shell" id="contact" aria-labelledby="contact-title">
+        <div class="contact-band__glow" aria-hidden="true"></div>
+        <div class="contact-band__content">
+          <p class="eyebrow">06 — START A PROJECT</p>
+          <h2 id="contact-title">Let’s make your<br><span>next idea <span class="contact-band__real">real.</span></span></h2>
+          <p>Tell us what you’re working on. We’ll start with a thoughtful conversation.</p>
+          <div class="contact-band__actions">
+            <a class="button button--gradient" href="mailto:connect@jongo.co?subject=Let%27s%20build%20something">
+              Start your project <span aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-band__email" href="mailto:connect@jongo.co">connect@jongo.co</a>
+          </div>
+        </div>
+        <div class="contact-band__mark">
+          <div class="brand-glyph brand-glyph--contact"><img src="../assets/jongo-wordmark-0.png" alt=""></div>
+          <span>THINK. CRAFT. DELIVER.</span>
+        </div>
+      </section>
     <footer class="site-footer jongo-footer" id="jongoFooter">
       <div class="footer-inner">
         <div class="footer-grid">
           <nav class="footer-col" aria-label="Navigate">
             <h3 class="footer-col-title">Navigate</h3>
             <ul>
+              <li><a href="/">Home</a></li>
               <li><a href="/about">About</a></li>
               <li><a href="/capabilities">Capabilities</a></li>
               <li><a href="/services">Services</a></li>
               <li><a href="/process">Process</a></li>
+              <li><a href="#contact">Contact</a></li>
             </ul>
           </nav>
-          <nav class="footer-col" aria-label="Services">
-            <h3 class="footer-col-title">Services</h3>
+          <nav class="footer-col" aria-label="Capabilities">
+            <h3 class="footer-col-title">Capabilities</h3>
             <ul>
-              <li><a href="/services">Web Development</a></li>
-              <li><a href="/services">Mobile Applications</a></li>
-              <li><a href="/services">AI Automation</a></li>
-              <li><a href="/services">AI Agents</a></li>
+              <li><a href="/web-development">Web Development</a></li>
+              <li><a href="/mobile-applications">Mobile Applications</a></li>
+              <li><a href="/ai-automation">AI Automation</a></li>
+              <li><a href="/ai-agents">AI Agents</a></li>
             </ul>
           </nav>
           <div class="footer-col">

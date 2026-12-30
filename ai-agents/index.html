@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4f0">
+    <meta
+      name="description"
+      content="JONGO designs and engineers bespoke web, mobile and AI products for businesses ready to build what's next."
+    >
+    <title>AI Agents — JONGO</title>
+  <style>html{background:#f5f4f0}html[data-theme="dark"]{background:#111312}</style>
+  <script>(function(){try{var t=localStorage.getItem('jongo-theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#111312':'#f5f4f0';}}catch(_){}})();</script>
+  <link rel="icon" href="../assets/jongo-favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/jongo-favicon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../pages.css">
+  <link rel="stylesheet" href="../mega-nav.css">
+  <link rel="stylesheet" href="../delivery-dialog.css">
+  <script src="../capabilities-data.js" defer></script>
+  <script src="../mega-nav.js" defer></script>
+  <script src="../gradient-perf.js" defer></script>
+  <script src="../frame-hub.js" defer></script>
+  <script src="../dot-matrix.js" defer></script>
+  <script src="../delivery-methods.js" defer></script>
+  <script src="../delivery-dialog.js" defer></script>
+  <script src="../capability-examples.js" defer></script>
+  <script src="../capability-view.js" defer></script>
+  <script src="../pages.js" defer></script>
+</head>
+<body class="pages-body">
+  <canvas id="dotCanvas" aria-hidden="true"></canvas>
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="JONGO home">
+          <img class="brand__wordmark" src="../assets/jongo-wordmark.png" alt="JONGO" fetchpriority="high" decoding="async">
+        </a>
+        <nav class="nav-links" id="site-navigation" aria-label="Core capabilities">
+          <div class="nav-item" data-cap="web" style="--item-accent:#31d795;">
+            <a class="nav-trigger" href="/web-development" aria-expanded="false" aria-controls="megaPanel">Web Development</a>
+          </div>
+          <div class="nav-item" data-cap="mobile" style="--item-accent:#00ccfe;">
+            <a class="nav-trigger" href="/mobile-applications" aria-expanded="false" aria-controls="megaPanel">Mobile Applications</a>
+          </div>
+          <div class="nav-item" data-cap="automation" style="--item-accent:#9b72f2;">
+            <a class="nav-trigger" href="/ai-automation" aria-expanded="false" aria-controls="megaPanel">AI Automation</a>
+          </div>
+          <div class="nav-item" data-cap="agents" data-active="true" style="--item-accent:#6f9dff;">
+            <a class="nav-trigger" href="/ai-agents" aria-expanded="false" aria-controls="megaPanel">AI Agents</a>
+          </div>
+        </nav>
+        <div class="mega-panel" id="megaPanel" role="region" aria-label="Capability supersections menu"></div>
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+            <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3.5"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+            </svg>
+            <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path>
+            </svg>
+          </button>
+          <a class="button button--small button--gradient header-cta" href="#contact">
+            Let’s talk <span aria-hidden="true">↗</span>
+          </a>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="site-navigation"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+  <main id="main" class="pages-main">
+      <div class="pages-container">
+        <section class="page-hero">
+          <p class="pages-eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>04 — AI Agents</p>
+          <h1 class="hero-title">Governed AI agents built for <span class="grad-text">real business tools.</span></h1>
+          <p class="hero-sub">We engineer agents that reason over grounded knowledge, execute scoped API or MCP actions, and escalate cleanly to your team when needed.</p>
+          <div class="hero-cta-row">
+            <a class="button button--gradient" href="#contact">Start your project <span aria-hidden="true">&#8599;</span></a>
+            <a class="link-subtle" href="#solutions">Explore disciplines <span aria-hidden="true">&#8595;</span></a>
+          </div>
+          <div class="tag-row" style="margin-top: 26px;">
+            <a class="tag" href="#standards">Approach</a>
+            <a class="tag" href="#solutions">Disciplines</a>
+            <a class="tag" href="#stack">Tech Stack</a>
+            <a class="tag" href="#industries">Industries</a>
+            <a class="tag" href="#process-mini">Process</a>
+            <a class="tag" href="#faq">FAQ</a>
+          </div>
+        </section>
+      </div>
+
+      <section class="band" id="standards">
+        <div class="pages-container">
+          <div class="band-head">
+            <h2 class="band-title">Engineered for long-term clarity.</h2>
+            <p class="band-lead">Three practical standards that keep every engagement straightforward and maintainable.</p>
+          </div>
+          <div class="grid-3">
+            <article class="card">
+              <span class="card-num coral">01</span>
+              <h3 class="card-title">Simple before multi-agent</h3>
+              <p class="card-copy">We start with single-agent or deterministic flows and introduce multi-agent teams only when parallelism helps.</p>
+            </article>
+            <article class="card">
+              <span class="card-num orange">02</span>
+              <h3 class="card-title">Grounded responses</h3>
+              <p class="card-copy">Retrieval and citations anchor factual answers inside your actual policies, catalogs, and SOPs.</p>
+            </article>
+            <article class="card">
+              <span class="card-num cyan">03</span>
+              <h3 class="card-title">Supervised execution</h3>
+              <p class="card-copy">Circuit breakers, input screening, and escalation paths keep production behavior predictable.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="solutions">
+        <div class="pages-container">
+          <div class="band-head">
+            <h2 class="band-title">What we build inside AI Agents.</h2>
+            <p class="band-lead">Hover any discipline for 0.5 seconds or click to inspect a concise real-world example.</p>
+          </div>
+          <div class="grid-2">
+            <article class="card" data-preview data-example-key="agents:multi-agent-arch" id="sol-multi-agent-arch" tabindex="0" role="button" aria-expanded="false">
+              <div class="agent-top"><span class="agent-pill">MULTI-AGENT</span><span class="agent-expand-hint">Preview &#8594;</span></div>
+              <h3 class="card-title">Multi-Agent Architectures</h3>
+              <p class="card-copy">Coordinate specialized agents in parallel or hierarchical layers for complex work.</p>
+              <div class="tag-row">
+                <a type="button" class="tech-tag" href="#sol-multi-agent-arch" data-stack="[&quot;Task Decomposition&quot;, &quot;Role Boundaries&quot;, &quot;State Handoff&quot;]" data-example-field="Orchestrator-Worker"><span class="tech-tag-label">Orchestrator-Worker</span></a><a type="button" class="tech-tag" href="#sol-multi-agent-arch" data-stack="[&quot;Supervisor Pattern&quot;, &quot;Delegation Rules&quot;, &quot;Review Checkpoints&quot;]" data-example-field="Hierarchical"><span class="tech-tag-label">Hierarchical</span></a><a type="button" class="tech-tag" href="#sol-multi-agent-arch" data-stack="[&quot;Concurrent Branches&quot;, &quot;Result Merging&quot;, &quot;Dedup&quot;]" data-example-field="Parallel Fan-Out"><span class="tech-tag-label">Parallel Fan-Out</span></a><a type="button" class="tech-tag" href="#sol-multi-agent-arch" data-stack="[&quot;State Graphs&quot;, &quot;Durable Checkpoints&quot;, &quot;Tool Boundaries&quot;]" data-example-field="CrewAI / LangGraph"><span class="tech-tag-label">CrewAI / LangGraph</span></a>
+              </div>
+              <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
+                <div class="bubble-user">One prompt is doing research, drafting, and checking all at once.</div>
+                <div class="bubble-ai">We split the work into specialised agents with a clear handoff and a final verification step.</div>
+                <div class="agent-meta"><span>LangGraph · CrewAI</span><span>Structured work</span></div>
+              </div></div></div>
+            </article>
+            <article class="card" data-preview data-example-key="agents:conversational-agents" id="sol-conversational-agents" tabindex="0" role="button" aria-expanded="false">
+              <div class="agent-top"><span class="agent-pill">CONVERSATIONAL</span><span class="agent-expand-hint">Preview &#8594;</span></div>
+              <h3 class="card-title">Conversational &amp; Support Agents</h3>
+              <p class="card-copy">Answer 24/7 customer inquiries across messaging channels with smooth escalation.</p>
+              <div class="tag-row">
+                <a type="button" class="tech-tag" href="#sol-conversational-agents" data-stack="[&quot;WhatsApp Cloud API&quot;, &quot;Order Lookup&quot;, &quot;Human Handoff&quot;]" data-example-field="WhatsApp AI"><span class="tech-tag-label">WhatsApp AI</span></a><a type="button" class="tech-tag" href="#sol-conversational-agents" data-stack="[&quot;Source Citations&quot;, &quot;Context Window&quot;, &quot;Fallback Rules&quot;]" data-example-field="Web Chat Concierge"><span class="tech-tag-label">Web Chat Concierge</span></a><a type="button" class="tech-tag" href="#sol-conversational-agents" data-stack="[&quot;Language Detection&quot;, &quot;Approved KB&quot;, &quot;Tone Consistency&quot;]" data-example-field="Multilingual"><span class="tech-tag-label">Multilingual</span></a><a type="button" class="tech-tag" href="#sol-conversational-agents" data-stack="[&quot;Escalation Rules&quot;, &quot;Transcript Summary&quot;, &quot;Owner Routing&quot;]" data-example-field="Human Handoff"><span class="tech-tag-label">Human Handoff</span></a>
+              </div>
+              <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
+                <div class="bubble-user">Our team answers the same WhatsApp questions every day.</div>
+                <div class="bubble-ai">The agent replies from approved information and hands complex chats to a person with full context.</div>
+                <div class="agent-meta"><span>WhatsApp · Web Chat</span><span>Clean handoff</span></div>
+              </div></div></div>
+            </article>
+            <article class="card" data-preview data-example-key="agents:voice-ai-agents" id="sol-voice-ai-agents" tabindex="0" role="button" aria-expanded="false">
+              <div class="agent-top"><span class="agent-pill">VOICE AI</span><span class="agent-expand-hint">Preview &#8594;</span></div>
+              <h3 class="card-title">Voice AI Agents</h3>
+              <p class="card-copy">Responsive phone agents that answer, qualify, route, and confirm appointments.</p>
+              <div class="tag-row">
+                <a type="button" class="tech-tag" href="#sol-voice-ai-agents" data-stack="[&quot;Speech Pipeline&quot;, &quot;Turn-Taking&quot;, &quot;Latency Budgets&quot;]" data-example-field="STT–LLM–TTS"><span class="tech-tag-label">STT–LLM–TTS</span></a><a type="button" class="tech-tag" href="#sol-voice-ai-agents" data-stack="[&quot;Intent Detection&quot;, &quot;Calendar Sync&quot;, &quot;Call Logging&quot;]" data-example-field="Inbound Reception"><span class="tech-tag-label">Inbound Reception</span></a><a type="button" class="tech-tag" href="#sol-voice-ai-agents" data-stack="[&quot;Priority Queues&quot;, &quot;Context Transfer&quot;, &quot;Fallback Paths&quot;]" data-example-field="Call Routing"><span class="tech-tag-label">Call Routing</span></a><a type="button" class="tech-tag" href="#sol-voice-ai-agents" data-stack="[&quot;Calendar API&quot;, &quot;Confirmation Loops&quot;, &quot;Reschedule Flow&quot;]" data-example-field="Outbound Reminders"><span class="tech-tag-label">Outbound Reminders</span></a>
+              </div>
+              <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
+                <div class="bubble-user">Missed calls after hours go unanswered.</div>
+                <div class="bubble-ai">The voice agent answers, captures the caller&#x27;s details, and routes urgent requests immediately.</div>
+                <div class="agent-meta"><span>STT · LLM · TTS</span><span>Call continuity</span></div>
+              </div></div></div>
+            </article>
+            <article class="card" data-preview data-example-key="agents:rag-knowledge-agents" id="sol-rag-knowledge-agents" tabindex="0" role="button" aria-expanded="false">
+              <div class="agent-top"><span class="agent-pill">KNOWLEDGE</span><span class="agent-expand-hint">Preview &#8594;</span></div>
+              <h3 class="card-title">RAG &amp; Knowledge Agents</h3>
+              <p class="card-copy">Answer questions strictly from approved internal documents with clear citations.</p>
+              <div class="tag-row">
+                <a type="button" class="tech-tag" href="#sol-rag-knowledge-agents" data-stack="[&quot;Embeddings&quot;, &quot;Vector DB&quot;, &quot;Hybrid Retrieval&quot;]" data-example-field="Semantic Search"><span class="tech-tag-label">Semantic Search</span></a><a type="button" class="tech-tag" href="#sol-rag-knowledge-agents" data-stack="[&quot;Source Anchors&quot;, &quot;Grounding Checks&quot;, &quot;Abstention Rules&quot;]" data-example-field="Cited Q&amp;A"><span class="tech-tag-label">Cited Q&amp;A</span></a><a type="button" class="tech-tag" href="#sol-rag-knowledge-agents" data-stack="[&quot;Connector Sync&quot;, &quot;Access Controls&quot;, &quot;Incremental Indexing&quot;]" data-example-field="Drive / Notion / PDF"><span class="tech-tag-label">Drive / Notion / PDF</span></a><a type="button" class="tech-tag" href="#sol-rag-knowledge-agents" data-stack="[&quot;Versioned Policies&quot;, &quot;Exact Clause Retrieval&quot;, &quot;Citations&quot;]" data-example-field="Policy Lookup"><span class="tech-tag-label">Policy Lookup</span></a>
+              </div>
+              <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
+                <div class="bubble-user">Our team cannot find answers buried across Notion, Drive, and PDFs.</div>
+                <div class="bubble-ai">We index approved documents for semantic lookup and return answers with citations.</div>
+                <div class="agent-meta"><span>Embeddings · Vector DB</span><span>Cited answers</span></div>
+              </div></div></div>
+            </article>
+            <article class="card" data-preview data-example-key="agents:tool-use-agents" id="sol-tool-use-agents" tabindex="0" role="button" aria-expanded="false">
+              <div class="agent-top"><span class="agent-pill">ACTION AGENTS</span><span class="agent-expand-hint">Preview &#8594;</span></div>
+              <h3 class="card-title">Tool-Use &amp; Action Agents</h3>
+              <p class="card-copy">Read APIs, run code, and update systems safely through governed tool interfaces.</p>
+              <div class="tag-row">
+                <a type="button" class="tech-tag" href="#sol-tool-use-agents" data-stack="[&quot;MCP&quot;, &quot;Scoped Tokens&quot;, &quot;Input Validation&quot;]" data-example-field="API / MCP Servers"><span class="tech-tag-label">API / MCP Servers</span></a><a type="button" class="tech-tag" href="#sol-tool-use-agents" data-stack="[&quot;Bounded Steps&quot;, &quot;Session Logging&quot;, &quot;DOM Guardrails&quot;]" data-example-field="Browser / Computer Use"><span class="tech-tag-label">Browser / Computer Use</span></a><a type="button" class="tech-tag" href="#sol-tool-use-agents" data-stack="[&quot;OAuth2&quot;, &quot;Webhook Callbacks&quot;, &quot;Confirmation States&quot;]" data-example-field="CRM &amp; Calendar"><span class="tech-tag-label">CRM &amp; Calendar</span></a><a type="button" class="tech-tag" href="#sol-tool-use-agents" data-stack="[&quot;Sandboxed Runtime&quot;, &quot;Deterministic Libraries&quot;, &quot;Output Checks&quot;]" data-example-field="Code Execution"><span class="tech-tag-label">Code Execution</span></a>
+              </div>
+              <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
+                <div class="bubble-user">We want an agent that actually updates records, not just drafts text.</div>
+                <div class="bubble-ai">We give it scoped tools with permissions and confirm high-impact actions before execution.</div>
+                <div class="agent-meta"><span>API · MCP</span><span>Scoped actions</span></div>
+              </div></div></div>
+            </article>
+            <article class="card" data-preview data-example-key="agents:agent-memory-guardrails" id="sol-agent-memory-guardrails" tabindex="0" role="button" aria-expanded="false">
+              <div class="agent-top"><span class="agent-pill">GUARDRAILS</span><span class="agent-expand-hint">Preview &#8594;</span></div>
+              <h3 class="card-title">Agent Memory &amp; Guardrails</h3>
+              <p class="card-copy">Prevent loops, drift, and prompt injection so agents stay reliable in production.</p>
+              <div class="tag-row">
+                <a type="button" class="tech-tag" href="#sol-agent-memory-guardrails" data-stack="[&quot;Case Context&quot;, &quot;Memory Pruning&quot;, &quot;Retrieval Windows&quot;]" data-example-field="Episodic Memory"><span class="tech-tag-label">Episodic Memory</span></a><a type="button" class="tech-tag" href="#sol-agent-memory-guardrails" data-stack="[&quot;Plan-Act-Observe&quot;, &quot;Step Budgets&quot;, &quot;Traceability&quot;]" data-example-field="ReAct &amp; Plan-Execute"><span class="tech-tag-label">ReAct &amp; Plan-Execute</span></a><a type="button" class="tech-tag" href="#sol-agent-memory-guardrails" data-stack="[&quot;Self-Review&quot;, &quot;Constraint Checks&quot;, &quot;Revision Passes&quot;]" data-example-field="Reflexion Loops"><span class="tech-tag-label">Reflexion Loops</span></a><a type="button" class="tech-tag" href="#sol-agent-memory-guardrails" data-stack="[&quot;Golden Datasets&quot;, &quot;Guardrails&quot;, &quot;Drift Monitoring&quot;]" data-example-field="Eval &amp; Governance"><span class="tech-tag-label">Eval &amp; Governance</span></a>
+              </div>
+              <div class="agent-preview"><div class="agent-preview-inner"><div class="agent-chat">
+                <div class="bubble-user">We need the agent to stay consistent across a long conversation.</div>
+                <div class="bubble-ai">We manage short-term context, durable memory, and evaluation checks around each run.</div>
+                <div class="agent-meta"><span>Memory · Evals</span><span>Controlled behaviour</span></div>
+              </div></div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="stack">
+        <div class="pages-container">
+          <div class="band-head">
+            <h2 class="band-title">Tools we pair thoughtfully.</h2>
+            <p class="band-lead">Hover any pill to cycle through representative technologies in that layer.</p>
+          </div>
+          <div class="tag-row">
+            <a type="button" class="tech-tag" href="#stack" data-stack="[&quot;LangGraph&quot;, &quot;CrewAI&quot;, &quot;Hierarchical&quot;]"><span class="tech-tag-label">Multi-Agent</span></a>
+            <a type="button" class="tech-tag" href="#stack" data-stack="[&quot;Vector DB&quot;, &quot;Episodic&quot;, &quot;Procedural&quot;]"><span class="tech-tag-label">RAG &amp; Memory</span></a>
+            <a type="button" class="tech-tag" href="#stack" data-stack="[&quot;MCP Servers&quot;, &quot;REST APIs&quot;, &quot;Browser Use&quot;]"><span class="tech-tag-label">Tool Layer</span></a>
+            <a type="button" class="tech-tag" href="#stack" data-stack="[&quot;ReAct&quot;, &quot;Plan-Execute&quot;, &quot;Reflexion&quot;]"><span class="tech-tag-label">Reasoning Loops</span></a>
+            <a type="button" class="tech-tag" href="#stack" data-stack="[&quot;Human Gates&quot;, &quot;Evals&quot;, &quot;Audit Logs&quot;]"><span class="tech-tag-label">Guardrails</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="industries">
+        <div class="pages-container">
+          <div class="band-head">
+            <h2 class="band-title">Applied across real industries.</h2>
+            <p class="band-lead">Concrete ways this capability supports day-to-day workflows in different fields.</p>
+          </div>
+          <div class="slogan-grid">
+            <article class="slogan-card">
+              <span class="slogan-sector">Healthcare</span>
+              <p class="slogan-line">Intake Q&amp;A, appointment booking, and reminder voice agents.</p>
+            </article>
+            <article class="slogan-card">
+              <span class="slogan-sector">Education &amp; LMS</span>
+              <p class="slogan-line">Admissions helpers and cited course-material Q&amp;A assistants.</p>
+            </article>
+            <article class="slogan-card">
+              <span class="slogan-sector">Retail &amp; D2C</span>
+              <p class="slogan-line">Order tracking, returns help, and catalog guidance on WhatsApp.</p>
+            </article>
+            <article class="slogan-card">
+              <span class="slogan-sector">B2B &amp; SaaS</span>
+              <p class="slogan-line">Multi-agent research workflows, internal wiki Q&amp;A, and ticket triage.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="process-mini">
+        <div class="pages-container">
+          <div class="band-head">
+            <h2 class="band-title">From conversation to production.</h2>
+            <a class="link-subtle" href="/process">Full Process page <span aria-hidden="true">&#8594;</span></a>
+          </div>
+          <div class="grid-4">
+            <article class="card delivery-card" data-delivery="agents:understand" tabindex="0" role="button" aria-controls="methodDialog" aria-expanded="false">
+              <span class="card-num coral">01</span>
+              <h3 class="card-title">Understand</h3>
+              <p class="card-copy">We define the agent&#x27;s scope, knowledge sources, and the points where a person stays in control.</p>
+              <span class="agent-expand-hint">Engineering method &#8594;</span>
+            </article>
+            <article class="card delivery-card" data-delivery="agents:plan" tabindex="0" role="button" aria-controls="methodDialog" aria-expanded="false">
+              <span class="card-num orange">02</span>
+              <h3 class="card-title">Plan</h3>
+              <p class="card-copy">We choose the agent architecture, tool permissions, and evaluation criteria before building.</p>
+              <span class="agent-expand-hint">Engineering method &#8594;</span>
+            </article>
+            <article class="card delivery-card" data-delivery="agents:build" tabindex="0" role="button" aria-controls="methodDialog" aria-expanded="false">
+              <span class="card-num cyan">03</span>
+              <h3 class="card-title">Build</h3>
+              <p class="card-copy">We connect grounded knowledge, scoped tools, and durable state into a controlled agent.</p>
+              <span class="agent-expand-hint">Engineering method &#8594;</span>
+            </article>
+            <article class="card delivery-card" data-delivery="agents:refine" tabindex="0" role="button" aria-controls="methodDialog" aria-expanded="false">
+              <span class="card-num mint">04</span>
+              <h3 class="card-title">Refine</h3>
+              <p class="card-copy">We evaluate against real cases and expand autonomy only when behaviour is dependable.</p>
+              <span class="agent-expand-hint">Engineering method &#8594;</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="faq">
+        <div class="pages-container">
+          <div class="band-head">
+            <h2 class="band-title">Common questions.</h2>
+            <p class="band-lead">Direct answers on stack choices, ownership, and working together.</p>
+          </div>
+          <div class="grid-2">
+            <article class="card faq-item is-open">
+              <button class="faq-q" type="button" aria-expanded="true"><span class="card-title">How is an AI agent different from a standard FAQ chatbot?</span><span class="faq-plus" aria-hidden="true">+</span></button>
+              <div class="faq-a-wrap"><div class="faq-a-inner"><p class="card-copy">A chatbot replies with static text, while an agent can look up live records, use approved tools via API/MCP, and hand off complex threads.</p></div></div>
+            </article>
+            <article class="card faq-item">
+              <button class="faq-q" type="button" aria-expanded="false"><span class="card-title">Do we always need a multi-agent setup?</span><span class="faq-plus" aria-hidden="true">+</span></button>
+              <div class="faq-a-wrap"><div class="faq-a-inner"><p class="card-copy">No—single-agent workflows are simpler and more reliable for most tasks; we add multi-agent layers only for genuinely parallel or multi-role work.</p></div></div>
+            </article>
+            <article class="card faq-item">
+              <button class="faq-q" type="button" aria-expanded="false"><span class="card-title">How do you keep agents from inventing answers?</span><span class="faq-plus" aria-hidden="true">+</span></button>
+              <div class="faq-a-wrap"><div class="faq-a-inner"><p class="card-copy">We ground responses in retrieval over approved documents, require source citations, and configure fallbacks when confidence is low.</p></div></div>
+            </article>
+            <article class="card faq-item">
+              <button class="faq-q" type="button" aria-expanded="false"><span class="card-title">Can humans take over a conversation at any point?</span><span class="faq-plus" aria-hidden="true">+</span></button>
+              <div class="faq-a-wrap"><div class="faq-a-inner"><p class="card-copy">Yes—escalation triggers hand off full context immediately to your support or operations team.</p></div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+  </main>
+<section class="contact-band section-shell" id="contact" aria-labelledby="contact-title">
+        <div class="contact-band__glow" aria-hidden="true"></div>
+        <div class="contact-band__content">
+          <p class="eyebrow">06 — START A PROJECT</p>
+          <h2 id="contact-title">Let’s make your<br><span>next idea <span class="contact-band__real">real.</span></span></h2>
+          <p>Tell us what you’re working on. We’ll start with a thoughtful conversation.</p>
+          <div class="contact-band__actions">
+            <a class="button button--gradient" href="mailto:connect@jongo.co?subject=Let%27s%20build%20something">
+              Start your project <span aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-band__email" href="mailto:connect@jongo.co">connect@jongo.co</a>
+          </div>
+        </div>
+        <div class="contact-band__mark">
+          <div class="brand-glyph brand-glyph--contact"><img src="../assets/jongo-wordmark-0.png" alt=""></div>
+          <span>THINK. CRAFT. DELIVER.</span>
+        </div>
+      </section>
+    <footer class="site-footer jongo-footer" id="jongoFooter">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <nav class="footer-col" aria-label="Navigate">
+            <h3 class="footer-col-title">Navigate</h3>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/about">About</a></li>
+              <li><a href="/capabilities">Capabilities</a></li>
+              <li><a href="/services">Services</a></li>
+              <li><a href="/process">Process</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-label="Capabilities">
+            <h3 class="footer-col-title">Capabilities</h3>
+            <ul>
+              <li><a href="/web-development">Web Development</a></li>
+              <li><a href="/mobile-applications">Mobile Applications</a></li>
+              <li><a href="/ai-automation">AI Automation</a></li>
+              <li><a href="/ai-agents">AI Agents</a></li>
+            </ul>
+          </nav>
+
+          <div class="footer-col">
+            <h3 class="footer-col-title">Contact</h3>
+            <ul>
+              <li><a href="mailto:connect@jongo.co">connect@jongo.co</a></li>
+              <li><a href="#contact">Start a conversation</a></li>
+              <li><a href="https://www.linkedin.com/company/jongo-tech" target="_blank" rel="noopener noreferrer">linkedin.com/company/jongo-tech</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="footer-divider-bar" />
+
+        <div class="footer-utility-bar">
+          <span>© 2026 JONGO. All rights reserved.</span>
+
+          <div class="footer-utility-right">
+            <nav class="footer-legal" aria-label="Legal">
+              <a href="/terms">Terms and Conditions</a>
+              <span class="sep" aria-hidden="true"></span>
+              <a href="/privacy">Privacy Policy</a>
+            </nav>
+
+            <div class="footer-socials" aria-label="Social media">
+              <a class="social-circle" href="https://www.linkedin.com/company/jongo-tech" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.07 12.11 17.07 13.6V19.5H20.44V13.02Z"/></svg>
+              </a>
+              <a class="social-circle" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a class="social-circle" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21V13.2H16.2L16.6 10.1H13.5V8.1C13.5 7.2 13.8 6.6 15.1 6.6H16.7V3.8C16.4 3.8 15.4 3.7 14.3 3.7C11.9 3.7 10.3 5.1 10.3 7.8V10.1H7.6V13.2H10.3V21H13.5Z"/></svg>
+              </a>
+              <a class="social-circle" href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2C21.4 6.3 20.7 5.6 19.8 5.4C18.2 5 12 5 12 5C12 5 5.8 5 4.2 5.4C3.3 5.6 2.6 6.3 2.4 7.2C2 8.8 2 12 2 12C2 12 2 15.2 2.4 16.8C2.6 17.7 3.3 18.4 4.2 18.6C5.8 19 12 19 12 19C12 19 18.2 19 19.8 18.6C20.7 18.4 21.4 17.7 21.6 16.8C22 15.2 22 12 22 12C22 12 22 8.8 21.6 7.2ZM10 15V9L15.2 12L10 15Z"/></svg>
+              </a>
+              <a class="social-circle" href="https://slack.com" target="_blank" rel="noopener noreferrer" aria-label="Slack channel">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zm10.122 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-wordmark-stage" id="wmStage">
+        <div class="footer-wordmark-row" role="img" aria-label="Jongo">
+          <span class="sr-only">Jongo</span>
+          <span aria-hidden="true" class="wm-mask" style="flex:179 1 0%;aspect-ratio:179/323"><img class="wm-ink" src="../assets/jongo-wordmark-0.png" alt="" draggable="false" decoding="async"></span>
+          <span aria-hidden="true" class="wm-mask" style="flex:200 1 0%;aspect-ratio:200/323"><img class="wm-ink" src="../assets/jongo-wordmark-1.png" alt="" draggable="false" decoding="async"></span>
+          <span aria-hidden="true" class="wm-mask" style="flex:166 1 0%;aspect-ratio:166/323"><img class="wm-ink" src="../assets/jongo-wordmark-2.png" alt="" draggable="false" decoding="async"></span>
+          <span aria-hidden="true" class="wm-mask" style="flex:183 1 0%;aspect-ratio:183/323"><img class="wm-ink" src="../assets/jongo-wordmark-3.png" alt="" draggable="false" decoding="async"></span>
+          <span aria-hidden="true" class="wm-mask" style="flex:197 1 0%;aspect-ratio:197/323"><img class="wm-ink" src="../assets/jongo-wordmark-4.png" alt="" draggable="false" decoding="async"></span>
+        </div>
+      </div>
+    </footer>
+<a
+      class="whatsapp-float"
+      href="https://wa.me/?text=Hi%20JONGO%2C%20I%27d%20like%20to%20discuss%20a%20project."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Open WhatsApp to share a project inquiry"
+      title="Share a project inquiry via WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.371-.273.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.874 1.213 3.072.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.999-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.002-5.45 4.437-9.884 9.888-9.884 2.64.001 5.12 1.03 6.986 2.898a9.825 9.825 0 012.893 6.992c-.003 5.45-4.438 9.886-9.884 9.886m8.413-18.297A11.815 11.815 0 0012.05 0C5.45 0 0 5.45 0 12.15c0 2.14.56 4.23 1.63 6.07L0 24l5.93-1.55a11.97 11.97 0 006.11 1.66h.005c6.6 0 12.05-5.45 12.055-12.15a12.02 12.02 0 00-3.636-8.472"></path>
+      </svg>
+    </a>
+
+    <button class="scroll-top" type="button" aria-label="Scroll to top" title="Scroll to top">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle class="scroll-top__track" cx="24" cy="24" r="20"></circle>
+        <circle class="scroll-top__progress" cx="24" cy="24" r="20"></circle>
+      </svg>
+      <span aria-hidden="true">↑</span>
+    </button>
+      <div class="tech-flash" id="techFlash" aria-hidden="true"><span class="tech-flash-text" id="techFlashText"></span></div>
+</body>
+</html>
