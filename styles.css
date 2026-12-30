@@ -1926,3 +1926,6 @@ h2.tech-title {
 .thread-ready .node-outer.is-reached { box-shadow: inset 0 0 0 1px var(--orange); }
 .thread-ready .node-outer.is-reached .node-inner { background: var(--orange); }
 .thread-left-orbit #rejoinDot { display: none; }
+/* Service dots and branches stay unlit until the scroll line reaches them. */
+.thread-ready #servicesWrap .tech-row:not(.is-reached) .row-node { border-color: var(--line); background: var(--page); transform: translate(-50%, -50%) scale(1); }
+.thread-ready #servicesWrap .tech-row:not(.thread-at-row) :is(.row-branch, .row-top-wipe) { visibility: hidden; }

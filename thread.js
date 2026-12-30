@@ -53,6 +53,7 @@
   let split = 0; // drawn length at which the line enters the orbit
   let gaps = [];
   let seenOrbit;
+  const marks = {};
   let samples = null; // cached path points so scroll frames never query SVG geometry
   let renderDirty = false;
   let buildDirty = false;
@@ -117,8 +118,8 @@
     points.push(
       { x: outgoingX, y: exitY + CORNER * 2 },
       { x: servicesX, y: exitY + CORNER * 2, at: outgoingAt + 220 },
-      { x: servicesX, y: services3.y - 12, at: focus(services3.y - 12, 0.56) },
-      { x: servicesX, y: services3.y + services3.height, at: focus(services3.y + services3.height, 0.56) },
+      { x: servicesX, y: services3.y - 12, at: focus(services3.y - 12, 0.56), mark: "railStart" },
+      { x: servicesX, y: services3.y + services3.height, at: focus(services3.y + services3.height, 0.56), mark: "railEnd" },
       { x: servicesX, y: crossToWhy },
       { x: whyX, y: crossToWhy },
       { x: whyX, y: why4.y, at: focus(why4.y, 0.58) },
@@ -228,6 +229,7 @@
       if (point.at) at = point.at;
       else at = dy < 1 ? at + dx * SIDEWAYS_SCROLL : Math.max(point.y, at + dy * 0.4);
       keys.push({ at, length });
+      if (point.mark) marks[point.mark] = length;
     }
 
     total = route.getTotalLength();
@@ -286,6 +288,21 @@
     return from.length + (to.length - from.length) * ((tip - from.at) / Math.max(1, to.at - from.at));
   }
 
+  // A service row lights only when the line actually gets to it.
+  const rows = [...document.querySelectorAll("#servicesWrap .tech-row")];
+  function lightRows(drawn, tipY) {
+    rows.forEach((row) => {
+      const node = row.querySelector(".row-node");
+      if (!node) return;
+      const top = box(row).y;
+      const onRail = drawn >= marks.railStart;
+      const past = drawn > marks.railEnd;
+      // The branch leaves the rail 40px above the row; the dot sits 40px below its top.
+      row.classList.toggle("thread-at-row", past || (onRail && tipY >= top - 40));
+      row.classList.toggle("is-reached", past || (onRail && tipY >= top + node.offsetTop - 1));
+    });
+  }
+
   let lastDrawn = -1;
   let lastHeadOpacity = "";
   let lastLeftOrbit = null;
@@ -323,6 +340,7 @@
     const py = jump ? sY[mix < 0.5 ? idx : idx + 1] : sY[idx] + (sY[idx + 1] - sY[idx]) * mix;
     // Always sync head to the current sampled geometry, even if drawn did not
     // change after a rebuild (otherwise stale coordinates linger off-track).
+    lightRows(drawn, py);
     const cx = px.toFixed(2);
     const cy = py.toFixed(2);
     if (head.getAttribute("cx") !== cx) head.setAttribute("cx", cx);
