@@ -82,6 +82,26 @@
     }
   }
 
+  // Homepage capability row triggers navigate to their dedicated capability
+  // page; text selection and "Discuss ..." buttons are left untouched.
+  const ROW_SLUG = {
+    "Web Development": "web-development",
+    "Mobile Applications": "mobile-applications",
+    "AI Automation": "ai-automation",
+    "AI Agents": "ai-agents",
+  };
+  document.querySelectorAll("#servicesWrap .row-trigger").forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      if (window.getSelection()?.toString()) return;
+      const row = btn.closest(".tech-row");
+      const slug = ROW_SLUG[row?.querySelector(".row-title")?.textContent.trim()];
+      if (!slug) return;
+      event.preventDefault();
+      event.stopPropagation();
+      showView(slug);
+    }, true);
+  });
+
   document.addEventListener("click", (event) => {
     const link = event.target.closest('a[href^="/"]');
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -193,6 +213,7 @@
   }
 
   // ---------- Filterable Preempted Automation Catalog ----------
+  const CATALOG_CAP = { sales: "AI Automation", marketing: "AI Automation", support: "AI Agents", research: "AI Automation", ops: "AI Automation", healthcare: "AI Agents", education: "Web Development" };
   const catalogMount = document.getElementById("catalogMount");
   const filterPills = [...document.querySelectorAll(".filter-pill")];
   const esc = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -218,6 +239,7 @@
                 <div class="bubble-user">${esc(userMsg)}</div>
                 <div class="bubble-ai">${esc(aiMsg)}</div>
                 <div class="agent-meta"><span>${esc(tag1)}</span><span>${esc(tag2)}</span></div>
+                <button class="mini-action" type="button" data-inquiry-cap="${CATALOG_CAP[g.cat] || 'AI Automation'}">Inquire about this &#8599;</button>
               </div></div></div>
             </article>`).join("")}
         </div>

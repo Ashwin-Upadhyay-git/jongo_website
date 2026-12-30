@@ -75,7 +75,7 @@
             </div>`).join('')}
         </div>
         <div class="method-sheet__outcome"><span>OUTCOME</span>${esc(step.outcome)}</div>
-        <a class="method-sheet__cta" href="mailto:connect@jongo.co?subject=${encodeURIComponent(cap.subject)}">${esc(cap.cta)}</a>
+        <a class="method-sheet__cta" href="#contact" data-inquiry-cap="${esc(cap.label)}">${esc(cap.cta)}</a>
       </div>`;
     dialog.hidden = false;
     void dialog.offsetWidth;

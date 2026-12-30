@@ -89,7 +89,9 @@
   const toggleSlot = (el, show) => {
     el.classList.toggle('is-visible', show);
     el.setAttribute('aria-hidden', show ? 'false' : 'true');
+    el.inert = !show;
   };
+  [slotSub, slotSubCustom, slotSubSub, slotSubSubCustom].forEach((el) => { el.inert = true; });
 
   const fillSelect = (sel, placeholder, items) => {
     sel.innerHTML = `<option value="">${placeholder}</option>` +
@@ -168,6 +170,16 @@
     }
   }
 
+  document.getElementById('prefillDismiss')?.addEventListener('click', () => { if (banner) banner.hidden = true; });
+  document.getElementById('workEmail')?.addEventListener('input', (e) => {
+    if (e.target.value.trim()) e.target.removeAttribute('aria-invalid');
+  });
+  const origSetMode = setMode;
+  setMode = function (mode) {
+    if (mode === 'collapsed' && banner) banner.hidden = true;
+    return origSetMode(mode);
+  };
+
   coreSel.addEventListener('change', () => { syncLevel1(); refreshPreview(); });
   subSel.addEventListener('change', () => { syncLevel2(); refreshPreview(); });
   subSubSel.addEventListener('change', () => { toggleSlot(slotSubSubCustom, subSubSel.value === CUSTOM_OPT); refreshPreview(); });
@@ -180,30 +192,101 @@
 
   startBtn.addEventListener('click', () => {
     if (!collapse.classList.contains('is-open')) { setMode('form'); return; }
-    const email = document.getElementById('workEmail').value.trim();
-    if (!email) {
+    const emailInput = document.getElementById('workEmail');
+    const email = emailInput.value.trim();
+    if (!email || !emailInput.checkValidity()) {
       setMode('form');
+      emailInput.setAttribute('aria-invalid', 'true');
       toast.style.color = '#ff8701';
-      toast.textContent = 'Please add your email address so we can reply.';
-      document.getElementById('workEmail').focus();
+      toast.textContent = 'Please add a valid email address so we can reply.';
+      emailInput.focus();
       return;
     }
+    emailInput.removeAttribute('aria-invalid');
     refreshPreview();
+    const d = buildEmailData();
+    const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=connect@jongo.co&subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(d.body)}`;
     toast.style.color = '#31d795';
-    toast.textContent = 'Draft ready — opening your mail app to send to connect@jongo.co.';
-    window.location.href = buildEmailData().mailto;
+    toast.innerHTML = `Draft ready — opening your mail app to send to connect@jongo.co. If it did not open, <a class="status-gmail" href="${gmailHref}" target="_blank" rel="noopener noreferrer">Open in Gmail ↗</a>`;
+    window.location.href = d.mailto;
   });
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) {}
+    ta.remove();
+    return ok;
+  }
 
   document.getElementById('copyEmailBtn').addEventListener('click', async () => {
     const d = buildEmailData();
+    const text = `To: connect@jongo.co\nSubject: ${d.subject}\n\n${d.body}`;
+    let copied = false;
     try {
-      await navigator.clipboard.writeText(`To: connect@jongo.co\nSubject: ${d.subject}\n\n${d.body}`);
-      toast.style.color = '#31d795';
-      toast.textContent = 'Copied formatted inquiry email to clipboard.';
-    } catch {
-      toast.style.color = '#ff8701';
-      toast.textContent = 'Select and copy the preview text above.';
+      copied = await Promise.race([
+        navigator.clipboard.writeText(text).then(() => true).catch(() => false),
+        new Promise((resolve) => setTimeout(() => resolve(false), 700)),
+      ]);
+    } catch (_) {}
+    if (!copied) copied = fallbackCopy(text);
+    toast.style.color = copied ? '#31d795' : '#ff8701';
+    toast.textContent = copied ? 'Copied formatted inquiry email to clipboard.' : 'Select and copy the preview text above.';
+  });
+
+  const banner = document.getElementById('prefillBanner');
+  const bannerText = document.getElementById('prefillBannerText');
+
+  function openPrefilled(prefill) {
+    if (!prefill) { setMode('form'); return; }
+    // Reset cascading levels first so general CTAs never inherit stale specifics.
+    subSel.value = ''; subSubSel.value = '';
+    subCustom.value = ''; subSubCustom.value = '';
+    toggleSlot(slotSubCustom, false); toggleSlot(slotSubSub, false); toggleSlot(slotSubSubCustom, false);
+    coreSel.value = prefill.capability || '';
+    coreSel.dispatchEvent(new Event('change', { bubbles: true }));
+    if (prefill.discipline) {
+      subSel.value = prefill.discipline;
+      subSel.dispatchEvent(new Event('change', { bubbles: true }));
     }
+    if (prefill.specific) {
+      subSubSel.value = prefill.specific;
+      subSubSel.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    setMode('form');
+    refreshPreview();
+    if (banner && bannerText && prefill.capability) {
+      const chain = [coreSel.value, subSel.value, subSubSel.value].filter(Boolean).join(' · ');
+      bannerText.textContent = `Pre-filled for ${chain} — edit anything before sending.`;
+      banner.hidden = false;
+    }
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const band = document.getElementById('contact');
+    band?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    setTimeout(() => document.getElementById('workEmail')?.focus({ preventScroll: true }), reduce ? 0 : 320);
+  }
+
+  window.JongoInquiry = { open: openPrefilled, setMode };
+
+  // Delegated routing: any clickable element with data-inquiry-cap opens the
+  // shared brief form with its capability (and optional discipline/specific) preselected.
+  document.addEventListener('click', (event) => {
+    const trigger = event.target.closest('[data-inquiry-cap]');
+    if (!trigger) return;
+    event.preventDefault();
+    event.stopPropagation();
+    document.getElementById('methodDialog')?.classList.remove('is-open');
+    openPrefilled({
+      capability: trigger.dataset.inquiryCap,
+      discipline: trigger.dataset.inquirySub,
+      specific: trigger.dataset.inquirySpecific,
+    });
   });
 
   refreshPreview();

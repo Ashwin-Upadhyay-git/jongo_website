@@ -328,9 +328,10 @@
     if (head.getAttribute("cx") !== cx) head.setAttribute("cx", cx);
     if (head.getAttribute("cy") !== cy) head.setAttribute("cy", cy);
     const behind = gaps.some((g) => px > g.x && px < g.x + g.width && py > g.y && py < g.y + g.height);
-    // Keep the single dot on the drawn line: it waits at the line end while the
-    // orbit animates, then continues along the line with no off-track jump.
-    const opacity = drawn > 0 && !behind ? "1" : "0";
+    // During the orbit handoff no dot is shown (orbit SVG dots are hidden), so
+    // the line finishes and resumes cleanly without a parked or detached ball.
+    const inOrbit = !reducedMotion.matches && !leftOrbit && drawn >= split - 1 && orbit > 0.002;
+    const opacity = drawn > 0 && !behind && !inOrbit ? "1" : "0";
     if (opacity !== lastHeadOpacity) {
       head.style.opacity = opacity;
       lastHeadOpacity = opacity;

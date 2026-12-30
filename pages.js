@@ -228,6 +228,7 @@
   }
 
   // ---------- Filterable Preempted Automation Catalog ----------
+  const CATALOG_CAP = { sales: "AI Automation", marketing: "AI Automation", support: "AI Agents", research: "AI Automation", ops: "AI Automation", healthcare: "AI Agents", education: "Web Development" };
   const catalogMount = document.getElementById("catalogMount");
   const filterPills = [...document.querySelectorAll(".filter-pill")];
   const esc = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -250,6 +251,7 @@
                 <div class="bubble-user">${esc(userMsg)}</div>
                 <div class="bubble-ai">${esc(aiMsg)}</div>
                 <div class="agent-meta"><span>${esc(tag1)}</span><span>${esc(tag2)}</span></div>
+                <button class="mini-action" type="button" data-inquiry-cap="${CATALOG_CAP[g.cat] || 'AI Automation'}">Inquire about this &#8599;</button>
               </div></div></div>
             </article>`).join("")}
         </div>

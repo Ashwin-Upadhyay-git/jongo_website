@@ -115,12 +115,17 @@
               <div class="inquiry-head">
                 <div class="inquiry-head-title">Project Inquiry Brief</div>
                 <div class="tab-switch" role="tablist">
-                  <button class="tab-btn is-active" id="tabForm" type="button" role="tab" aria-selected="true">Fill Form</button>
-                  <button class="tab-btn" id="tabEmail" type="button" role="tab" aria-selected="false">Preview Email</button>
+                  <button class="tab-btn is-active" id="tabForm" type="button" role="tab" aria-selected="true" aria-controls="inquiryForm">Fill Form</button>
+                  <button class="tab-btn" id="tabEmail" type="button" role="tab" aria-selected="false" aria-controls="emailPreview">Preview Email</button>
                 </div>
               </div>
 
-              <form id="inquiryForm" class="form-grid" novalidate>
+              <div class="prefill-banner" id="prefillBanner" role="status" hidden>
+                <span id="prefillBannerText"></span>
+                <button class="prefill-dismiss" id="prefillDismiss" type="button" aria-label="Dismiss prefill notice">×</button>
+              </div>
+
+              <form id="inquiryForm" class="form-grid" role="tabpanel" aria-labelledby="tabForm" novalidate>
                 <div class="field">
                   <label for="firstName">First Name</label>
                   <input id="firstName" type="text" placeholder="Enter your first name" autocomplete="given-name" />
@@ -132,7 +137,8 @@
 
                 <div class="field field--full">
                   <label for="workEmail">Email Address <span class="req">*</span></label>
-                  <input id="workEmail" type="email" placeholder="you@company.com" required autocomplete="email" />
+                  <input id="workEmail" type="email" placeholder="you@company.com" required autocomplete="email" aria-describedby="emailHelper" />
+                  <p class="field-helper" id="emailHelper">We’ll reply to this address; your mail app sends from your own account to connect@jongo.co.</p>
                 </div>
 
                 <div class="field field--full">
@@ -226,7 +232,7 @@
                 </div>
               </form>
 
-              <div class="email-preview" id="emailPreview">
+              <div class="email-preview" id="emailPreview" role="tabpanel" aria-labelledby="tabEmail">
                 <div class="email-meta">
                   <div><strong>To:</strong> connect@jongo.co</div>
                   <div><strong>From:</strong> <span id="prevFrom">you@company.com</span></div>
@@ -239,7 +245,7 @@
                 </div>
               </div>
 
-              <div class="status-toast" id="statusToast" aria-live="polite"></div>
+              <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
             </div>
           </div>
         </div>
@@ -248,6 +254,7 @@
               <span id="startBtnLabel">Send Project Brief</span> <span aria-hidden="true">↗</span>
             </button>
             <a class="contact-band__email" href="mailto:connect@jongo.co">connect@jongo.co</a>
+            <a class="contact-band__email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=connect@jongo.co" target="_blank" rel="noopener noreferrer">Prefer Gmail? &#8599;</a>
             <button class="hide-form-btn is-visible" id="hideFormBtn" type="button">Hide form</button>
           </div>
         </div>
@@ -284,7 +291,9 @@
           <div class="footer-col">
             <h3 class="footer-col-title">Contact</h3>
             <ul>
-              <li><a href="mailto:connect@jongo.co">connect@jongo.co</a></li>
+              <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=connect@jongo.co" target="_blank" rel="noopener noreferrer">connect@jongo.co</a></li>
+              <li><a class="footer-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=connect@jongo.co" target="_blank" rel="noopener noreferrer">Gmail ↗</a></li>
+              <li><a href="tel:+917041115402">+91 70411 15402</a></li>
               <li><a href="#contact">Start a conversation</a></li>
               <li><a href="https://www.linkedin.com/company/jongo-tech" target="_blank" rel="noopener noreferrer">linkedin.com/company/jongo-tech</a></li>
             </ul>
@@ -337,7 +346,7 @@
     </footer>
 <a
       class="whatsapp-float"
-      href="https://wa.me/?text=Hi%20JONGO%2C%20I%27d%20like%20to%20discuss%20a%20project."
+      href="https://wa.me/917041115402"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Open WhatsApp to share a project inquiry"

@@ -495,7 +495,7 @@
       });
     }, { threshold: 0.14 });
 
-    document.querySelectorAll(".statement__content, .capabilities__copy, .contact-band__content")
+    document.querySelectorAll(".statement__content, .capabilities__copy")
       .forEach((element, index) => {
         element.classList.add("reveal");
         element.style.transitionDelay = `${Math.min(index % 4, 3) * 55}ms`;

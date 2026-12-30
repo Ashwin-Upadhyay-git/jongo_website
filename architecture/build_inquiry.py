@@ -15,12 +15,17 @@ FORM_HTML = '''        <div class="inquiry-collapse is-open" id="inquiryCollapse
               <div class="inquiry-head">
                 <div class="inquiry-head-title">Project Inquiry Brief</div>
                 <div class="tab-switch" role="tablist">
-                  <button class="tab-btn is-active" id="tabForm" type="button" role="tab" aria-selected="true">Fill Form</button>
-                  <button class="tab-btn" id="tabEmail" type="button" role="tab" aria-selected="false">Preview Email</button>
+                  <button class="tab-btn is-active" id="tabForm" type="button" role="tab" aria-selected="true" aria-controls="inquiryForm">Fill Form</button>
+                  <button class="tab-btn" id="tabEmail" type="button" role="tab" aria-selected="false" aria-controls="emailPreview">Preview Email</button>
                 </div>
               </div>
 
-              <form id="inquiryForm" class="form-grid" novalidate>
+              <div class="prefill-banner" id="prefillBanner" role="status" hidden>
+                <span id="prefillBannerText"></span>
+                <button class="prefill-dismiss" id="prefillDismiss" type="button" aria-label="Dismiss prefill notice">×</button>
+              </div>
+
+              <form id="inquiryForm" class="form-grid" role="tabpanel" aria-labelledby="tabForm" novalidate>
                 <div class="field">
                   <label for="firstName">First Name</label>
                   <input id="firstName" type="text" placeholder="Enter your first name" autocomplete="given-name" />
@@ -32,7 +37,8 @@ FORM_HTML = '''        <div class="inquiry-collapse is-open" id="inquiryCollapse
 
                 <div class="field field--full">
                   <label for="workEmail">Email Address <span class="req">*</span></label>
-                  <input id="workEmail" type="email" placeholder="you@company.com" required autocomplete="email" />
+                  <input id="workEmail" type="email" placeholder="you@company.com" required autocomplete="email" aria-describedby="emailHelper" />
+                  <p class="field-helper" id="emailHelper">We’ll reply to this address; your mail app sends from your own account to connect@jongo.co.</p>
                 </div>
 
                 <div class="field field--full">
@@ -126,7 +132,7 @@ FORM_HTML = '''        <div class="inquiry-collapse is-open" id="inquiryCollapse
                 </div>
               </form>
 
-              <div class="email-preview" id="emailPreview">
+              <div class="email-preview" id="emailPreview" role="tabpanel" aria-labelledby="tabEmail">
                 <div class="email-meta">
                   <div><strong>To:</strong> connect@jongo.co</div>
                   <div><strong>From:</strong> <span id="prevFrom">you@company.com</span></div>
@@ -139,7 +145,7 @@ FORM_HTML = '''        <div class="inquiry-collapse is-open" id="inquiryCollapse
                 </div>
               </div>
 
-              <div class="status-toast" id="statusToast" aria-live="polite"></div>
+              <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
             </div>
           </div>
         </div>'''
@@ -157,6 +163,7 @@ def upgrade(contact_html):
     contact_html = contact_html.replace(
         '<a class="contact-band__email" href="mailto:connect@jongo.co">connect@jongo.co</a>',
         '<a class="contact-band__email" href="mailto:connect@jongo.co">connect@jongo.co</a>\n            <button class="hide-form-btn is-visible" id="hideFormBtn" type="button">Hide form</button>', 1)
+    contact_html = contact_html.replace('>Open Gmail &#8599;</a>', '>Prefer Gmail? &#8599;</a>', 1)
     return contact_html
 
 

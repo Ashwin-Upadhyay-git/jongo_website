@@ -357,3 +357,5 @@ def build():
 
 if __name__ == "__main__":
     build()
+    from route_inquiries import main as route_inquiries
+    route_inquiries()
