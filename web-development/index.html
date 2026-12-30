@@ -13,12 +13,14 @@
   <link rel="icon" href="../assets/jongo-favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="../assets/jongo-favicon.png">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../inquiry-form.css">
   <link rel="stylesheet" href="../pages.css">
   <link rel="stylesheet" href="../mega-nav.css">
   <link rel="stylesheet" href="../delivery-dialog.css">
   <script src="../capabilities-data.js" defer></script>
   <script src="../mega-nav.js" defer></script>
   <script src="../gradient-perf.js" defer></script>
+  <script src="../inquiry-form.js" defer></script>
   <script src="../frame-hub.js" defer></script>
   <script src="../dot-matrix.js" defer></script>
   <script src="../delivery-methods.js" defer></script>
@@ -288,6 +290,159 @@
         </div>
       </section>
 
+<section class="contact-band section-shell" id="contact" aria-labelledby="contact-title">
+        <div class="contact-band__glow" aria-hidden="true"></div>
+        <div class="contact-band__content">
+          <p class="eyebrow">06 — START A PROJECT</p>
+          <h2 id="contact-title">Let’s make your<br><span>next idea <span class="contact-band__real">real.</span></span></h2>
+          <p>Tell us what you’re working on. We’ll start with a thoughtful conversation.</p>
+          <div class="inquiry-collapse is-open" id="inquiryCollapse" aria-hidden="false">
+          <div class="inquiry-inner">
+            <div class="inquiry-card">
+              <div class="inquiry-head">
+                <div class="inquiry-head-title">Project Inquiry Brief</div>
+                <div class="tab-switch" role="tablist">
+                  <button class="tab-btn is-active" id="tabForm" type="button" role="tab" aria-selected="true">Fill Form</button>
+                  <button class="tab-btn" id="tabEmail" type="button" role="tab" aria-selected="false">Preview Email</button>
+                </div>
+              </div>
+
+              <form id="inquiryForm" class="form-grid" novalidate>
+                <div class="field">
+                  <label for="firstName">First Name</label>
+                  <input id="firstName" type="text" placeholder="Enter your first name" autocomplete="given-name" />
+                </div>
+                <div class="field">
+                  <label for="lastName">Last Name</label>
+                  <input id="lastName" type="text" placeholder="Enter your last name" autocomplete="family-name" />
+                </div>
+
+                <div class="field field--full">
+                  <label for="workEmail">Email Address <span class="req">*</span></label>
+                  <input id="workEmail" type="email" placeholder="you@company.com" required autocomplete="email" />
+                </div>
+
+                <div class="field field--full">
+                  <label for="websiteUrl">Website / Project Link</label>
+                  <input id="websiteUrl" type="text" placeholder="yourcompany.com" />
+                </div>
+
+                <div class="field field--full">
+                  <label for="coreService">What core capability do you need? <span class="lvl-badge">Recommended</span></label>
+                  <select id="coreService">
+                    <option value="">Pick one for now, you can add more later</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Mobile Applications">Mobile Applications</option>
+                    <option value="AI Automation">AI Automation</option>
+                    <option value="AI Agents">AI Agents</option>
+                  </select>
+                </div>
+
+                <div class="cascade-group">
+                  <div class="cascade-slot" id="slotSubfield" aria-hidden="true">
+                    <div class="cascade-inner">
+                      <div class="cascade-box">
+                        <div class="field">
+                          <label for="subField" id="subFieldLabel">Which discipline fits best?</label>
+                          <select id="subField"><option value="">Select a discipline (optional)</option></select>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="cascade-slot" id="slotSubfieldCustom" aria-hidden="true">
+                    <div class="cascade-inner">
+                      <div class="cascade-box cascade-box--custom">
+                        <div class="field">
+                          <label for="subFieldCustom">Specify your custom discipline</label>
+                          <input id="subFieldCustom" type="text" placeholder="e.g., Internal ERP portal or custom integration" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="cascade-slot" id="slotSubSub" aria-hidden="true">
+                    <div class="cascade-inner">
+                      <div class="cascade-box cascade-box--l3">
+                        <div class="field">
+                          <label for="subSubField">
+                            <span id="subSubLabelText">Exact focus area</span>
+                            <span class="lvl-badge lvl-badge--cyan">Specific</span>
+                          </label>
+                          <select id="subSubField"><option value="">Choose the closest match (optional)</option></select>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="cascade-slot" id="slotSubSubCustom" aria-hidden="true">
+                    <div class="cascade-inner">
+                      <div class="cascade-box cascade-box--custom">
+                        <div class="field">
+                          <label for="subSubCustom">Specify your custom focus</label>
+                          <input id="subSubCustom" type="text" placeholder="Describe the exact deliverable or feature you need" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field field--full">
+                  <label for="hearAbout">How did you hear about us?</label>
+                  <input id="hearAbout" type="text" placeholder="Google, LinkedIn, referral…" />
+                </div>
+
+                <div class="field field--full">
+                  <label for="projectNotes">Short project summary</label>
+                  <textarea id="projectNotes" placeholder="Tell us what you want to build or automate in a sentence or two."></textarea>
+                </div>
+
+                <div class="consent-list">
+                  <label class="consent-row">
+                    <input id="consentFollowup" type="checkbox" checked />
+                    <span>Yes, email me a reply and scheduling options regarding this inquiry.</span>
+                  </label>
+                  <label class="consent-row">
+                    <input id="consentUpdates" type="checkbox" />
+                    <span>Optional: keep me posted on relevant JONGO notes and capability updates.</span>
+                  </label>
+                </div>
+
+                <div class="form-legal">
+                  By sending this inquiry, you agree to our <a href="/privacy">Privacy Policy</a> | <a href="/terms">Terms and Conditions</a>.
+                </div>
+              </form>
+
+              <div class="email-preview" id="emailPreview">
+                <div class="email-meta">
+                  <div><strong>To:</strong> connect@jongo.co</div>
+                  <div><strong>From:</strong> <span id="prevFrom">you@company.com</span></div>
+                  <div><strong>Subject:</strong> <span id="prevSubject">Project Inquiry — JONGO</span></div>
+                </div>
+                <pre class="email-body" id="prevBody"></pre>
+                <div class="preview-tools">
+                  <button class="mini-action" id="copyEmailBtn" type="button">Copy Email Text</button>
+                  <a class="mini-action" id="openMailClient" href="mailto:connect@jongo.co">Open in Mail App ↗</a>
+                </div>
+              </div>
+
+              <div class="status-toast" id="statusToast" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-band__actions">
+            <button class="button button--gradient" id="startProjectBtn" type="button">
+              <span id="startBtnLabel">Send Project Brief</span> <span aria-hidden="true">↗</span>
+            </button>
+            <a class="contact-band__email" href="mailto:connect@jongo.co">connect@jongo.co</a>
+            <button class="hide-form-btn is-visible" id="hideFormBtn" type="button">Hide form</button>
+          </div>
+        </div>
+        <div class="contact-band__mark">
+          <div class="brand-glyph brand-glyph--contact"><img src="../assets/jongo-wordmark-0.png" alt=""></div>
+          <span>THINK. CRAFT. DELIVER.</span>
+        </div>
+      </section>
       <section class="band" id="faq">
         <div class="pages-container">
           <div class="band-head">
@@ -315,24 +470,6 @@
         </div>
       </section>
   </main>
-<section class="contact-band section-shell" id="contact" aria-labelledby="contact-title">
-        <div class="contact-band__glow" aria-hidden="true"></div>
-        <div class="contact-band__content">
-          <p class="eyebrow">06 — START A PROJECT</p>
-          <h2 id="contact-title">Let’s make your<br><span>next idea <span class="contact-band__real">real.</span></span></h2>
-          <p>Tell us what you’re working on. We’ll start with a thoughtful conversation.</p>
-          <div class="contact-band__actions">
-            <a class="button button--gradient" href="mailto:connect@jongo.co?subject=Let%27s%20build%20something">
-              Start your project <span aria-hidden="true">↗</span>
-            </a>
-            <a class="contact-band__email" href="mailto:connect@jongo.co">connect@jongo.co</a>
-          </div>
-        </div>
-        <div class="contact-band__mark">
-          <div class="brand-glyph brand-glyph--contact"><img src="../assets/jongo-wordmark-0.png" alt=""></div>
-          <span>THINK. CRAFT. DELIVER.</span>
-        </div>
-      </section>
     <footer class="site-footer jongo-footer" id="jongoFooter">
       <div class="footer-inner">
         <div class="footer-grid">

@@ -303,7 +303,7 @@ def build():
         p.write_text(add_gradient_perf(add_mega_assets(update_footer_nav(update_nav(p.read_text())), "../"), "../"))
         print("updated nav", rel)
 
-    base = subprocess.check_output(["git", "show", "HEAD:index.html"], cwd=ROOT, text=True)
+    base = INDEX.read_text()
     header = re.search(r'    <header class="site-header" id="top">.*?    </header>', base, re.S).group(0)
     contact = re.search(r'<section class="contact-band section-shell" id="contact".*?      </section>', base, re.S).group(0)
     footer = re.search(r'    <footer class="site-footer jongo-footer" id="jongoFooter">.*?    </footer>', base, re.S).group(0)
@@ -313,6 +313,9 @@ def build():
     for key, slug, label, title in CAP_ROUTES:
         hdr = update_nav(header).replace('assets/', '../assets/')
         hdr = hdr.replace(f'data-cap="{key}"', f'data-cap="{key}" data-active="true"', 1)
+        content = render_capability_view(key, data, examples, stack, delivery)
+        content = content.replace('      <section class="band" id="faq">',
+                                  contact.replace('assets/', '../assets/') + '\n      <section class="band" id="faq">', 1)
         page = f'''<!doctype html>
 <html lang="en" data-theme="light">
 {head_start.replace('<title>JONGO — Building Digital Experiences</title>', f'<title>{title}</title>')}
@@ -339,9 +342,8 @@ def build():
   <canvas id="dotCanvas" aria-hidden="true"></canvas>
 {hdr}
   <main id="main" class="pages-main">
-{render_capability_view(key, data, examples, stack, delivery)}
+{content}
   </main>
-{contact.replace('assets/', '../assets/')}
 {update_footer_nav(footer).replace('assets/', '../assets/')}
 {fabs}
 </body>

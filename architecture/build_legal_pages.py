@@ -5,9 +5,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.html"
 src = INDEX.read_text()
+from build_inquiry import upgrade as upgrade_contact, add_assets
 
 header = re.search(r'    <header class="site-header" id="top">.*?    </header>', src, re.S).group(0)
-contact = re.search(r'<section class="contact-band section-shell" id="contact".*?      </section>', src, re.S).group(0)
+contact = upgrade_contact(re.search(r'<section class="contact-band section-shell" id="contact".*?      </section>', src, re.S).group(0))
 footer = re.search(r'    <footer class="site-footer jongo-footer" id="jongoFooter">.*?    </footer>', src, re.S).group(0)
 fabs = re.search(r'<a\s+class="whatsapp-float".*?<div class="tech-flash".*?</div>', src, re.S).group(0)
 
@@ -35,7 +36,7 @@ for slug, (title, heading, lead, sections) in PAGES.items():
           </article>'''
         for name, text in sections
     )
-    page = f'''<!doctype html>
+    page = add_assets(f'''<!doctype html>
 <html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8">
@@ -80,7 +81,7 @@ for slug, (title, heading, lead, sections) in PAGES.items():
 {fabs}
 </body>
 </html>
-'''
+''', "../")
     out = ROOT / slug / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page)

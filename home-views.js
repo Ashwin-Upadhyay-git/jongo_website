@@ -55,6 +55,14 @@
     window.scrollTo({ top: 0, behavior: "auto" });
     stopFlash();
     document.getElementById("megaPanel")?.classList.remove("is-open");
+    // Capability views place the shared contact band just above their FAQ;
+    // other views keep it third-last, above the footer and wordmark reveal.
+    const contactBand = document.getElementById("contact");
+    const activeFaq = views[names.indexOf(target)]?.querySelector("#faq");
+    if (contactBand) {
+      if (activeFaq) activeFaq.parentNode.insertBefore(contactBand, activeFaq);
+      else document.getElementById("jongoFooter")?.before(contactBand);
+    }
     if (target === "services") renderCatalog("all");
     if (views[names.indexOf(target)]) {
       window.JongoCapabilityView?.wire(views[names.indexOf(target)]);
