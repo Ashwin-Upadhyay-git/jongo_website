@@ -1,28 +1,32 @@
 /*
  * Single shared requestAnimationFrame loop for all scroll/animation modules.
- * Subscribers return true while they need another frame; otherwise the hub idles
- * until woken by scroll/resize/pointer/theme events. No timers or competing loops.
- *
- * Pauses completely while the tab is hidden and resumes cleanly on return.
+ * Two phases per frame: all DOM reads run first, then all DOM writes, so no
+ * callback can force a synchronous layout after another callback's mutations.
+ * Pauses completely while the tab is hidden and idles when nothing moves.
  */
 (function () {
-  const callbacks = [];
+  const reads = [];
+  const writes = [];
   let rafId = 0;
 
   function run(now) {
     rafId = 0;
     if (document.hidden) return;
     let keepGoing = false;
-    for (let i = 0; i < callbacks.length; i += 1) {
-      if (callbacks[i](now) === true) keepGoing = true;
+    for (let i = 0; i < reads.length; i += 1) {
+      if (reads[i](now) === true) keepGoing = true;
+    }
+    for (let i = 0; i < writes.length; i += 1) {
+      if (writes[i](now) === true) keepGoing = true;
     }
     if (keepGoing && !document.hidden) rafId = requestAnimationFrame(run);
   }
 
   window.JongoFrame = {
-    version: 2,
-    add(callback) {
-      if (callbacks.indexOf(callback) === -1) callbacks.push(callback);
+    version: 3,
+    add(callback, phase = 'write') {
+      const list = phase === 'read' ? reads : writes;
+      if (list.indexOf(callback) === -1) list.push(callback);
       this.wake();
     },
     wake() {

@@ -38,6 +38,7 @@
   let currentView = "home";
   function showView(name, push = true, hashPart = "") {
     const target = name === "home" ? "home" : name;
+    window.JongoInquiryDialog?.close?.();
     currentView = target;
     home?.classList.toggle("is-active", target === "home");
     document.body.classList.toggle("home-subpage", target !== "home");
@@ -248,6 +249,7 @@
     }
     if (catalogMount.innerHTML !== markup) catalogMount.innerHTML = markup;
     wireInteractiveCards(catalogMount);
+    window.dispatchEvent(new Event('jongo:home-ready'));
     wake();
   }
   filterPills.forEach((pill) => pill.addEventListener("click", () => {

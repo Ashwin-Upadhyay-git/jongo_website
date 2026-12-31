@@ -177,7 +177,7 @@ def render_capability_view(key, data, examples, stack, delivery):
         <div class="pages-container">
           <div class="band-head">
             <h2 class="band-title">What we build inside {esc(c['title'])}.</h2>
-            <p class="band-lead">Hover any discipline for 0.5 seconds or click to inspect a concise real-world example.</p>
+            <p class="band-lead">Representative requests and the engineering response each one leads to.</p>
           </div>
           <div class="grid-2">
 {solutions}
@@ -189,7 +189,7 @@ def render_capability_view(key, data, examples, stack, delivery):
         <div class="pages-container">
           <div class="band-head">
             <h2 class="band-title">Tools we pair thoughtfully.</h2>
-            <p class="band-lead">Hover any pill to cycle through representative technologies in that layer.</p>
+            <p class="band-lead">Representative tools arranged by the layer they serve.</p>
           </div>
           <div class="tag-row">
 {tech}

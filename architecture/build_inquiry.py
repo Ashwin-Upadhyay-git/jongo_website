@@ -173,7 +173,7 @@ def add_assets(s, prefix=""):
                       f'<link rel="stylesheet" href="{prefix}styles.css">\n  <link rel="stylesheet" href="{prefix}inquiry-form.css">', 1)
     if f'src="{prefix}inquiry-form.js"' not in s:
         s = s.replace(f'<script src="{prefix}frame-hub.js',
-                      f'<script src="{prefix}inquiry-form.js" defer></script>\n  <script src="{prefix}frame-hub.js', 1)
+                      f'<script src="{prefix}inquiry-form.js" defer></script>\n  <script src="{prefix}inquiry-dialog.js" defer></script>\n  <script src="{prefix}frame-hub.js', 1)
     return s
 
 

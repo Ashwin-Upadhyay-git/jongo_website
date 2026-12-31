@@ -257,6 +257,7 @@
         </div>
       </div>`).join("");
     wireInteractiveCards(catalogMount);
+    window.dispatchEvent(new Event('jongo:home-ready'));
     wake();
   }
   filterPills.forEach((pill) => {

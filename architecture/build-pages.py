@@ -15,7 +15,7 @@ def polish_services(html):
     """Drop the Hot Picks badge and use a restrained catalog heading."""
     html = html.replace('            <span class="hot-badge">&#128293; Hot Picks — Automation in Demand</span>\n', '')
     html = html.replace('Preempt what your team needs — by industry.', 'Explore automations by the work your team does.')
-    html = html.replace('Pick a track to explore ready-to-build automations across our core 4 capabilities.', 'Choose a track to see practical automations across our four capabilities.')
+    html = html.replace('Pick a track to explore ready-to-build automations across our core 4 capabilities.', 'Practical automations across our four capabilities, organised by the work your team does.')
     return html
 
 FILTER_ORDER = ["all", "sales", "marketing", "support", "research", "ops", "healthcare", "education"]
@@ -42,7 +42,7 @@ REF = ROOT / "untracked-reference(its_just_for temporary_reference)" / "JONGO �
 HEADER = '''    <header class="site-header" id="top">
       <div class="header-inner">
         <a class="brand" href="/" aria-label="JONGO home">
-          <img class="brand__wordmark" src="../assets/jongo-wordmark.png" alt="JONGO" fetchpriority="high" decoding="async">
+          <img class="brand__wordmark" src="../assets/jongo-wordmark-opt.webp" alt="JONGO" width="920" height="316" fetchpriority="high" decoding="async">
         </a>
         <nav class="nav-links" id="site-navigation" aria-label="Main navigation">
           <a href="/about"{about_active}>About</a>
@@ -55,7 +55,7 @@ HEADER = '''    <header class="site-header" id="top">
             <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
             <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
           </button>
-          <a class="button button--gradient" href="mailto:connect@jongo.co">Let's talk <span aria-hidden="true">↗</span></a>
+          <a class="button button--small button--gradient header-cta" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
           <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span></button>
         </div>
       </div>
@@ -64,7 +64,7 @@ HEADER = '''    <header class="site-header" id="top">
 CTA = '''    <section class="cta-band">
       <div class="pages-container">
         <p class="pages-eyebrow"><span class="pages-eyebrow-dot"></span>05 — Start a project</p>
-        <h2 class="cta-title">Let&apos;s make your next idea <span class="grad-text">real.</span></h2>
+        <h2 class="cta-title">Let&apos;s <span class="grad-text">connect.</span></h2>
         <p class="cta-line">Tell us what you want to build, and we&apos;ll help you choose the cleanest way to ship it.</p>
         <a href="mailto:connect@jongo.co" class="button button--gradient">Start your project <span aria-hidden="true">↗</span></a>
       </div>
@@ -111,10 +111,6 @@ FOOTER = '''    <footer class="site-footer jongo-footer" id="jongoFooter">
             </nav>
             <div class="footer-socials" aria-label="Social media">
               <a class="social-circle" href="https://www.linkedin.com/company/jongo-tech" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.07 12.11 17.07 13.6V19.5H20.44V13.02Z"/></svg></a>
-              <a class="social-circle" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-              <a class="social-circle" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21V13.2H16.2L16.6 10.1H13.5V8.1C13.5 7.2 13.8 6.6 15.1 6.6H16.7V3.8C16.4 3.8 15.4 3.7 14.3 3.7C11.9 3.7 10.3 5.1 10.3 7.8V10.1H7.6V13.2H10.3V21H13.5Z"/></svg></a>
-              <a class="social-circle" href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2C21.4 6.3 20.7 5.6 19.8 5.4C18.2 5 12 5 12 5C12 5 5.8 5 4.2 5.4C3.3 5.6 2.6 6.3 2.4 7.2C2 8.8 2 12 2 12C2 12 2 15.2 2.4 16.8C2.6 17.7 3.3 18.4 4.2 18.6C5.8 19 12 19 12 19C12 19 18.2 19 19.8 18.6C20.7 18.4 21.4 17.7 21.6 16.8C22 15.2 22 12 22 12C22 12 22 8.8 21.6 7.2ZM10 15V9L15.2 12L10 15Z"/></svg></a>
-              <a class="social-circle" href="https://slack.com" target="_blank" rel="noopener noreferrer" aria-label="Slack channel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zm10.122 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg></a>
             </div>
           </div>
         </div>
@@ -122,11 +118,11 @@ FOOTER = '''    <footer class="site-footer jongo-footer" id="jongoFooter">
       <div class="footer-wordmark-stage" id="wmStage">
         <div class="footer-wordmark-row" role="img" aria-label="Jongo">
           <span class="sr-only">Jongo</span>
-          <span aria-hidden="true" class="wm-mask" style="flex:179 1 0%;aspect-ratio:179/323"><img class="wm-ink" src="../assets/jongo-wordmark-0.png" alt="" draggable="false" decoding="async"></span>
-          <span aria-hidden="true" class="wm-mask" style="flex:200 1 0%;aspect-ratio:200/323"><img class="wm-ink" src="../assets/jongo-wordmark-1.png" alt="" draggable="false" decoding="async"></span>
-          <span aria-hidden="true" class="wm-mask" style="flex:166 1 0%;aspect-ratio:166/323"><img class="wm-ink" src="../assets/jongo-wordmark-2.png" alt="" draggable="false" decoding="async"></span>
-          <span aria-hidden="true" class="wm-mask" style="flex:183 1 0%;aspect-ratio:183/323"><img class="wm-ink" src="../assets/jongo-wordmark-3.png" alt="" draggable="false" decoding="async"></span>
-          <span aria-hidden="true" class="wm-mask" style="flex:197 1 0%;aspect-ratio:197/323"><img class="wm-ink" src="../assets/jongo-wordmark-4.png" alt="" draggable="false" decoding="async"></span>
+          <span aria-hidden="true" class="wm-mask" style="flex:179 1 0%;aspect-ratio:179/323"><img class="wm-ink" src="../assets/jongo-wordmark-0-opt.webp" alt="" width="537" height="969" draggable="false" loading="lazy" decoding="async"></span>
+          <span aria-hidden="true" class="wm-mask" style="flex:200 1 0%;aspect-ratio:200/323"><img class="wm-ink" src="../assets/jongo-wordmark-1-opt.webp" alt="" width="600" height="969" draggable="false" loading="lazy" decoding="async"></span>
+          <span aria-hidden="true" class="wm-mask" style="flex:166 1 0%;aspect-ratio:166/323"><img class="wm-ink" src="../assets/jongo-wordmark-2-opt.webp" alt="" width="498" height="969" draggable="false" loading="lazy" decoding="async"></span>
+          <span aria-hidden="true" class="wm-mask" style="flex:183 1 0%;aspect-ratio:183/323"><img class="wm-ink" src="../assets/jongo-wordmark-3-opt.webp" alt="" width="549" height="969" draggable="false" loading="lazy" decoding="async"></span>
+          <span aria-hidden="true" class="wm-mask" style="flex:197 1 0%;aspect-ratio:197/323"><img class="wm-ink" src="../assets/jongo-wordmark-4-opt.webp" alt="" width="591" height="969" draggable="false" loading="lazy" decoding="async"></span>
         </div>
       </div>
     </footer>
@@ -167,7 +163,7 @@ def build():
         content = wrap_tech_labels(content)
         content = reorder_filter_pills(content)
         content = content.replace('Built around your goals, not hype.', 'Built around <span class="grad-text">your goals.</span>')
-        content = content.replace('Why teams entrust projects to JONGO.', 'Why teams entrust projects to <img class="inline-wordmark" src="../assets/jongo-wordmark.png" alt="Jongo">')
+        content = content.replace('Why teams entrust projects to JONGO.', 'Why teams entrust projects to <img class="inline-wordmark" src="../assets/jongo-wordmark-opt.webp" alt="Jongo" width="920" height="316" loading="lazy" decoding="async">')
         content = content.replace('<p class="eyebrow">', '<p class="pages-eyebrow">')
         header = HEADER.format(
             about_active=' class="is-active"' if name == 'about' else '',

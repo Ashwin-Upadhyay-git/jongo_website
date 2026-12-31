@@ -5,13 +5,21 @@
  */
 (function () {
   const dwellTimers = new WeakMap();
+  let documentWired = false;
 
   function wire(root) {
+    // Once document-level wiring has run, every integrated view is already
+    // wired; re-wiring a subview would attach duplicate click listeners and
+    // make FAQ accordions (and discipline cards) toggle twice per click.
+    if (documentWired) return;
     const scope = root === document ? document.documentElement : root;
     if (!scope || scope.dataset.capViewWired === "1") return;
     scope.dataset.capViewWired = "1";
+    if (root === document) documentWired = true;
 
     scope.querySelectorAll(".card[data-preview]").forEach((card) => {
+      if (card.dataset.capWired === "1") return;
+      card.dataset.capWired = "1";
       const chat = card.querySelector(".agent-chat");
       const userEl = chat?.querySelector(".bubble-user");
       const aiEl = chat?.querySelector(".bubble-ai");
@@ -90,6 +98,8 @@
     });
 
     scope.querySelectorAll(".faq-q").forEach((btn) => {
+      if (btn.dataset.faqWired === "1") return;
+      btn.dataset.faqWired = "1";
       btn.addEventListener("click", () => {
         const item = btn.closest(".faq-item");
         const willOpen = !item.classList.contains("is-open");

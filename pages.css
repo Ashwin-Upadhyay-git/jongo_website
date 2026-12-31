@@ -121,13 +121,13 @@ body.home-subpage .thread { display: none; }
   letter-spacing: -.035em;
 }
 .grad-text {
-  background: linear-gradient(90deg, var(--j-coral), var(--j-amber), var(--j-orange), var(--j-mint), var(--j-cyan), var(--j-coral), var(--j-amber), var(--j-orange), var(--j-mint), var(--j-cyan), var(--j-coral));
+  background: var(--jongo-logo-flow);
   background-size: 200% 100%;
   background-position: 0% 50%;
-  animation: jongoGradientFlow 8s linear infinite;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: jongoGradientFlow 8s linear infinite;
 }
 .hero-sub {
   max-width: 660px;
@@ -288,7 +288,7 @@ body.home-subpage .thread { display: none; }
 .tech-tag:hover::before,
 .tech-tag:focus-visible::before { opacity: 1; }
 .tech-tag-label {
-  background: linear-gradient(90deg, var(--j-coral), var(--j-amber), var(--j-orange), var(--j-mint), var(--j-cyan), var(--j-coral), var(--j-amber), var(--j-orange), var(--j-mint), var(--j-cyan), var(--j-coral));
+  background: var(--jongo-logo-flow);
   background-size: 200% 100%;
   background-position: 0% 50%;
   background-clip: text;
@@ -298,8 +298,10 @@ body.home-subpage .thread { display: none; }
   transition: color 200ms ease;
 }
 .tech-tag:hover .tech-tag-label,
-.tech-tag:focus-visible .tech-tag-label {
+.tech-tag:focus-visible .tech-tag-label,
+.tech-tag.is-exploring .tech-tag-label {
   -webkit-text-fill-color: transparent;
+  animation: jongoGradientFlow 8s linear infinite;
 }
 @keyframes jongoLetterGradient {
   from { background-position: 0% 50%; }
@@ -318,10 +320,13 @@ body.home-subpage .thread { display: none; }
 .row-link-arrow {
   font-size: 15px;
   line-height: 1;
-  background: linear-gradient(90deg, var(--j-coral), var(--j-orange), var(--j-cyan));
+  background: var(--jongo-logo-flow);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  animation: jongoGradientFlow 8s linear infinite;
   transition: transform 200ms var(--ease-out);
 }
 .tech-tag.row-link:hover .row-link-arrow,
@@ -334,11 +339,13 @@ body.home-subpage .thread { display: none; }
 .tech-row .row-trigger:hover .row-title,
 .tech-row .row-trigger:focus-visible .row-title,
 .tech-row.is-active .row-title {
-  background: linear-gradient(90deg, var(--j-coral), var(--j-amber), var(--j-orange), var(--j-mint), var(--j-cyan), var(--j-coral), var(--j-amber), var(--j-orange), var(--j-mint), var(--j-cyan), var(--j-coral));
+  background: var(--jongo-logo-flow);
   background-size: 200% 100%;
+  background-position: 0% 50%;
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  animation: jongoGradientFlow 8s linear infinite;
 }
 
 /* Explorable service-row pills & CTAs: same hover UI, live chat preview swap */
@@ -360,10 +367,12 @@ body.home-subpage .thread { display: none; }
 .service-row-cta:hover,
 .service-row-cta:focus-visible,
 .service-row-cta.is-exploring {
-  background: linear-gradient(90deg, var(--j-coral), var(--j-amber), var(--j-orange), var(--j-mint), var(--j-cyan), var(--j-coral), var(--j-amber), var(--j-orange), var(--j-mint), var(--j-cyan), var(--j-coral));
+  background: var(--jongo-logo-flow);
   background-size: 200% 100%;
+  background-position: 0% 50%;
   background-clip: text;
   -webkit-background-clip: text;
+  animation: jongoGradientFlow 8s linear infinite;
 }
 .service-row-cta { position: relative; text-decoration: none; }
 .service-row-cta::after {
@@ -598,7 +607,6 @@ body.home-subpage .thread { display: none; }
 }
 .filter-pill:hover { border-color: var(--j-orange); color: var(--ink); transform: translateY(-1px); }
 .filter-pill.is-active { background: var(--ink); color: var(--bg-page); border-color: var(--ink); }
-.catalog-hint { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
 .catalog-group {
   contain: layout style;
   margin-bottom: 34px;

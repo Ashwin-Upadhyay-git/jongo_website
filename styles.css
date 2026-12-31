@@ -56,6 +56,8 @@
   --btn-ink: #17191c;
   --jongo-edge-gradient: linear-gradient(115deg, var(--j-coral), var(--j-amber), var(--j-orange), var(--j-cyan), var(--j-mint), var(--j-coral));
   --jongo-conic: conic-gradient(from var(--jongo-angle), var(--j-coral), var(--j-amber), var(--j-orange), var(--j-cyan), var(--j-mint), var(--j-coral));
+  /* Exact 5 non-black JONGO logo colors, two identical cycles for a seamless flowing loop. */
+  --jongo-logo-flow: linear-gradient(100deg, #ff565c 0%, #fe9e17 10%, #ff8701 20%, #00ccfe 30%, #31d795 40%, #ff565c 50%, #fe9e17 60%, #ff8701 70%, #00ccfe 80%, #31d795 90%, #ff565c 100%);
   --content-width: 1240px;
   --gutter: clamp(22px, 5vw, 76px);
   --ease-out: cubic-bezier(0.2, 0.75, 0.25, 1);
@@ -164,21 +166,13 @@ button { font: inherit; }
   place-items: center;
   color: #f5f4f0;
   background: #101211;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 220ms ease;
 }
-.preloader__curtain {
-  position: absolute;
-  z-index: 1;
-  left: 0;
-  width: 100%;
-  height: 50.2%;
-  background: #101211;
-  transition: transform 480ms cubic-bezier(0.8, 0, 0.2, 1);
-}
-.preloader__curtain--top { top: 0; }
-.preloader__curtain--bottom { bottom: 0; }
-.intro-complete .preloader__curtain--top { transform: translateY(-102%); }
-.intro-complete .preloader__curtain--bottom { transform: translateY(102%); }
-.preloader.is-hidden { visibility: hidden; }
+.preloader__curtain { display: none; }
+.preloader.is-hidden,
+.intro-complete .preloader { opacity: 0; visibility: hidden; }
 .preloader__content {
   z-index: 2;
   display: flex;
@@ -186,9 +180,7 @@ button { font: inherit; }
   flex-direction: column;
   align-items: center;
   text-align: center;
-  transition: opacity 180ms ease;
 }
-.intro-complete .preloader__content { opacity: 0; }
 .brand-glyph {
   display: grid;
   place-items: center;
@@ -238,7 +230,7 @@ button { font: inherit; }
   display: block;
   width: 100%;
   height: 100%;
-  transform: scaleX(var(--scroll-progress, 0));
+  transform: scaleX(0);
   transform-origin: left center;
   background: var(--jongo-grad-vivid);
 }
@@ -272,6 +264,9 @@ button { font: inherit; }
   background: color-mix(in srgb, var(--page) 90%, transparent);
   box-shadow: 0 14px 36px rgb(22 24 21 / 8%);
   backdrop-filter: blur(8px);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-header .header-inner { backdrop-filter: none; background: var(--page); }
 }
 .site-header.is-scrolled .header-inner { height: 64px; }
 .brand, .header-actions, .nav-links { display: flex; align-items: center; }
@@ -368,11 +363,13 @@ button { font: inherit; }
   pointer-events: none;
   transition: opacity 300ms ease;
 }
-.button--gradient:hover {
+.button--gradient:hover,
+.button--gradient:focus-visible {
   box-shadow: 0 10px 24px rgb(23 24 23 / 12%);
   animation: jongoEdgeSpin 3.4s linear infinite;
 }
-.button--gradient:hover::before {
+.button--gradient:hover::before,
+.button--gradient:focus-visible::before {
   opacity: .42;
   animation: jongoEdgeSpin 3.4s linear infinite;
 }
@@ -393,10 +390,13 @@ button { font: inherit; }
   transition: color 180ms ease;
 }
 .text-link span {
-  background: var(--jongo-grad-vivid);
+  background: var(--jongo-logo-flow);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
   background-clip: text;
   font-size: 17px;
   -webkit-text-fill-color: transparent;
+  animation: jongoGradientFlow 8s linear infinite;
   transition: transform 180ms var(--ease-out);
 }
 .text-link:hover { color: var(--accent-strong); }
@@ -412,9 +412,8 @@ button { font: inherit; }
   position: relative;
   z-index: 2;
   width: 100%;
-  transform: scale(var(--hero-scale, 1));
+  transform: scale(1);
   transform-origin: left top;
-  will-change: transform;
 }
 .eyebrow {
   display: flex;
@@ -428,9 +427,12 @@ button { font: inherit; }
 }
 .eyebrow--gradient {
   width: fit-content;
-  background: var(--jongo-grad-contrast);
+  background: var(--jongo-logo-flow);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  animation: jongoGradientFlow 8s linear infinite;
 }
 .eyebrow__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--jongo-grad-vivid); box-shadow: 0 0 0 4px rgb(255 83 91 / 12%); }
 h1, h2, h3, p { margin-top: 0; }
@@ -468,24 +470,23 @@ h1, h2, h3, p { margin-top: 0; }
   width: fit-content;
   max-width: 100%;
   padding-bottom: .25em;
-  background: var(--jongo-motion-grad);
+  background: var(--jongo-logo-flow);
   background-size: 200% 100%;
   background-position: 0% 50%;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: jongoGradientFlow 8s linear infinite;
+  animation: hero-accent-shadow-reveal 760ms var(--ease-out) both, jongoGradientFlow 8s linear infinite;
 }
+/* One shared keyframe for every flowing gradient text element. */
 @keyframes jongoGradientFlow {
   from { background-position: 0% 50%; }
   to { background-position: 100% 50%; }
 }
-/* Off-screen decorative gradients stay paused without losing position. */
-.gradient-perf :is(.grad-text, .gradient-text, .hero-title__accent-copy, .contact-band__real, .tech-tag-label, .row-title, .service-row-cta) {
-  animation-play-state: paused;
-}
-.gradient-perf :is(.grad-text, .gradient-text, .hero-title__accent-copy, .contact-band__real, .tech-tag-label, .row-title, .service-row-cta).gradient-live {
-  animation-play-state: running;
-}
+/* Off-screen or background-tab animations stay paused without losing position.
+   gradient-perf.js tags every animated element with data-j-anim once at load. */
+.gradient-perf [data-j-anim="1"] { animation-play-state: paused; }
+.gradient-perf [data-j-anim="1"].gradient-live { animation-play-state: running; }
+html.jongo-anim-paused * { animation-play-state: paused !important; }
 .hero-title__accent-copy::after {
   position: absolute;
   z-index: 1;
@@ -498,7 +499,7 @@ h1, h2, h3, p { margin-top: 0; }
   pointer-events: none;
 }
 .hero-title__line--accent.is-shadow-revealed .hero-title__accent-copy {
-  animation: hero-accent-shadow-reveal 760ms var(--ease-out) both, jongoGradientFlow 8s linear infinite;
+  animation: hero-accent-shadow-reveal 760ms var(--ease-out) both;
 }
 .hero-title__line--accent.is-shadow-revealed .hero-title__accent-copy::after {
   animation: hero-accent-noise-clear 820ms ease-out both;
@@ -565,9 +566,8 @@ body.is-typewriting-hero .hero-title__line--accent .hero-title__accent-copy {
   height: clamp(270px, 30vw, 360px);
   margin-top: 11px;
   perspective: 1300px;
-  transform: translateY(var(--hero-shift, 0px));
+  transform: translate3d(0, 0, 0);
   transform-style: preserve-3d;
-  will-change: transform;
 }
 .hero-showcase::before {
   position: absolute;
@@ -596,7 +596,6 @@ body.is-typewriting-hero .hero-title__line--accent .hero-title__accent-copy {
   transform: translateX(-50%) translateZ(var(--tile-depth)) rotateY(var(--tile-yaw)) rotateZ(var(--tile-rotation));
   transform-origin: 50% 90%;
   backface-visibility: hidden;
-  will-change: transform;
 }
 .hero-preview--mobile {
   --tile-left: 17%;
@@ -785,12 +784,12 @@ body.intro-complete .hero-preview--agents { animation-delay: 460ms; }
 }
 .capabilities__copy h2 { font-size: clamp(40px, 3.7vw, 54px); }
 .gradient-text {
-  background: var(--jongo-motion-grad);
+  background: var(--jongo-logo-flow);
   background-size: 200% 100%;
   background-position: 0% 50%;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: jongoGradientFlow 9s linear infinite;
+  animation: jongoGradientFlow 8s linear infinite;
 }
 .capabilities__copy > p:not(.eyebrow) { margin-bottom: 25px; }
 .capabilities__note { display: flex; align-items: center; gap: 14px; margin-top: 48px; color: var(--muted); font-size: 8px; font-weight: 700; letter-spacing: .12em; }
@@ -857,7 +856,6 @@ body.intro-complete .hero-preview--agents { animation-delay: 460ms; }
   z-index: 2;
   opacity: 0;
   transform: scale(0.42);
-  will-change: transform;
 }
 .orbit-ring-svg {
   width: 100%;
@@ -924,7 +922,6 @@ body.intro-complete .hero-preview--agents { animation-delay: 460ms; }
   left: 0;
   top: 0;
   transform: translate3d(0, 0, 0) translate(-50%, -50%);
-  will-change: transform;
 }
 @keyframes orbitBadgeFloat {
   0%, 100% { translate: 0 -3px; }
@@ -1114,12 +1111,12 @@ h2.tech-title {
   transition: grid-template-rows .5s var(--ease-out-expo), opacity .45s var(--ease-out-expo);
 }
 .tech-row.is-active .row-body-grid { grid-template-rows: 1fr; opacity: 1; }
-.row-body-clip { overflow: hidden; }
+.row-body-clip { overflow: hidden; min-height: 0; }
 .row-body-inner {
   display: grid;
   grid-template-columns: minmax(190px, .75fr) minmax(0, 1.45fr);
   gap: clamp(24px, 4vw, 58px);
-  padding: 0 0 34px;
+  padding: 4px 0 34px;
 }
 .row-intro { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
 .row-desc { max-width: 410px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
@@ -1376,7 +1373,6 @@ h2.tech-title {
   border-radius: 15px;
   background-color: rgb(var(--card-r0), var(--card-g0), var(--card-b0));
   transform: translateY(73px);
-  will-change: transform;
   transition: background-color 300ms ease;
 }
 .step-card.is-revealed {
@@ -1453,15 +1449,15 @@ h2.tech-title {
 .contact-band h2 { margin-bottom: 20px; font-size: clamp(45px, 6.4vw, 77px); font-weight: 580; letter-spacing: -.07em; line-height: .98; }
 .contact-band h2 span { color: #b5b8b2; }
 .contact-band__real {
-  /* Two identical JONGO color cycles for a seamless moving gradient. */
-  background: linear-gradient(100deg, #ff565c 0%, #fe9e17 10%, #ff8701 20%, #00ccfe 30%, #31d795 40%, #ff565c 50%, #fe9e17 60%, #ff8701 70%, #00ccfe 80%, #31d795 90%, #ff565c 100%);
+  /* Uses the shared two-cycle JONGO logo flow. */
+  background: var(--jongo-logo-flow);
   background-size: 200% 100%;
   background-position: 0% 50%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  animation: jongoGradientFlow 7s linear infinite;
+  animation: jongoGradientFlow 8s linear infinite;
 }
 .contact-band__content > p:not(.eyebrow) { max-width: 440px; margin-bottom: 25px; color: #b5b8b2; font-size: 12px; line-height: 1.8; }
 .contact-band__actions { display: flex; align-items: center; gap: 23px; }
@@ -1625,7 +1621,6 @@ h2.tech-title {
   background: transparent;
   filter: none;
   transform: translateY(105%);
-  will-change: transform;
 }
 @media (prefers-reduced-motion: reduce) {
   .wm-ink { transform: none !important; }
@@ -1929,3 +1924,15 @@ h2.tech-title {
 /* Service dots and branches stay unlit until the scroll line reaches them. */
 .thread-ready #servicesWrap .tech-row:not(.is-reached) .row-node { border-color: var(--line); background: var(--page); transform: translate(-50%, -50%) scale(1); }
 .thread-ready #servicesWrap .tech-row:not(.thread-at-row) :is(.row-branch, .row-top-wipe) { visibility: hidden; }
+
+/* Skip layout/paint for below-the-fold sections while preserving scroll geometry
+   via last-remembered size. Active scroll-animated wrappers stay measurable. */
+.why-section, .process, .site-footer, .pages-view-inner > .band {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .why-section, .process, .site-footer, .pages-view-inner > .band {
+    content-visibility: visible;
+  }
+}

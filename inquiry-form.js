@@ -267,15 +267,31 @@
       banner.hidden = false;
     }
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const band = document.getElementById('contact');
-    band?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    setTimeout(() => document.getElementById('workEmail')?.focus({ preventScroll: true }), reduce ? 0 : 320);
+    const inDialog = document.documentElement.classList.contains('inquiry-modal-open');
+    if (!inDialog) {
+      const band = document.getElementById('contact');
+      band?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+    setTimeout(() => document.getElementById('workEmail')?.focus({ preventScroll: true }), reduce || inDialog ? 0 : 320);
   }
 
-  window.JongoInquiry = { open: openPrefilled, setMode };
+  function resetCascade() {
+    coreSel.value = '';
+    coreSel.dispatchEvent(new Event('change', { bubbles: true }));
+    subSel.value = ''; subSubSel.value = '';
+    subCustom.value = ''; subSubCustom.value = '';
+    toggleSlot(slotSubCustom, false); toggleSlot(slotSubSub, false); toggleSlot(slotSubSubCustom, false);
+    if (banner) banner.hidden = true;
+    setMode('form');
+    refreshPreview();
+  }
+
+  window.JongoInquiry = { open: openPrefilled, setMode, resetCascade };
 
   // Delegated routing: any clickable element with data-inquiry-cap opens the
-  // shared brief form with its capability (and optional discipline/specific) preselected.
+  // shared brief form with its capability (and optional discipline/specific)
+  // preselected. Capture phase runs before inline onclick stopPropagation()
+  // handlers on service-row CTAs.
   document.addEventListener('click', (event) => {
     const trigger = event.target.closest('[data-inquiry-cap]');
     if (!trigger) return;
@@ -287,7 +303,7 @@
       discipline: trigger.dataset.inquirySub,
       specific: trigger.dataset.inquirySpecific,
     });
-  });
+  }, true);
 
   refreshPreview();
 })();

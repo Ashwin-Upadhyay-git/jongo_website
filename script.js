@@ -37,13 +37,15 @@
   const lerp = (start, end, amount) => start + (end - start) * amount;
   const easeOutExpo = (amount) => amount === 1 ? 1 : 1 - Math.pow(2, -10 * amount);
   let scrollFrame = 0;
-  let introFrame = 0;
   let howTotalLen = 1;
   let howNodeThresholds = [0.22, 0.42, 0.62, 0.82];
   // Cached scroll-frame metrics: updated only on layout/theme changes, never per frame.
   let cachedMaxScroll = 1;
   let docTops = { statement: 0, services: 0, why: 0, how: 0, wm: 0 };
   let lastProgress = -1;
+  let lastProgressTransform = "";
+  let lastHeroScale = "";
+  let lastHeroShift = "";
   let lastHeaderScrolled = null;
   let lastScrollBtnVisible = null;
   let lastCircleOffset = "";
@@ -110,67 +112,24 @@
   }
 
   function runPreloader() {
-    if (!preloader) {
-      body.classList.add("intro-complete");
-      startHeroTypewriter();
-      return;
-    }
-    let hasSeenIntro = false;
     try {
-      hasSeenIntro = window.sessionStorage.getItem("jongo-intro-seen") === "1";
-    } catch (error) {
-      console.warn("Session storage is unavailable; showing the intro for this visit.", error);
+      window.sessionStorage.setItem("jongo-intro-seen", "1");
+    } catch (_) {}
+    if (preloader) {
+      const counter = preloader.querySelector(".preloader__counter span");
+      const fill = preloader.querySelector(".preloader__progress-fill");
+      if (counter) counter.textContent = "100";
+      if (fill) fill.style.width = "100%";
     }
-
-    if (reducedMotion.matches || hasSeenIntro) {
-      preloader.remove();
-      body.classList.add("intro-complete");
-      startHeroTypewriter();
-      return;
+    // Non-blocking: release the page immediately on DOM ready with a <=250ms
+    // CSS opacity fade, with no artificial counter or waiting timer.
+    body.classList.add("intro-complete");
+    startHeroTypewriter();
+    if (preloader) {
+      preloader.classList.add("is-hidden");
+      preloader.addEventListener("transitionend", () => preloader.remove(), { once: true });
+      window.setTimeout(() => preloader.remove(), 280);
     }
-
-    const counter = preloader.querySelector(".preloader__counter span");
-    const fill = preloader.querySelector(".preloader__progress-fill");
-    const startedAt = performance.now();
-    const duration = 680;
-    let finished = false;
-    let completionTimer = 0;
-
-    const finish = () => {
-      if (finished) return;
-      finished = true;
-      window.clearTimeout(completionTimer);
-      cancelAnimationFrame(introFrame);
-      counter.textContent = "100";
-      fill.style.width = "100%";
-      try {
-        window.sessionStorage.setItem("jongo-intro-seen", "1");
-      } catch (error) {
-        console.warn("Session storage is unavailable; the intro may appear again.", error);
-      }
-      body.classList.add("intro-complete");
-      startHeroTypewriter();
-      window.setTimeout(() => {
-        preloader.classList.add("is-hidden");
-        preloader.remove();
-      }, 520);
-    };
-
-    const tick = (now) => {
-      if (finished) return;
-      const progress = clamp((now - startedAt) / duration);
-      const percent = Math.floor(progress * 100);
-      counter.textContent = String(percent).padStart(3, "0");
-      fill.style.width = `${percent}%`;
-      if (progress < 1) {
-        introFrame = requestAnimationFrame(tick);
-        return;
-      }
-      finish();
-    };
-
-    introFrame = requestAnimationFrame(tick);
-    completionTimer = window.setTimeout(finish, duration);
   }
 
   function parseColor(color) {
@@ -260,19 +219,34 @@
     });
   }
 
+  const lastServiceActive = [];
+  const lastServicePassed = [];
   function applyServiceState(activeIdx, p) {
     serviceRows.forEach((row, i) => {
       const isActive = i === activeIdx;
-      row.classList.toggle("is-active", isActive);
+      if (lastServiceActive[i] !== isActive) {
+        lastServiceActive[i] = isActive;
+        row.classList.toggle("is-active", isActive);
+      }
       // Reversible: passed state follows the current thread point down and back up.
-      row.classList.toggle("is-passed", i <= activeIdx);
+      const passed = i <= activeIdx;
+      if (lastServicePassed[i] !== passed) {
+        lastServicePassed[i] = passed;
+        row.classList.toggle("is-passed", passed);
+      }
       const trigger = row.querySelector(".row-trigger");
-      if (!trigger) return;
-      if (isActive) trigger.setAttribute("aria-current", "true");
-      else trigger.removeAttribute("aria-current");
+      if (trigger && isActive !== (trigger.getAttribute("aria-current") === "true")) {
+        if (isActive) trigger.setAttribute("aria-current", "true");
+        else trigger.removeAttribute("aria-current");
+      }
     });
-    if (servicesRailFill) servicesRailFill.style.transform = `scaleY(${clamp(p).toFixed(4)})`;
+    const railScale = `scaleY(${clamp(p).toFixed(4)})`;
+    if (servicesRailFill && lastServicesRail !== railScale) {
+      lastServicesRail = railScale;
+      servicesRailFill.style.transform = railScale;
+    }
   }
+  let lastServicesRail = "";
 
   // Pure scroll-position mapping, matching the reference animation exactly.
   function updateServicesRows() {
@@ -286,14 +260,23 @@
     applyServiceState(activeIdx, p);
   }
 
+  const lastWhyActive = [];
+  let lastWhyRail = "";
   function applyWhyState(activeIdx, p) {
     whyItems.forEach((item, i) => {
       const isActive = i === activeIdx;
-      item.classList.toggle("is-active", isActive);
-      if (isActive) item.setAttribute("aria-current", "true");
-      else item.removeAttribute("aria-current");
+      if (lastWhyActive[i] !== isActive) {
+        lastWhyActive[i] = isActive;
+        item.classList.toggle("is-active", isActive);
+        if (isActive) item.setAttribute("aria-current", "true");
+        else item.removeAttribute("aria-current");
+      }
     });
-    if (whyRailFill) whyRailFill.style.transform = `scaleY(${clamp(p).toFixed(4)})`;
+    const railScale = `scaleY(${clamp(p).toFixed(4)})`;
+    if (whyRailFill && lastWhyRail !== railScale) {
+      lastWhyRail = railScale;
+      whyRailFill.style.transform = railScale;
+    }
   }
 
   function updateWhySpotlight() {
@@ -330,6 +313,8 @@
   }
 
   const cardTransforms = [];
+  const cardRevealed = [];
+  const nodeReached = [];
   function updateHowWeWork() {
     if (!howStage || !howCards.length) return;
     const vh = window.innerHeight;
@@ -346,8 +331,16 @@
         cardTransforms[i] = transform;
       }
       // Background and content opacity are CSS class transitions, not per-frame paints.
-      card.classList.toggle("is-revealed", localP >= .5);
-      howNodes[i]?.classList.toggle("is-reached", p >= hit);
+      const revealed = localP >= .5;
+      if (cardRevealed[i] !== revealed) {
+        cardRevealed[i] = revealed;
+        card.classList.toggle("is-revealed", revealed);
+      }
+      const reached = p >= hit;
+      if (nodeReached[i] !== reached) {
+        nodeReached[i] = reached;
+        howNodes[i]?.classList.toggle("is-reached", reached);
+      }
     });
   }
 
@@ -371,10 +364,16 @@
     });
   });
 
+  const lastInkTransforms = [];
   function updateFooterWordmark() {
     if (!wmStage || !wmInks.length) return;
     if (reducedMotion.matches) {
-      wmInks.forEach((el) => (el.style.transform = "none"));
+      wmInks.forEach((el, i) => {
+        if (lastInkTransforms[i] !== "none") {
+          el.style.transform = "none";
+          lastInkTransforms[i] = "none";
+        }
+      });
       return;
     }
     const start = docTops.wm - window.innerHeight;
@@ -383,21 +382,29 @@
     wmInks.forEach((el, i) => {
       const start = wmInks.length > 1 ? (i / (wmInks.length - 1)) * spread : 0;
       const localP = 1 - Math.pow(1 - clamp((p - start) / (1 - spread)), 3);
-      el.style.transform = localP >= 0.999 ? "none" : `translateY(${lerp(105, 0, localP).toFixed(2)}%)`;
+      const transform = localP >= 0.999 ? "none" : `translateY(${lerp(105, 0, localP).toFixed(2)}%)`;
+      if (lastInkTransforms[i] !== transform) {
+        lastInkTransforms[i] = transform;
+        el.style.transform = transform;
+      }
     });
   }
 
   function updateScrollState() {
     scrollFrame = 0;
-    if (metricsDirty) {
-      metricsDirty = false;
-      refreshMetrics();
-    }
     const scrollY = window.scrollY;
     const pageProgress = clamp(scrollY / cachedMaxScroll);
     if (Math.abs(pageProgress - lastProgress) >= 0.0005) {
       lastProgress = pageProgress;
-      root.style.setProperty("--scroll-progress", pageProgress.toFixed(4));
+      // Update only the single top progress element instead of invalidating
+      // --scroll-progress on <html> across every node in the document.
+      if (progressBar) {
+        const scale = `scaleX(${pageProgress.toFixed(4)})`;
+        if (lastProgressTransform !== scale) {
+          progressBar.style.transform = scale;
+          lastProgressTransform = scale;
+        }
+      }
       if (scrollCircle) {
         const offset = (125.66 * (1 - pageProgress)).toFixed(2);
         if (lastCircleOffset !== offset) {
@@ -418,8 +425,16 @@
     }
 
     const heroProgress = reducedMotion.matches ? 0 : clamp(scrollY / Math.max(1, window.innerHeight * 0.9));
-    heroCopy?.style.setProperty("--hero-scale", String(1 - heroProgress * 0.045));
-    heroShowcase?.style.setProperty("--hero-shift", `${heroProgress * 14}px`);
+    const scale = `scale(${(1 - heroProgress * 0.045).toFixed(4)})`;
+    if (heroCopy && lastHeroScale !== scale) {
+      lastHeroScale = scale;
+      heroCopy.style.transform = scale;
+    }
+    const shift = `translate3d(0, ${(heroProgress * 14).toFixed(2)}px, 0)`;
+    if (heroShowcase && lastHeroShift !== shift) {
+      lastHeroShift = shift;
+      heroShowcase.style.transform = shift;
+    }
     updateWordSweep(scrollY);
 
     updateServicesRows();
@@ -520,7 +535,13 @@
 
   refreshTokens();
   refreshMetrics();
-  if (jongoFrame) jongoFrame.add(() => { updateScrollState(); return false; });
+  if (jongoFrame) {
+    jongoFrame.add(() => {
+      if (metricsDirty) { metricsDirty = false; refreshMetrics(); }
+      return false;
+    }, 'read');
+    jongoFrame.add(() => { updateScrollState(); return false; });
+  }
   rebuildHowPath();
   window.addEventListener("scroll", requestScrollUpdate, { passive: true });
   window.addEventListener("resize", handleResize, { passive: true });
@@ -542,6 +563,5 @@
     rebuildHowPath();
     markMetricsDirty();
   });
-  if (reducedMotion.matches) cancelAnimationFrame(introFrame);
   requestScrollUpdate();
 })();

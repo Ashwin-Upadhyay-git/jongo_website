@@ -1,13 +1,10 @@
 /*
- * Delivery cards: hover shows a small inline hint just below the card's
- * "View method" button; clicking opens the full engineering method sheet.
+ * Delivery cards: clicking a card opens the full engineering method sheet.
  */
 (function () {
   const methods = window.JONGO_DELIVERY_METHODS;
   if (!methods) return;
   let dialog = document.getElementById('methodDialog');
-  let hoverTip = document.getElementById('deliveryHover');
-  let openTimer = null;
   let closeTimer = null;
   let lastTrigger = null;
 
@@ -21,14 +18,7 @@
     dialog.hidden = true;
     document.body.appendChild(dialog);
   }
-  if (!hoverTip) {
-    hoverTip = document.createElement('div');
-    hoverTip.className = 'delivery-hover';
-    hoverTip.id = 'deliveryHover';
-    hoverTip.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(hoverTip);
-  }
-
+  const brandSrc = document.querySelector('.brand__wordmark')?.getAttribute('src') || 'assets/jongo-wordmark-opt.webp';
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
   function getEntry(card) {
@@ -38,31 +28,17 @@
     return cap && step ? { cap, step } : null;
   }
 
-  function showHover(card) {
-    const entry = getEntry(card);
-    if (!entry) return;
-    const hint = card.querySelector('.agent-expand-hint') || card;
-    const r = hint.getBoundingClientRect();
-    hoverTip.textContent = `Open ${entry.step.techniques.length} ${entry.cap.label} engineering practices`;
-    hoverTip.style.left = `${(r.left + r.width / 2).toFixed(1)}px`;
-    hoverTip.style.top = `${(r.bottom + 10).toFixed(1)}px`;
-    hoverTip.classList.add('is-visible');
-  }
-  function hideHover() {
-    hoverTip.classList.remove('is-visible');
-  }
-
   function showDialog(card) {
     const entry = getEntry(card);
     if (!entry) return;
     const { cap, step } = entry;
     clearTimeout(closeTimer);
-    hideHover();
     lastTrigger = card;
     card.setAttribute('aria-expanded', 'true');
     dialog.innerHTML = `
       <div class="method-sheet">
         <button class="method-sheet__close" type="button" aria-label="Close method sheet">×</button>
+        <img class="dialog-brand" src="${esc(brandSrc)}" alt="JONGO" width="920" height="316" decoding="async">
         <div class="method-sheet__kicker">${esc(cap.num || '')} ${esc(cap.label)} · ${esc(step.title)}</div>
         <h2 class="method-sheet__title" id="methodSheetTitle">${esc(step.title)}: ${esc(cap.label)} method</h2>
         <p class="method-sheet__lead">${esc(step.lead)}</p>
@@ -97,13 +73,6 @@
     if (!scope || scope.dataset.methodWired === '1') return;
     scope.dataset.methodWired = '1';
     scope.querySelectorAll('.delivery-card[data-delivery]').forEach((card) => {
-      card.addEventListener('pointerenter', () => {
-        clearTimeout(openTimer);
-        openTimer = setTimeout(() => showHover(card), 120);
-      });
-      card.addEventListener('pointerleave', () => { clearTimeout(openTimer); hideHover(); });
-      card.addEventListener('focusin', () => showHover(card));
-      card.addEventListener('focusout', hideHover);
       card.addEventListener('click', () => showDialog(card));
       card.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' || event.key === ' ') {
@@ -127,8 +96,6 @@
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
   });
-  window.addEventListener('scroll', hideHover, { passive: true });
-
   window.JongoDeliveryDialog = { wire };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => wire(document));
   else wire(document);

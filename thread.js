@@ -55,6 +55,12 @@
   let seenOrbit;
   const marks = {};
   let samples = null; // cached path points so scroll frames never query SVG geometry
+  let cachedScrollHeight = 0;
+  let cachedMainTop = 0;
+  function cacheDocumentMetrics() {
+    cachedScrollHeight = document.documentElement.scrollHeight;
+    cachedMainTop = main.getBoundingClientRect().top + window.scrollY;
+  }
   let renderDirty = false;
   let buildDirty = false;
 
@@ -267,17 +273,18 @@
     [split, total - split].forEach((length, index) => {
       lines[index].style.strokeDasharray = `${length} ${length}`;
     });
+    cacheDocumentMetrics();
+    cacheRowMetrics();
     render();
   }
 
   function drawnLength() {
     if (reducedMotion.matches) return total;
     const viewport = window.innerHeight;
-    const maxScroll = document.documentElement.scrollHeight - viewport;
+    const maxScroll = cachedScrollHeight - viewport;
     // Over the last screen of scrolling, the tip catches up so the line can always finish.
     const nearEnd = Math.min(1, Math.max(0, (window.scrollY - (maxScroll - viewport)) / viewport));
-    const mainTop = main.getBoundingClientRect().top + window.scrollY;
-    const base = window.scrollY - mainTop + viewport * TIP_AT;
+    const base = window.scrollY - cachedMainTop + viewport * TIP_AT;
     const tip = base + Math.max(0, keys[keys.length - 1].at - base) * nearEnd;
 
     if (tip <= keys[0].at) return 0;
@@ -289,17 +296,26 @@
   }
 
   // A service row lights only when the line actually gets to it.
+  // Row/node metrics are cached in build() so scroll frames do zero layout reads.
   const rows = [...document.querySelectorAll("#servicesWrap .tech-row")];
-  function lightRows(drawn, tipY) {
-    rows.forEach((row) => {
+  let rowMetrics = [];
+  function cacheRowMetrics() {
+    rowMetrics = rows.map((row) => {
       const node = row.querySelector(".row-node");
-      if (!node) return;
-      const top = box(row).y;
-      const onRail = drawn >= marks.railStart;
-      const past = drawn > marks.railEnd;
+      return { top: box(row).y, nodeTop: node ? node.offsetTop : 0 };
+    });
+  }
+  function lightRows(drawn, tipY) {
+    const onRail = drawn >= marks.railStart;
+    const past = drawn > marks.railEnd;
+    rows.forEach((row, i) => {
+      const m = rowMetrics[i];
+      if (!m) return;
       // The branch leaves the rail 40px above the row; the dot sits 40px below its top.
-      row.classList.toggle("thread-at-row", past || (onRail && tipY >= top - 40));
-      row.classList.toggle("is-reached", past || (onRail && tipY >= top + node.offsetTop - 1));
+      const atRow = past || (onRail && tipY >= m.top - 40);
+      const reached = past || (onRail && tipY >= m.top + m.nodeTop - 1);
+      if (row._atRow !== atRow) { row._atRow = atRow; row.classList.toggle("thread-at-row", atRow); }
+      if (row._reached !== reached) { row._reached = reached; row.classList.toggle("is-reached", reached); }
     });
   }
 
@@ -311,14 +327,15 @@
     // The line waits at the orbit until the orbit's own dot has finished its journey.
     const orbit = reducedMotion.matches ? 1 : (window.JongoOrbitProgress ?? 1);
     seenOrbit = window.JongoOrbitProgress;
-    let drawn = drawnLength();
-    if (orbit < 0.999) drawn = Math.min(drawn, split);
+    // Reduced motion shows the completed line and point without scroll tracking.
+    let drawn = reducedMotion.matches ? total : drawnLength();
+    if (!reducedMotion.matches && orbit < 0.999) drawn = Math.min(drawn, split);
     const leftOrbit = drawn > split + 1;
     if (lastLeftOrbit !== leftOrbit) {
       lastLeftOrbit = leftOrbit;
       main.classList.toggle("thread-left-orbit", leftOrbit);
     }
-    const moved = Math.abs(drawn - lastDrawn) >= 0.05;
+    const moved = Math.abs(drawn - lastDrawn) >= 0.4;
     if (moved) {
       lastDrawn = drawn;
       [[0, split], [split, total]].forEach(([from, to], index) => {
@@ -383,9 +400,13 @@
 
   build();
   if (frame) {
+    // Geometry reads happen in the read phase; SVG attribute writes in the write phase.
     frame.add(() => {
       if (buildDirty) { buildDirty = false; build(); renderDirty = false; }
       if (window.JongoOrbitProgress !== seenOrbit) renderDirty = true;
+      return false;
+    }, 'read');
+    frame.add(() => {
       if (renderDirty) { renderDirty = false; render(); }
       return false;
     });
@@ -395,8 +416,10 @@
     build();
     render();
   });
-  window.addEventListener("scroll", requestRender, { passive: true });
-  reducedMotion.addEventListener?.("change", requestRender);
+  window.addEventListener("scroll", () => {
+    if (!reducedMotion.matches) requestRender();
+  }, { passive: true });
+  reducedMotion.addEventListener?.("change", () => { requestRender(); });
   const observer = new ResizeObserver(scheduleBuild);
   // Observe the orbit stage too: font/layout shifts move its top even when main's
   // total height stays fixed, which otherwise leaves a stale handoff point.
