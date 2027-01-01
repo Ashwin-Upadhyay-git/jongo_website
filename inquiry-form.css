@@ -295,7 +295,6 @@
   font-size: 17px;
   cursor: pointer;
 }
-.field-helper { margin: 2px 0 0; color: #8f9db0; font-size: 11px; line-height: 1.45; }
 .footer-gmail, .footer-whatsapp { opacity: .72; font-size: 13px; }
 .footer-gmail:hover, .footer-whatsapp:hover { opacity: 1; }
 .contact-band__actions .contact-band__email[href*="mail.google.com"] { opacity: .72; font-size: 10px; }

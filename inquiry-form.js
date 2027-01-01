@@ -126,7 +126,6 @@ Virgin Islands (U.S.)|+1; Wallis & Futuna|+681; Yemen|+967; Zambia|+260; Zimbabw
   const toast = document.getElementById('statusToast');
   const modeBadge = document.getElementById('modeBadge');
   const emailReqStar = document.getElementById('emailReqStar');
-  const emailHelper = document.getElementById('emailHelper');
   const quickWhatsAppLink = document.getElementById('quickWhatsAppLink');
   const openMailClient = document.getElementById('openMailClient');
   const copyEmailBtn = document.getElementById('copyEmailBtn');
@@ -483,7 +482,6 @@ Virgin Islands (U.S.)|+1; Wallis & Futuna|+681; Yemen|+967; Zambia|+260; Zimbabw
     tabEmail.textContent = isWa ? 'Preview Message' : 'Preview Email';
     if (emailReqStar) emailReqStar.hidden = isWa;
     document.getElementById('workEmail').required = !isWa;
-    if (emailHelper) emailHelper.style.display = isWa ? 'none' : '';
     if (quickWhatsAppLink) quickWhatsAppLink.hidden = !isWa;
     if (copyEmailBtn) copyEmailBtn.textContent = isWa ? 'Copy WhatsApp Text' : 'Copy Email Text';
     if (openMailClient) openMailClient.textContent = isWa ? 'Open WhatsApp Chat ↗' : 'Open in Mail App ↗';

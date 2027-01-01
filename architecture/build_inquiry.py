@@ -59,8 +59,7 @@ FORM_HTML = '''        <div class="contact-band__channels">
 
                 <div class="field field--full">
                   <label for="workEmail">Email Address <span class="req" id="emailReqStar">*</span></label>
-                  <input id="workEmail" type="email" placeholder="you@company.com" required autocomplete="email" aria-describedby="emailHelper" />
-                  <p class="field-helper" id="emailHelper">We’ll reply to this address; your mail app sends from your own account to connect@jongo.co.</p>
+                  <input id="workEmail" type="email" placeholder="you@company.com" required autocomplete="email" />
                 </div>
 
                 <div class="field field--full">
