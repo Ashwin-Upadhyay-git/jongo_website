@@ -95,6 +95,7 @@
   box-shadow: 0 0 0 3px rgb(0 204 254 / 14%);
 }
 .inquiry-card .field select option { background: #141b27; color: #f1f5f9; }
+.inquiry-card .field select#coreService:invalid { color: #7a889b; }
 .inquiry-card .field textarea { min-height: 74px; resize: vertical; line-height: 1.45; }
 .phone-field {
   position: relative;
@@ -226,7 +227,7 @@
 .consent-list { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
 .consent-row { display: flex; align-items: flex-start; gap: 9px; color: #9ba8ba; font-size: 11.8px; line-height: 1.42; cursor: pointer; }
 .consent-row input { width: 16px; height: 16px; flex-shrink: 0; margin: 1px 0 0; accent-color: var(--j-orange); }
-.inquiry-submit { width: 100%; margin-top: 14px; min-height: 50px; }
+.inquiry-submit { width: 100%; margin-top: 10px; min-height: 50px; }
 .email-preview {
   display: none;
   padding: 15px;
@@ -325,7 +326,7 @@ html.inquiry-modal-open { overflow: hidden; }
   inset: 0;
   display: grid;
   place-items: center;
-  padding: 20px;
+  padding: 8px;
   background: color-mix(in srgb, var(--page) 68%, transparent);
   backdrop-filter: blur(6px);
   opacity: 0;
@@ -338,7 +339,7 @@ html.inquiry-modal-open { overflow: hidden; }
 .inquiry-dialog__sheet {
   position: relative;
   width: min(100%, 620px);
-  max-height: min(90vh, 880px);
+  max-height: calc(100dvh - 16px);
   overflow-y: auto;
   padding: 24px 26px 26px;
   border: 1px solid var(--line-strong);
@@ -379,7 +380,7 @@ html.inquiry-modal-open { overflow: hidden; }
   display: block;
   width: 112px;
   height: auto;
-  margin: 0 0 20px;
+  margin: 0 0 14px;
 }
 .inquiry-dialog__kicker {
   padding-right: 42px;
@@ -390,7 +391,7 @@ html.inquiry-modal-open { overflow: hidden; }
   text-transform: uppercase;
   color: var(--j-orange);
 }
-.inquiry-dialog__mount .inquiry-collapse { margin-top: 18px; }
+.inquiry-dialog__mount .inquiry-collapse { margin-top: 10px; }
 .inquiry-dialog__mount .hide-form-btn { display: none; }
 @media (max-width: 600px) {
   .inquiry-dialog { padding: 10px; }

@@ -260,7 +260,6 @@ Virgin Islands (U.S.)|+1; Wallis & Futuna|+681; Yemen|+967; Zambia|+260; Zimbabw
     const phone = phoneRaw
       ? (phoneRaw.startsWith('+') ? phoneRaw : `${dial ? dial + ' ' : ''}${phoneRaw}`)
       : 'Not provided';
-    const website = document.getElementById('websiteUrl').value.trim() || 'Not provided';
     const source = document.getElementById('hearAbout').value.trim() || 'Not specified';
     const notes = document.getElementById('projectNotes').value.trim() || 'Would love to discuss scope and next steps.';
     const updates = document.getElementById('consentUpdates').checked ? 'Yes' : 'No';
@@ -274,7 +273,7 @@ Virgin Islands (U.S.)|+1; Wallis & Futuna|+681; Yemen|+967; Zambia|+260; Zimbabw
 
     const scopeLines = [`Core capability: ${cap}`, sub ? `Discipline: ${sub}` : null, subSub ? `Specific focus: ${subSub}` : null].filter(Boolean).join('\n');
     const subject = `Project Inquiry: ${[cap, sub, subSub].filter(Boolean).join(' › ')} — ${fullName}`;
-    const body = `Hi JONGO team,\n\nI'd like to discuss a project.\n\nName: ${fullName}\nEmail: ${email}\nPhone: ${phone}\nWebsite: ${website}\n${scopeLines}\nHow I found JONGO: ${source}\nCapability updates opt-in: ${updates}\n\nProject summary:\n${notes}\n\nLooking forward to talking soon,\n${fullName}`;
+    const body = `Hi JONGO team,\n\nI'd like to discuss a project.\n\nName: ${fullName}\nEmail: ${email}\nPhone: ${phone}\n${scopeLines}\nHow I found JONGO: ${source}\nCapability updates opt-in: ${updates}\n\nProject summary:\n${notes}\n\nLooking forward to talking soon,\n${fullName}`;
     return { email, subject, body, mailto: `mailto:connect@jongo.co?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` };
   }
 

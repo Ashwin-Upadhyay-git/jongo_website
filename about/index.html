@@ -213,14 +213,9 @@
                 </div>
 
                 <div class="field field--full">
-                  <label for="websiteUrl">Website / Project Link</label>
-                  <input id="websiteUrl" type="text" placeholder="yourcompany.com" />
-                </div>
-
-                <div class="field field--full">
                   <label for="coreService">What core capability do you need? <span class="lvl-badge">Recommended</span></label>
-                  <select id="coreService">
-                    <option value="">Pick one for now, you can add more later</option>
+                  <select id="coreService" required>
+                    <option value="" disabled selected>Select capabilities</option>
                     <option value="Web Development">Web Development</option>
                     <option value="Mobile Applications">Mobile Applications</option>
                     <option value="AI Automation">AI Automation</option>
