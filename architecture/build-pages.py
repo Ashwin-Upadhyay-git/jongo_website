@@ -66,7 +66,7 @@ CTA = '''    <section class="cta-band">
         <p class="pages-eyebrow"><span class="pages-eyebrow-dot"></span>05 — Start a project</p>
         <h2 class="cta-title">Let&apos;s <span class="grad-text">connect.</span></h2>
         <p class="cta-line">Tell us what you want to build, and we&apos;ll help you choose the cleanest way to ship it.</p>
-        <a href="mailto:connect@jongo.co" class="button button--gradient">Start your project <span aria-hidden="true">↗</span></a>
+        <a href="#contact" class="button button--gradient">Start your project <span aria-hidden="true">↗</span></a>
       </div>
     </section>'''
 

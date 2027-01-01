@@ -89,11 +89,12 @@
     }
   });
 
-  // General contact CTAs ("Let's talk", "Start your project", footer contact
-  // links) open the dialog instead of scrolling to the bottom. Capability-
-  // specific [data-inquiry-cap] links keep their existing prefill behavior.
+  // General contact CTAs ("Let's talk", "Start your project", "Book a quick
+  // intro", "Discuss your scope", "Kick off step 01", "Start a conversation")
+  // open the dialog instead of scrolling to the bottom or launching bare mailto.
+  // Capability-specific [data-inquiry-cap] triggers are routed by inquiry-form.js.
   document.addEventListener('click', (event) => {
-    const trigger = event.target.closest('a[href="#contact"], [data-open-inquiry]');
+    const trigger = event.target.closest('a[href="#contact"], [data-open-inquiry], a[href="mailto:connect@jongo.co"].button--gradient');
     if (!trigger || trigger.hasAttribute('data-inquiry-cap')) return;
     // Capture phase intercepts before global smooth-anchor handlers scroll the page.
     event.preventDefault();

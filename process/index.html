@@ -65,7 +65,7 @@
           <h1 class="hero-title">A clear path from first idea to <span class="grad-text">confident launch.</span></h1>
           <p class="hero-sub">No black boxes or surprise pivots—just structured, transparent progress you can see at every milestone.</p>
           <div class="hero-cta-row">
-            <a href="mailto:connect@jongo.co" class="button button--gradient">Kick off step 01 <span>&#8599;</span></a>
+            <a href="#contact" class="button button--gradient">Kick off step 01 <span>&#8599;</span></a>
             <a type="button" class="link-subtle" href="/services">Review services</a>
           </div>
         </div>
@@ -208,6 +208,22 @@
                 </div>
 
                 <div class="field field--full">
+                  <label for="phoneNumber">Phone Number</label>
+                  <div class="phone-field" id="phoneField">
+                    <div class="phone-code-wrap">
+                      <span class="phone-code-plus" aria-hidden="true">+</span>
+                      <input id="phoneCodeInput" type="text" value="91" inputmode="numeric" autocomplete="tel-country-code" aria-label="Country code" />
+                      <button class="phone-code-btn" id="phoneCodeBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose country from list">▾</button>
+                    </div>
+                    <input id="phoneNumber" type="tel" placeholder="Enter your phone number" autocomplete="tel-national" />
+                    <div class="phone-menu" id="phoneMenu" hidden>
+                      <input class="phone-search" id="phoneSearch" type="text" placeholder="Search country or code" aria-label="Search country" autocomplete="off" />
+                      <div class="phone-list" id="phoneList" role="listbox" aria-label="Countries"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field field--full">
                   <label for="websiteUrl">Website / Project Link</label>
                   <input id="websiteUrl" type="text" placeholder="yourcompany.com" />
                 </div>
@@ -220,10 +236,22 @@
                     <option value="Mobile Applications">Mobile Applications</option>
                     <option value="AI Automation">AI Automation</option>
                     <option value="AI Agents">AI Agents</option>
+                    <option value="Custom / Other">Custom / Other</option>
                   </select>
                 </div>
 
                 <div class="cascade-group">
+                  <div class="cascade-slot" id="slotCoreCustom" aria-hidden="true">
+                    <div class="cascade-inner">
+                      <div class="cascade-box cascade-box--custom">
+                        <div class="field">
+                          <label for="coreCustom">Tell us what you need</label>
+                          <input id="coreCustom" type="text" placeholder="e.g., Internal ERP portal, brand system, or something else" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
                   <div class="cascade-slot" id="slotSubfield" aria-hidden="true">
                     <div class="cascade-inner">
                       <div class="cascade-box">
@@ -278,8 +306,8 @@
                 </div>
 
                 <div class="field field--full">
-                  <label for="projectNotes">Short project summary</label>
-                  <textarea id="projectNotes" placeholder="Tell us what you want to build or automate in a sentence or two."></textarea>
+                  <label for="projectNotes">Message / Project Summary</label>
+                  <textarea id="projectNotes" placeholder="Tell us what you want to build or automate."></textarea>
                 </div>
 
                 <div class="consent-list">
@@ -291,10 +319,6 @@
                     <input id="consentUpdates" type="checkbox" />
                     <span>Optional: keep me posted on relevant JONGO notes and capability updates.</span>
                   </label>
-                </div>
-
-                <div class="form-legal">
-                  By sending this inquiry, you agree to our <a href="/privacy">Privacy Policy</a> | <a href="/terms">Terms and Conditions</a>.
                 </div>
               </form>
 
@@ -312,13 +336,13 @@
               </div>
 
               <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
+              <button class="button button--gradient inquiry-submit" id="startProjectBtn" type="button">
+              <span id="startBtnLabel">Send Project Brief</span> <span aria-hidden="true">↗</span>
+            </button>
             </div>
           </div>
         </div>
         <div class="contact-band__actions">
-            <button class="button button--gradient" id="startProjectBtn" type="button">
-              <span id="startBtnLabel">Send Project Brief</span> <span aria-hidden="true">↗</span>
-            </button>
             <a class="contact-band__email" href="mailto:connect@jongo.co">connect@jongo.co</a>
             <a class="contact-band__email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=connect@jongo.co" target="_blank" rel="noopener noreferrer">Prefer Gmail? &#8599;</a>
             <button class="hide-form-btn is-visible" id="hideFormBtn" type="button">Hide form</button>

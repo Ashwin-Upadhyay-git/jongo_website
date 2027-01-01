@@ -42,6 +42,22 @@ FORM_HTML = '''        <div class="inquiry-collapse is-open" id="inquiryCollapse
                 </div>
 
                 <div class="field field--full">
+                  <label for="phoneNumber">Phone Number</label>
+                  <div class="phone-field" id="phoneField">
+                    <div class="phone-code-wrap">
+                      <span class="phone-code-plus" aria-hidden="true">+</span>
+                      <input id="phoneCodeInput" type="text" value="91" inputmode="numeric" autocomplete="tel-country-code" aria-label="Country code" />
+                      <button class="phone-code-btn" id="phoneCodeBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose country from list">▾</button>
+                    </div>
+                    <input id="phoneNumber" type="tel" placeholder="Enter your phone number" autocomplete="tel-national" />
+                    <div class="phone-menu" id="phoneMenu" hidden>
+                      <input class="phone-search" id="phoneSearch" type="text" placeholder="Search country or code" aria-label="Search country" autocomplete="off" />
+                      <div class="phone-list" id="phoneList" role="listbox" aria-label="Countries"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field field--full">
                   <label for="websiteUrl">Website / Project Link</label>
                   <input id="websiteUrl" type="text" placeholder="yourcompany.com" />
                 </div>
@@ -54,10 +70,22 @@ FORM_HTML = '''        <div class="inquiry-collapse is-open" id="inquiryCollapse
                     <option value="Mobile Applications">Mobile Applications</option>
                     <option value="AI Automation">AI Automation</option>
                     <option value="AI Agents">AI Agents</option>
+                    <option value="Custom / Other">Custom / Other</option>
                   </select>
                 </div>
 
                 <div class="cascade-group">
+                  <div class="cascade-slot" id="slotCoreCustom" aria-hidden="true">
+                    <div class="cascade-inner">
+                      <div class="cascade-box cascade-box--custom">
+                        <div class="field">
+                          <label for="coreCustom">Tell us what you need</label>
+                          <input id="coreCustom" type="text" placeholder="e.g., Internal ERP portal, brand system, or something else" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
                   <div class="cascade-slot" id="slotSubfield" aria-hidden="true">
                     <div class="cascade-inner">
                       <div class="cascade-box">
@@ -112,8 +140,8 @@ FORM_HTML = '''        <div class="inquiry-collapse is-open" id="inquiryCollapse
                 </div>
 
                 <div class="field field--full">
-                  <label for="projectNotes">Short project summary</label>
-                  <textarea id="projectNotes" placeholder="Tell us what you want to build or automate in a sentence or two."></textarea>
+                  <label for="projectNotes">Message / Project Summary</label>
+                  <textarea id="projectNotes" placeholder="Tell us what you want to build or automate."></textarea>
                 </div>
 
                 <div class="consent-list">
@@ -127,9 +155,6 @@ FORM_HTML = '''        <div class="inquiry-collapse is-open" id="inquiryCollapse
                   </label>
                 </div>
 
-                <div class="form-legal">
-                  By sending this inquiry, you agree to our <a href="/privacy">Privacy Policy</a> | <a href="/terms">Terms and Conditions</a>.
-                </div>
               </form>
 
               <div class="email-preview" id="emailPreview" role="tabpanel" aria-labelledby="tabEmail">
@@ -146,6 +171,9 @@ FORM_HTML = '''        <div class="inquiry-collapse is-open" id="inquiryCollapse
               </div>
 
               <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
+              <button class="button button--gradient inquiry-submit" id="startProjectBtn" type="button">
+                <span id="startBtnLabel">Send Project Brief</span> <span aria-hidden="true">↗</span>
+              </button>
             </div>
           </div>
         </div>'''
@@ -157,9 +185,6 @@ def upgrade(contact_html):
     contact_html = contact_html.replace(
         '        <div class="contact-band__actions">',
         FORM_HTML + '\n        <div class="contact-band__actions">', 1)
-    contact_html = contact_html.replace(
-        '<a class="button button--gradient" href="mailto:connect@jongo.co?subject=Let%27s%20build%20something">\n              Start your project <span aria-hidden="true">↗</span>\n            </a>',
-        '<button class="button button--gradient" id="startProjectBtn" type="button">\n              <span id="startBtnLabel">Send Project Brief</span> <span aria-hidden="true">↗</span>\n            </button>', 1)
     contact_html = contact_html.replace(
         '<a class="contact-band__email" href="mailto:connect@jongo.co">connect@jongo.co</a>',
         '<a class="contact-band__email" href="mailto:connect@jongo.co">connect@jongo.co</a>\n            <button class="hide-form-btn is-visible" id="hideFormBtn" type="button">Hide form</button>', 1)
