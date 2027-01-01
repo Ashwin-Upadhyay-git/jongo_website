@@ -273,7 +273,6 @@ Virgin Islands (U.S.)|+1; Wallis & Futuna|+681; Yemen|+967; Zambia|+260; Zimbabw
     const phone = phoneRaw
       ? (phoneRaw.startsWith('+') ? phoneRaw : `${dial ? dial + ' ' : ''}${phoneRaw}`)
       : '';
-    const source = document.getElementById('hearAbout').value.trim() || 'Not specified';
     const notes = projectNotes.value.trim() || 'Would love to discuss scope and next steps.';
     const updates = document.getElementById('consentUpdates').checked ? 'Yes' : 'No';
     const followup = document.getElementById('consentFollowup').checked ? 'Yes' : 'No';
@@ -285,7 +284,7 @@ Virgin Islands (U.S.)|+1; Wallis & Futuna|+681; Yemen|+967; Zambia|+260; Zimbabw
     let subSub = subSubSel.value;
     if (subSub === CUSTOM_OPT) subSub = subSubCustom.value.trim() ? `Custom: ${subSubCustom.value.trim()}` : 'Custom / Other';
 
-    return { fullName, emailRaw, phone, source, notes, updates, followup, cap, sub, subSub };
+    return { fullName, emailRaw, phone, notes, updates, followup, cap, sub, subSub };
   }
 
   function buildEmailData() {
@@ -294,7 +293,7 @@ Virgin Islands (U.S.)|+1; Wallis & Futuna|+681; Yemen|+967; Zambia|+260; Zimbabw
     const phone = v.phone || 'Not provided';
     const scopeLines = [`Core capability: ${v.cap}`, v.sub ? `Discipline: ${v.sub}` : null, v.subSub ? `Specific focus: ${v.subSub}` : null].filter(Boolean).join('\n');
     const subject = `Project Inquiry: ${[v.cap, v.sub, v.subSub].filter(Boolean).join(' › ')} — ${v.fullName}`;
-    const body = `Hi JONGO team,\n\nI'd like to discuss a project.\n\nName: ${v.fullName}\nEmail: ${email}\nPhone: ${phone}\n${scopeLines}\nHow I found JONGO: ${v.source}\nCapability updates opt-in: ${v.updates}\n\nProject summary:\n${v.notes}\n\nLooking forward to talking soon,\n${v.fullName}`;
+    const body = `Hi JONGO team,\n\nI'd like to discuss a project.\n\nName: ${v.fullName}\nEmail: ${email}\nPhone: ${phone}\n${scopeLines}\nCapability updates opt-in: ${v.updates}\n\nProject summary:\n${v.notes}\n\nLooking forward to talking soon,\n${v.fullName}`;
     return { email, subject, body, mailto: `mailto:connect@jongo.co?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` };
   }
 
@@ -307,7 +306,6 @@ Virgin Islands (U.S.)|+1; Wallis & Futuna|+681; Yemen|+967; Zambia|+260; Zimbabw
       `Core capability: ${v.cap}`,
       v.sub ? `Discipline: ${v.sub}` : null,
       v.subSub ? `Focus area: ${v.subSub}` : null,
-      `How I found JONGO: ${v.source}`,
       `Follow-up opt-in: ${v.followup}`,
       `Capability updates opt-in: ${v.updates}`,
     ].filter(Boolean);
@@ -546,7 +544,7 @@ Virgin Islands (U.S.)|+1; Wallis & Futuna|+681; Yemen|+967; Zambia|+260; Zimbabw
   }
 
   function clearForm() {
-    ['firstName', 'lastName', 'workEmail', 'subFieldCustom', 'subSubCustom', 'hearAbout'].forEach((id) => {
+    ['firstName', 'lastName', 'workEmail', 'subFieldCustom', 'subSubCustom'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.value = '';
     });
