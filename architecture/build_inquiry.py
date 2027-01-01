@@ -44,6 +44,7 @@ FORM_HTML = '''        <div class="contact-band__channels">
 
               <div class="prefill-banner" id="prefillBanner" role="status" hidden>
                 <span id="prefillBannerText"></span>
+                <button class="prefill-clear" id="prefillClearBtn" type="button">Clear form</button>
                 <button class="prefill-dismiss" id="prefillDismiss" type="button" aria-label="Dismiss prefill notice">×</button>
               </div>
 
@@ -160,15 +161,18 @@ FORM_HTML = '''        <div class="contact-band__channels">
                   <textarea id="projectNotes" placeholder="Tell us what you want to build or automate."></textarea>
                 </div>
 
-                <div class="consent-list">
-                  <label class="consent-row">
-                    <input id="consentFollowup" type="checkbox" checked />
-                    <span>Yes, email me a reply and scheduling options regarding this inquiry.</span>
-                  </label>
-                  <label class="consent-row">
-                    <input id="consentUpdates" type="checkbox" />
-                    <span>Optional: keep me posted on relevant JONGO notes and capability updates.</span>
-                  </label>
+                <div class="consent-footer">
+                  <div class="consent-list">
+                    <label class="consent-row">
+                      <input id="consentFollowup" type="checkbox" checked />
+                      <span>Yes, email me a reply and scheduling options regarding this inquiry.</span>
+                    </label>
+                    <label class="consent-row">
+                      <input id="consentUpdates" type="checkbox" />
+                      <span>Optional: keep me posted on relevant JONGO notes and capability updates.</span>
+                    </label>
+                  </div>
+                  <button class="clear-form-btn" id="clearFormBtn" type="button">Clear form</button>
                 </div>
 
               </form>

@@ -545,7 +545,27 @@ Virgin Islands (U.S.)|+1; Wallis & Futuna|+681; Yemen|+967; Zambia|+260; Zimbabw
     refreshPreview();
   }
 
-  window.JongoInquiry = { open: openPrefilled, setMode, resetCascade, setChannel, autoGrowNotes };
+  function clearForm() {
+    ['firstName', 'lastName', 'workEmail', 'subFieldCustom', 'subSubCustom', 'hearAbout'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    if (phoneNumber) phoneNumber.value = '';
+    if (phoneCodeInput) phoneCodeInput.value = '91';
+    if (projectNotes) projectNotes.value = '';
+    document.getElementById('consentFollowup').checked = true;
+    document.getElementById('consentUpdates').checked = false;
+    document.getElementById('workEmail').removeAttribute('aria-invalid');
+    toast.textContent = '';
+    if (banner) banner.hidden = true;
+    resetCascade();
+    autoGrowNotes();
+    document.getElementById('firstName')?.focus({ preventScroll: true });
+  }
+  document.getElementById('clearFormBtn')?.addEventListener('click', clearForm);
+  document.getElementById('prefillClearBtn')?.addEventListener('click', clearForm);
+
+  window.JongoInquiry = { open: openPrefilled, setMode, resetCascade, setChannel, autoGrowNotes, clear: clearForm };
 
   // Delegated routing: any clickable element with data-inquiry-cap opens the
   // shared brief dialog with its capability (and optional discipline/specific)
