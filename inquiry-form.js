@@ -586,6 +586,24 @@ Virgin Islands (U.S.)|+1; Wallis & Futuna|+681; Yemen|+967; Zambia|+260; Zimbabw
     else openPrefilled(prefill);
   }, true);
 
+  // Clicking anywhere else on a capability/preview card body (not the top-right
+  // "Preview →" hint and not a suboption pill) prefills the brief to that
+  // card's stage — capability + discipline, leaving the specific level open.
+  document.addEventListener('click', (event) => {
+    const card = event.target.closest('.card[data-preview], .agent-card');
+    if (!card) return;
+    if (event.target.closest('a, button, .agent-expand-hint')) return;
+    const source = card.querySelector('.tech-tag[data-inquiry-cap], .mini-action[data-inquiry-cap], [data-inquiry-cap]');
+    if (!source) return;
+    event.preventDefault();
+    const prefill = {
+      capability: source.dataset.inquiryCap,
+      discipline: source.dataset.inquirySub,
+    };
+    if (window.JongoInquiryDialog) window.JongoInquiryDialog.open(card, prefill);
+    else openPrefilled(prefill);
+  });
+
   refreshPreview();
   autoGrowNotes();
 })();

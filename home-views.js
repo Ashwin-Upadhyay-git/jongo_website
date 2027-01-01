@@ -150,8 +150,10 @@
         card.classList.remove("is-dwelling");
         if (!card.classList.contains("is-pinned")) setExpanded(false);
       });
+      // Only the top-right "Preview →" hint toggles expand/pin; clicking
+      // anywhere else on the card body prefills the form to this stage.
       card.addEventListener("click", (event) => {
-        if (event.target.closest("a")) return;
+        if (!event.target.closest(".agent-expand-hint")) return;
         clearTimeout(timer);
         timer = null;
         card.classList.remove("is-dwelling");

@@ -54,8 +54,10 @@
           restore();
         }
       });
+      // Only the top-right "Preview →" hint toggles expand/pin; clicking
+      // anywhere else on the card body prefills the form to this discipline.
       card.addEventListener("click", (event) => {
-        if (event.target.closest("a")) return;
+        if (!event.target.closest(".agent-expand-hint")) return;
         clearTimeout(dwellTimers.get(card));
         card.classList.remove("is-dwelling");
         const pinned = !(card.classList.contains("is-expanded") && card.classList.contains("is-pinned"));
