@@ -1,6 +1,9 @@
 /* E2M-inspired cascading Project Inquiry Brief inside JONGO's #contact band. */
 (function () {
   const CUSTOM_OPT = 'Custom / Other';
+  const JONGO_PHONE_DISPLAY = '+91 70411 15402';
+  const JONGO_WHATSAPP_DIGITS = '917041115402';
+  let currentChannel = 'email';
 
   // Country names and international dial codes for the phone prefix selector.
   const COUNTRY_CODES = (`Afghanistan|+93; Albania|+355; Algeria|+213; American Samoa|+1;
@@ -113,6 +116,7 @@ Virgin Islands (U.S.)|+1; Wallis & Futuna|+681; Yemen|+967; Zambia|+260; Zimbabw
   const collapse = document.getElementById('inquiryCollapse');
   const formEl = document.getElementById('inquiryForm');
   if (!collapse || !formEl) return;
+  const card = collapse.querySelector('.inquiry-card');
   const emailPreview = document.getElementById('emailPreview');
   const tabForm = document.getElementById('tabForm');
   const tabEmail = document.getElementById('tabEmail');
@@ -120,6 +124,16 @@ Virgin Islands (U.S.)|+1; Wallis & Futuna|+681; Yemen|+967; Zambia|+260; Zimbabw
   const startLabel = document.getElementById('startBtnLabel');
   const hideBtn = document.getElementById('hideFormBtn');
   const toast = document.getElementById('statusToast');
+  const modeBadge = document.getElementById('modeBadge');
+  const emailReqStar = document.getElementById('emailReqStar');
+  const emailHelper = document.getElementById('emailHelper');
+  const quickWhatsAppLink = document.getElementById('quickWhatsAppLink');
+  const openMailClient = document.getElementById('openMailClient');
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  const projectNotes = document.getElementById('projectNotes');
+  const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+  const copyPhoneLabel = document.getElementById('copyPhoneLabel');
+  const paneCall = document.getElementById('paneCall');
 
   const phoneCodeInput = document.getElementById('phoneCodeInput');
   const phoneCodeBtn = document.getElementById('phoneCodeBtn');
@@ -252,17 +266,18 @@ Virgin Islands (U.S.)|+1; Wallis & Futuna|+681; Yemen|+967; Zambia|+260; Zimbabw
     toggleSlot(slotSubSub, list.length > 0);
   }
 
-  function buildEmailData() {
+  function getFormValues() {
     const fullName = [document.getElementById('firstName').value.trim(), document.getElementById('lastName').value.trim()].filter(Boolean).join(' ') || 'Prospective Client';
-    const email = document.getElementById('workEmail').value.trim() || 'you@company.com';
+    const emailRaw = document.getElementById('workEmail').value.trim();
     const phoneRaw = phoneNumber?.value.trim() || '';
     const dial = getDialCode();
     const phone = phoneRaw
       ? (phoneRaw.startsWith('+') ? phoneRaw : `${dial ? dial + ' ' : ''}${phoneRaw}`)
-      : 'Not provided';
+      : '';
     const source = document.getElementById('hearAbout').value.trim() || 'Not specified';
-    const notes = document.getElementById('projectNotes').value.trim() || 'Would love to discuss scope and next steps.';
+    const notes = projectNotes.value.trim() || 'Would love to discuss scope and next steps.';
     const updates = document.getElementById('consentUpdates').checked ? 'Yes' : 'No';
+    const followup = document.getElementById('consentFollowup').checked ? 'Yes' : 'No';
 
     let cap = coreSel.value || 'To be discussed';
     if (cap === CUSTOM_OPT) cap = coreCustom.value.trim() ? `Custom: ${coreCustom.value.trim()}` : 'Custom / Other';
@@ -271,22 +286,60 @@ Virgin Islands (U.S.)|+1; Wallis & Futuna|+681; Yemen|+967; Zambia|+260; Zimbabw
     let subSub = subSubSel.value;
     if (subSub === CUSTOM_OPT) subSub = subSubCustom.value.trim() ? `Custom: ${subSubCustom.value.trim()}` : 'Custom / Other';
 
-    const scopeLines = [`Core capability: ${cap}`, sub ? `Discipline: ${sub}` : null, subSub ? `Specific focus: ${subSub}` : null].filter(Boolean).join('\n');
-    const subject = `Project Inquiry: ${[cap, sub, subSub].filter(Boolean).join(' › ')} — ${fullName}`;
-    const body = `Hi JONGO team,\n\nI'd like to discuss a project.\n\nName: ${fullName}\nEmail: ${email}\nPhone: ${phone}\n${scopeLines}\nHow I found JONGO: ${source}\nCapability updates opt-in: ${updates}\n\nProject summary:\n${notes}\n\nLooking forward to talking soon,\n${fullName}`;
+    return { fullName, emailRaw, phone, source, notes, updates, followup, cap, sub, subSub };
+  }
+
+  function buildEmailData() {
+    const v = getFormValues();
+    const email = v.emailRaw || 'you@company.com';
+    const phone = v.phone || 'Not provided';
+    const scopeLines = [`Core capability: ${v.cap}`, v.sub ? `Discipline: ${v.sub}` : null, v.subSub ? `Specific focus: ${v.subSub}` : null].filter(Boolean).join('\n');
+    const subject = `Project Inquiry: ${[v.cap, v.sub, v.subSub].filter(Boolean).join(' › ')} — ${v.fullName}`;
+    const body = `Hi JONGO team,\n\nI'd like to discuss a project.\n\nName: ${v.fullName}\nEmail: ${email}\nPhone: ${phone}\n${scopeLines}\nHow I found JONGO: ${v.source}\nCapability updates opt-in: ${v.updates}\n\nProject summary:\n${v.notes}\n\nLooking forward to talking soon,\n${v.fullName}`;
     return { email, subject, body, mailto: `mailto:connect@jongo.co?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` };
   }
 
+  function buildWhatsAppData() {
+    const v = getFormValues();
+    const infoLines = [
+      `Name: ${v.fullName}`,
+      `Email: ${v.emailRaw || 'Not provided'}`,
+      v.phone ? `Phone: ${v.phone}` : null,
+      `Core capability: ${v.cap}`,
+      v.sub ? `Discipline: ${v.sub}` : null,
+      v.subSub ? `Focus area: ${v.subSub}` : null,
+      `How I found JONGO: ${v.source}`,
+      `Follow-up opt-in: ${v.followup}`,
+      `Capability updates opt-in: ${v.updates}`,
+    ].filter(Boolean);
+    const text = `Hi JONGO team,\n\nI'd like to discuss a project.\n\nProject summary:\n${v.notes}\n\n${infoLines.join('\n')}\n\nLooking forward to talking soon,\n${v.fullName}`;
+    return { text, href: `https://wa.me/${JONGO_WHATSAPP_DIGITS}?text=${encodeURIComponent(text)}` };
+  }
+
+  function autoGrowNotes() {
+    projectNotes.style.height = 'auto';
+    projectNotes.style.height = `${Math.max(74, projectNotes.scrollHeight)}px`;
+  }
+
   function refreshPreview() {
-    const d = buildEmailData();
-    document.getElementById('prevFrom').textContent = d.email;
-    document.getElementById('prevSubject').textContent = d.subject;
-    document.getElementById('prevBody').textContent = d.body;
-    document.getElementById('openMailClient').href = d.mailto;
+    const meta = document.querySelector('#emailPreview .email-meta');
+    const wa = buildWhatsAppData();
+    if (quickWhatsAppLink) quickWhatsAppLink.href = wa.href;
+    if (currentChannel === 'whatsapp') {
+      meta.innerHTML = `<div><strong>WhatsApp To:</strong> ${JONGO_PHONE_DISPLAY}</div><div><strong>Prefilled chat:</strong> Ready to send inside WhatsApp</div>`;
+      document.getElementById('prevBody').textContent = wa.text;
+      openMailClient.href = wa.href;
+    } else {
+      const d = buildEmailData();
+      meta.innerHTML = `<div><strong>To:</strong> connect@jongo.co</div><div><strong>From:</strong> ${d.email}</div><div><strong>Subject:</strong> ${d.subject}</div>`;
+      document.getElementById('prevBody').textContent = d.body;
+      openMailClient.href = d.mailto;
+    }
   }
 
   function setMode(mode) {
     toast.textContent = '';
+    const actionLabel = currentChannel === 'whatsapp' ? 'Open WhatsApp Chat' : 'Send Project Brief';
     if (mode === 'collapsed') {
       closePhoneMenu();
       collapse.classList.remove('is-open'); collapse.setAttribute('aria-hidden', 'true');
@@ -296,14 +349,15 @@ Virgin Islands (U.S.)|+1; Wallis & Futuna|+681; Yemen|+967; Zambia|+260; Zimbabw
       formEl.style.display = 'grid'; emailPreview.classList.remove('is-visible');
       tabForm.classList.add('is-active'); tabForm.setAttribute('aria-selected', 'true');
       tabEmail.classList.remove('is-active'); tabEmail.setAttribute('aria-selected', 'false');
-      startLabel.textContent = 'Send Project Brief'; hideBtn.classList.add('is-visible');
+      startLabel.textContent = actionLabel; hideBtn.classList.add('is-visible');
+      requestAnimationFrame(autoGrowNotes);
     } else {
       refreshPreview();
       collapse.classList.add('is-open'); collapse.setAttribute('aria-hidden', 'false');
       formEl.style.display = 'none'; emailPreview.classList.add('is-visible');
       tabEmail.classList.add('is-active'); tabEmail.setAttribute('aria-selected', 'true');
       tabForm.classList.remove('is-active'); tabForm.setAttribute('aria-selected', 'false');
-      startLabel.textContent = 'Send Project Brief'; hideBtn.classList.add('is-visible');
+      startLabel.textContent = actionLabel; hideBtn.classList.add('is-visible');
     }
   }
 
@@ -329,6 +383,17 @@ Virgin Islands (U.S.)|+1; Wallis & Futuna|+681; Yemen|+967; Zambia|+260; Zimbabw
 
   startBtn.addEventListener('click', () => {
     if (!collapse.classList.contains('is-open')) { setMode('form'); return; }
+    if (currentChannel === 'whatsapp') {
+      refreshPreview();
+      const link = document.createElement('a');
+      link.href = buildWhatsAppData().href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      return;
+    }
     const emailInput = document.getElementById('workEmail');
     const email = emailInput.value.trim();
     if (!email || !emailInput.checkValidity()) {
@@ -362,9 +427,12 @@ Virgin Islands (U.S.)|+1; Wallis & Futuna|+681; Yemen|+967; Zambia|+260; Zimbabw
     return ok;
   }
 
-  document.getElementById('copyEmailBtn').addEventListener('click', async () => {
+  copyEmailBtn.addEventListener('click', async () => {
+    const isWa = currentChannel === 'whatsapp';
     const d = buildEmailData();
-    const text = `To: connect@jongo.co\nSubject: ${d.subject}\n\n${d.body}`;
+    const text = isWa
+      ? buildWhatsAppData().text
+      : `To: connect@jongo.co\nSubject: ${d.subject}\n\n${d.body}`;
     let copied = false;
     try {
       copied = await Promise.race([
@@ -374,7 +442,62 @@ Virgin Islands (U.S.)|+1; Wallis & Futuna|+681; Yemen|+967; Zambia|+260; Zimbabw
     } catch (_) {}
     if (!copied) copied = fallbackCopy(text);
     toast.style.color = copied ? '#31d795' : '#ff8701';
-    toast.textContent = copied ? 'Copied formatted inquiry email to clipboard.' : 'Select and copy the preview text above.';
+    toast.textContent = copied
+      ? (isWa ? 'Copied formatted WhatsApp message to clipboard.' : 'Copied formatted inquiry email to clipboard.')
+      : 'Select and copy the preview text above.';
+  });
+
+  copyPhoneBtn?.addEventListener('click', async () => {
+    let copied = false;
+    try { await navigator.clipboard.writeText(JONGO_PHONE_DISPLAY); copied = true; } catch (_) {}
+    if (!copied) copied = fallbackCopy(JONGO_PHONE_DISPLAY);
+    if (!copied) return;
+    copyPhoneBtn.classList.add('is-copied');
+    copyPhoneLabel.textContent = 'Copied';
+    setTimeout(() => {
+      copyPhoneBtn.classList.remove('is-copied');
+      copyPhoneLabel.textContent = 'Copy';
+    }, 2000);
+  });
+
+  projectNotes?.addEventListener('input', autoGrowNotes);
+
+  function setChannel(ch) {
+    currentChannel = ch;
+    document.querySelectorAll('.channel-btn').forEach((btn) => {
+      const active = btn.dataset.channel === ch;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    if (card) card.dataset.channel = ch;
+    const isWa = ch === 'whatsapp';
+    if (paneCall) paneCall.hidden = ch !== 'call';
+    if (ch === 'call') {
+      if (modeBadge) { modeBadge.textContent = 'Call'; modeBadge.className = 'mode-pill mode-pill--call'; }
+      return;
+    }
+    if (modeBadge) {
+      modeBadge.textContent = isWa ? 'WhatsApp' : 'Email';
+      modeBadge.className = isWa ? 'mode-pill mode-pill--wa' : 'mode-pill';
+    }
+    tabEmail.textContent = isWa ? 'Preview Message' : 'Preview Email';
+    if (emailReqStar) emailReqStar.hidden = isWa;
+    document.getElementById('workEmail').required = !isWa;
+    if (emailHelper) emailHelper.style.display = isWa ? 'none' : '';
+    if (quickWhatsAppLink) quickWhatsAppLink.hidden = !isWa;
+    if (copyEmailBtn) copyEmailBtn.textContent = isWa ? 'Copy WhatsApp Text' : 'Copy Email Text';
+    if (openMailClient) openMailClient.textContent = isWa ? 'Open WhatsApp Chat ↗' : 'Open in Mail App ↗';
+    refreshPreview();
+    setMode(collapse.classList.contains('is-open')
+      ? (emailPreview.classList.contains('is-visible') ? 'preview' : 'form')
+      : 'collapsed');
+  }
+
+  document.addEventListener('click', (event) => {
+    const btn = event.target.closest('.channel-btn');
+    if (!btn) return;
+    event.preventDefault();
+    setChannel(btn.dataset.channel);
   });
 
   const banner = document.getElementById('prefillBanner');
@@ -424,7 +547,7 @@ Virgin Islands (U.S.)|+1; Wallis & Futuna|+681; Yemen|+967; Zambia|+260; Zimbabw
     refreshPreview();
   }
 
-  window.JongoInquiry = { open: openPrefilled, setMode, resetCascade };
+  window.JongoInquiry = { open: openPrefilled, setMode, resetCascade, setChannel, autoGrowNotes };
 
   // Delegated routing: any clickable element with data-inquiry-cap opens the
   // shared brief dialog with its capability (and optional discipline/specific)
@@ -446,4 +569,5 @@ Virgin Islands (U.S.)|+1; Wallis & Futuna|+681; Yemen|+967; Zambia|+260; Zimbabw
   }, true);
 
   refreshPreview();
+  autoGrowNotes();
 })();

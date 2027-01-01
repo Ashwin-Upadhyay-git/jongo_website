@@ -26,7 +26,7 @@
   padding-bottom: 12px;
   border-bottom: 1px solid rgb(255 255 255 / 9%);
 }
-.inquiry-head-title { font-family: "Plus Jakarta Sans", Inter, sans-serif; font-size: 14.5px; font-weight: 600; color: #f1f5f9; }
+.inquiry-head-title { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 11px; font-family: "Plus Jakarta Sans", Inter, sans-serif; font-size: 14.5px; font-weight: 600; color: #f1f5f9; }
 .tab-switch {
   display: inline-flex;
   padding: 3px;
@@ -53,13 +53,15 @@
 .inquiry-card .field label {
   display: flex;
   align-items: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 10px;
   color: #cfd8e3;
   font-size: 12px;
   font-weight: 500;
 }
 .inquiry-card .field label .req { color: var(--j-coral); }
 .lvl-badge {
+  margin-left: 2px;
   padding: 2px 7px;
   border-radius: 999px;
   background: rgb(255 135 1 / 16%);
@@ -95,8 +97,8 @@
   box-shadow: 0 0 0 3px rgb(0 204 254 / 14%);
 }
 .inquiry-card .field select option { background: #141b27; color: #f1f5f9; }
-.inquiry-card .field select#coreService:invalid { color: #7a889b; }
-.inquiry-card .field textarea { min-height: 74px; resize: vertical; line-height: 1.45; }
+.inquiry-card .field textarea { min-height: 74px; resize: none; overflow-y: hidden; line-height: 1.45; }
+[hidden] { display: none !important; }
 .phone-field {
   position: relative;
   display: flex;
@@ -227,7 +229,13 @@
 .consent-list { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
 .consent-row { display: flex; align-items: flex-start; gap: 9px; color: #9ba8ba; font-size: 11.8px; line-height: 1.42; cursor: pointer; }
 .consent-row input { width: 16px; height: 16px; flex-shrink: 0; margin: 1px 0 0; accent-color: var(--j-orange); }
+#contact { scroll-margin-top: 96px; }
+.contact-band__channels { display: flex; justify-content: flex-end; margin-top: 16px; }
+.contact-band__channels + .inquiry-collapse.is-open { margin-top: 12px; }
 .inquiry-submit { width: 100%; margin-top: 10px; min-height: 50px; }
+.inquiry-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.inquiry-actions .inquiry-submit { margin-top: 10px; }
+.inquiry-actions:has(#quickWhatsAppLink:not([hidden])) .inquiry-submit { width: auto; flex: 1 1 220px; }
 .email-preview {
   display: none;
   padding: 15px;
@@ -324,9 +332,12 @@ html.inquiry-modal-open { overflow: hidden; }
   position: fixed;
   z-index: 270;
   inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 8px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
   background: color-mix(in srgb, var(--page) 68%, transparent);
   backdrop-filter: blur(6px);
   opacity: 0;
@@ -338,9 +349,11 @@ html.inquiry-modal-open { overflow: hidden; }
 .inquiry-dialog.is-open { opacity: 1; pointer-events: auto; transform: none; }
 .inquiry-dialog__sheet {
   position: relative;
-  width: min(100%, 620px);
-  max-height: calc(100dvh - 16px);
-  overflow-y: auto;
+  width: min(100%, 660px);
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  margin: auto 0;
   padding: 24px 26px 26px;
   border: 1px solid var(--line-strong);
   border-radius: 18px;
@@ -382,8 +395,17 @@ html.inquiry-modal-open { overflow: hidden; }
   height: auto;
   margin: 0 0 14px;
 }
+.connect-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin: 0 0 14px;
+}
 .inquiry-dialog__kicker {
   padding-right: 42px;
+  margin: 0;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 10.5px;
   font-weight: 700;
@@ -391,6 +413,117 @@ html.inquiry-modal-open { overflow: hidden; }
   text-transform: uppercase;
   color: var(--j-orange);
 }
+.channel-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #e6e5df;
+  border: 1px solid rgb(23 24 23 / 10%);
+  box-shadow: 0 2px 10px rgb(23 24 23 / 8%);
+}
+.channel-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #41433f;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+.channel-btn svg { width: 14px; height: 14px; flex: 0 0 auto; }
+.channel-btn:hover { color: #171817; background: rgb(255 255 255 / 55%); }
+.channel-btn.is-active { background: #ffffff; color: #17191c; box-shadow: 0 2px 8px rgb(23 24 23 / 12%); }
+.channel-btn[data-channel="email"].is-active svg { color: #009bc7; }
+.channel-btn[data-channel="whatsapp"].is-active svg { color: #19a96f; }
+.channel-btn[data-channel="call"].is-active svg { color: #e07600; }
+
+.mode-pill {
+  display: inline-block;
+  margin-left: 2px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgb(0 204 254 / 35%);
+  color: var(--j-cyan);
+  background: rgb(0 204 254 / 12%);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.mode-pill--wa { border-color: rgb(49 215 149 / 40%); color: var(--j-mint); background: rgb(49 215 149 / 13%); }
+.mode-pill--call { border-color: rgb(254 158 23 / 40%); color: var(--j-amber); background: rgb(254 158 23 / 13%); }
+
+/* Call Us pane */
+.call-pane { padding-top: 14px; }
+.call-card-box {
+  background: rgb(18 24 34 / 96%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 16px;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.call-eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--j-amber);
+}
+.call-number-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.call-number {
+  margin: 0;
+  font-size: clamp(1.35rem, 4vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+.copy-phone-btn {
+  appearance: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 18%);
+  background: rgb(255 255 255 / 6%);
+  color: #f4f6f8;
+  font-family: inherit;
+  font-size: .8rem;
+  font-weight: 600;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.copy-phone-btn:hover { background: rgb(255 255 255 / 12%); }
+.copy-phone-btn.is-copied { border-color: rgb(49 215 149 / 50%); background: rgb(49 215 149 / 14%); color: var(--j-mint); }
+.copy-phone-btn svg { width: 14px; height: 14px; }
+.call-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.call-dial-btn { min-height: 44px; padding: 0 22px; font-size: 12.5px; }
+.call-dial-btn svg { width: 15px; height: 15px; }
+.inquiry-card[data-channel="call"] .inquiry-head .tab-switch,
+.inquiry-card[data-channel="call"] .prefill-banner,
+.inquiry-card[data-channel="call"] #inquiryForm,
+.inquiry-card[data-channel="call"] #emailPreview,
+.inquiry-card[data-channel="call"] #statusToast,
+.inquiry-card[data-channel="call"] .inquiry-actions { display: none !important; }
+
 .inquiry-dialog__mount .inquiry-collapse { margin-top: 10px; }
 .inquiry-dialog__mount .hide-form-btn { display: none; }
 @media (max-width: 600px) {
