@@ -1728,6 +1728,10 @@ h2.tech-title {
     border-radius: 14px;
     background: var(--page);
     box-shadow: 0 16px 38px rgb(0 0 0 / 10%);
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
   }
   .nav-links.is-open { display: flex; }
   .nav-links a { display: flex; min-height: 44px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--line); }
@@ -1783,6 +1787,10 @@ h2.tech-title {
     border-radius: 14px;
     background: var(--page);
     box-shadow: 0 16px 38px rgb(0 0 0 / 10%);
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
   }
   .nav-links.is-open { display: flex; }
   .nav-links a { display: flex; min-height: 44px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--line); }
