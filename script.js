@@ -497,6 +497,9 @@
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeMenu();
   });
+  document.addEventListener("pointerdown", (event) => {
+    if (navigation?.classList.contains("is-open") && !event.target.closest("#site-navigation, .menu-toggle")) closeMenu();
+  });
   scrollButton?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" }));
 
   if (!reducedMotion.matches && "IntersectionObserver" in window) {

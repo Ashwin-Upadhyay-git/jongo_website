@@ -28,7 +28,7 @@
     if (event.key === "Escape") closeMenu();
   });
   document.addEventListener("pointerdown", (event) => {
-    if (navigation?.classList.contains("is-open") && !event.target.closest(".header-inner")) closeMenu();
+    if (navigation?.classList.contains("is-open") && !event.target.closest("#site-navigation, .menu-toggle")) closeMenu();
   });
 
   // ---------- Theme ----------
