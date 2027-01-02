@@ -59,7 +59,7 @@
     // Capability views place the shared contact band just above their FAQ;
     // other views keep it third-last, above the footer and wordmark reveal.
     const contactBand = document.getElementById("contact");
-    const activeFaq = views[names.indexOf(target)]?.querySelector("#faq");
+    const activeFaq = views[names.indexOf(target)]?.querySelector('[id$="-faq"]');
     if (contactBand) {
       if (activeFaq) activeFaq.parentNode.insertBefore(contactBand, activeFaq);
       else document.getElementById("jongoFooter")?.before(contactBand);
@@ -78,7 +78,12 @@
     if (hash) {
       requestAnimationFrame(() => {
         const scope = views[names.indexOf(target)] || home;
-        scope.querySelector(hash)?.scrollIntoView({ behavior: "auto", block: "start" });
+        let anchor = scope.querySelector(hash);
+        if (hash && !anchor) {
+          const ID_PREFIX = { "web-development": "web", "mobile-applications": "mobile", "ai-automation": "automation", "ai-agents": "agents" };
+          if (ID_PREFIX[target]) anchor = scope.querySelector("#" + ID_PREFIX[target] + hash.slice(1));
+        }
+        anchor?.scrollIntoView({ behavior: "auto", block: "start" });
       });
     }
   }

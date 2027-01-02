@@ -51,44 +51,118 @@ Uzbekistan|+998; Vanuatu|+678; Vatican City|+39; Venezuela|+58; Vietnam|+84;
 Virgin Islands (U.S.)|+1; Wallis & Futuna|+681; Yemen|+967; Zambia|+260; Zimbabwe|+263`)
     .trim().split(/;\s*/).map((pair) => pair.trim().split('|'));
 
+  // Three-level capability tree: Core capability → Discipline → Specific focus.
+  // Research-aligned with current practice (Core Web Vitals LCP/INP/CLS,
+  // WCAG 2.2 AA, passkeys, headless commerce, local-first sync, MCP connectors,
+  // agent evals & guardrails). Existing values are preserved for live prefill links.
   const TAXONOMY = {
     'Web Development': {
-      'Custom Web Applications': ['React & Next.js', 'SaaS Platforms', 'Client Portals', 'API Backends', 'Auth & REST APIs', 'Role-Based UI'],
+      'Custom Web Applications': [
+        'React & Next.js', 'SaaS Platforms', 'Client Portals', 'API Backends', 'Auth & REST APIs', 'Role-Based UI',
+        'Design Systems & Component Libraries', 'Passkeys & WebAuthn', 'Edge Rendering & Caching'
+      ],
       'WordPress Development': [
         'Elementor', 'Oxygen Builder', 'Beaver Builder', 'Gutenberg',
         'Full WordPress Site Builds', 'Website Rebuilds & UI/UX Revamps',
         'WordPress eCommerce Development', 'WooCommerce Development',
         'Multi-Network Website Design & Development', 'Multilingual Website Development',
-        'ADA & Accessibility Compliance', 'Reusable CMS Blocks (Editor-Friendly)'
+        'ADA & Accessibility Compliance', 'Reusable CMS Blocks (Editor-Friendly)',
+        'WCAG 2.2 AA Accessibility', 'Headless WordPress'
       ],
-      'E-Commerce Solutions': ['Shopify', 'WooCommerce', 'BigCommerce', 'Headless Stores', 'Storefront & Payments Setup', 'Smooth Checkout Optimization'],
-      'Website Builders & CMS': ['Webflow', 'Wix', 'Duda', 'Framer', 'Visual CMS Setup (Designer-Led)'],
-      'AI-Powered Development': ['Figma to Code', 'Vibe-Coded to WP', 'LMS & Booking Portals', 'Design-to-Code Production Hardening'],
-      'Hosting, Speed & Care': ['Core Web Vitals', 'Migrations', 'Security Hardening', 'Maintenance', 'CDN, Redirects & Clean Cutover']
+      'E-Commerce Solutions': [
+        'Shopify', 'WooCommerce', 'BigCommerce', 'Headless Stores', 'Storefront & Payments Setup', 'Smooth Checkout Optimization',
+        'UPI & Payment Gateway Integration', 'Inventory & ERP Sync', 'Headless Checkout'
+      ],
+      'Website Builders & CMS': [
+        'Webflow', 'Wix', 'Duda', 'Framer', 'Visual CMS Setup (Designer-Led)',
+        'CMS Migration & Editor Training', 'Design Tokens & Reusable Sections'
+      ],
+      'AI-Powered Development': [
+        'Figma to Code', 'Vibe-Coded to WP', 'LMS & Booking Portals', 'Design-to-Code Production Hardening',
+        'Prototype to Production', 'AI-Assisted QA & Refactoring'
+      ],
+      'Hosting, Speed & Care': [
+        'Core Web Vitals', 'Migrations', 'Security Hardening', 'Maintenance', 'CDN, Redirects & Clean Cutover',
+        'INP & Interaction Performance', 'Uptime Monitoring & Observability', 'WAF, Backups & Incident Response'
+      ]
     },
     'Mobile Applications': {
-      'Cross-Platform Development': ['Flutter', 'React Native', 'Expo', 'Shared Codebases (One Roadmap)'],
-      'Native App Engineering': ['iOS (Swift)', 'Android (Kotlin)', 'Device APIs', 'Widgets'],
-      'Offline & Sync Architecture': ['Local-First DB', 'Background Sync', 'Conflict Resolution', 'Offline-Safe Queue'],
-      'Real-Time & Connected Apps': ['Live Tracking', 'In-App Chat', 'Push Alerts', 'WebSockets'],
-      'AI-Powered Mobile Features': ['Voice & Vision', 'Smart Search', 'On-Device Models', 'Structured Capture Input'],
-      'App Modernization & Release': ['UI Overhauls', 'Legacy Migrations', 'App Store Launch (TestFlight)', 'Play Console Release Pipeline']
+      'Cross-Platform Development': [
+        'Flutter', 'React Native', 'Expo', 'Shared Codebases (One Roadmap)',
+        'Expo Router & EAS Builds', 'Shared Design System'
+      ],
+      'Native App Engineering': [
+        'iOS (Swift)', 'Android (Kotlin)', 'Device APIs', 'Widgets',
+        'SwiftUI & Jetpack Compose', 'Biometrics & Device Security'
+      ],
+      'Offline & Sync Architecture': [
+        'Local-First DB', 'Background Sync', 'Conflict Resolution', 'Offline-Safe Queue',
+        'Local-First Sync Engine', 'CRDT & Conflict-Free Data'
+      ],
+      'Real-Time & Connected Apps': [
+        'Live Tracking', 'In-App Chat', 'Push Alerts', 'WebSockets',
+        'Live Activities & Rich Push', 'Real-Time Event Fan-Out'
+      ],
+      'AI-Powered Mobile Features': [
+        'Voice & Vision', 'Smart Search', 'On-Device Models', 'Structured Capture Input',
+        'On-Device LLM / Core ML', 'Multimodal Document Capture'
+      ],
+      'App Modernization & Release': [
+        'UI Overhauls', 'Legacy Migrations', 'App Store Launch (TestFlight)', 'Play Console Release Pipeline',
+        'Store Compliance & Privacy Labels', 'Staged Rollouts & Crash Monitoring'
+      ]
     },
     'AI Automation': {
-      'Workflow Orchestration': ['n8n', 'Make', 'Zapier', 'Custom Workers'],
-      'Deterministic Data Pipelines': ['CRM & ERP Sync', 'Webhooks', 'Deduplication', 'SQL Sync', 'Single-Source Data Sync'],
-      'Document & Vision AI': ['Invoice OCR', 'PDF Extraction', 'Form Parsing', 'Schema Validation', 'Review-Ready Exception Routing'],
-      'Sales & Marketing Ops': ['Lead Enrichment', 'Speed-to-Lead', 'Content Repurposing', 'SEO Audits', 'CRM & Messaging Automation'],
-      'Reporting & Alerting': ['Scheduled Digests', 'Anomaly Flags', 'Slack / Email Alerts'],
-      'Reliability & Governance': ['Retries & Backoff', 'Dead-Letter Queues', 'Audit Logs', 'Human Approvals']
+      'Workflow Orchestration': [
+        'n8n', 'Make', 'Zapier', 'Custom Workers',
+        'Self-Hosted n8n & Versioned Flows', 'Event-Driven Webhooks', 'AI-Assisted Workflows'
+      ],
+      'Deterministic Data Pipelines': [
+        'CRM & ERP Sync', 'Webhooks', 'Deduplication', 'SQL Sync', 'Single-Source Data Sync',
+        'ETL / ELT Pipelines', 'Idempotent Data Normalization'
+      ],
+      'Document & Vision AI': [
+        'Invoice OCR', 'PDF Extraction', 'Form Parsing', 'Schema Validation', 'Review-Ready Exception Routing',
+        'Multimodal Document Extraction', 'Layout & Table Parsing'
+      ],
+      'Sales & Marketing Ops': [
+        'Lead Enrichment', 'Speed-to-Lead', 'Content Repurposing', 'SEO Audits', 'CRM & Messaging Automation',
+        'Lead Scoring & Routing', 'Campaign Attribution'
+      ],
+      'Reporting & Alerting': [
+        'Scheduled Digests', 'Anomaly Flags', 'Slack / Email Alerts',
+        'Live Dashboards & BI', 'Executive Briefs'
+      ],
+      'Reliability & Governance': [
+        'Retries & Backoff', 'Dead-Letter Queues', 'Audit Logs', 'Human Approvals',
+        'Observability & Traces', 'Secrets & Access Control', 'SLA & Failure Playbooks'
+      ]
     },
     'AI Agents': {
-      'Multi-Agent Architectures': ['Orchestrator-Worker', 'Hierarchical', 'Parallel Fan-Out', 'CrewAI / LangGraph'],
-      'Conversational & Support Agents': ['WhatsApp AI', 'Web Chat Concierge', 'Multilingual', 'Human Handoff'],
-      'Voice AI Agents': ['STT–LLM–TTS', 'Inbound Reception', 'Call Routing', 'Outbound Reminders', 'Call Continuity'],
-      'RAG & Knowledge Agents': ['Semantic Search', 'Cited Q&A', 'Drive / Notion / PDF', 'Policy Lookup', 'Embeddings & Vector DB'],
-      'Tool-Use & Action Agents': ['API / MCP Servers', 'Browser / Computer Use', 'CRM & Calendar', 'Code Execution', 'Scoped Tool Actions'],
-      'Agent Memory & Guardrails': ['Episodic Memory', 'ReAct & Plan-Execute', 'Reflexion Loops', 'Eval & Governance', 'Controlled Production Behaviour']
+      'Multi-Agent Architectures': [
+        'Orchestrator-Worker', 'Hierarchical', 'Parallel Fan-Out', 'CrewAI / LangGraph',
+        'Supervisor & Delegation', 'Durable Checkpointing', 'MCP Tool Orchestration'
+      ],
+      'Conversational & Support Agents': [
+        'WhatsApp AI', 'Web Chat Concierge', 'Multilingual', 'Human Handoff',
+        'Omnichannel Messaging', 'Knowledge-Cited Replies', 'Sentiment & Escalation'
+      ],
+      'Voice AI Agents': [
+        'STT–LLM–TTS', 'Inbound Reception', 'Call Routing', 'Outbound Reminders', 'Call Continuity',
+        'Low-Latency Streaming Voice', 'Barge-In & Turn-Taking'
+      ],
+      'RAG & Knowledge Agents': [
+        'Semantic Search', 'Cited Q&A', 'Drive / Notion / PDF', 'Policy Lookup', 'Embeddings & Vector DB',
+        'Hybrid Search & Reranking', 'Grounding & Citation Checks', 'Document Ingestion Pipelines'
+      ],
+      'Tool-Use & Action Agents': [
+        'API / MCP Servers', 'Browser / Computer Use', 'CRM & Calendar', 'Code Execution', 'Scoped Tool Actions',
+        'MCP Servers & Connectors', 'Scoped OAuth & Approvals'
+      ],
+      'Agent Memory & Guardrails': [
+        'Episodic Memory', 'ReAct & Plan-Execute', 'Reflexion Loops', 'Eval & Governance', 'Controlled Production Behaviour',
+        'Agent Evals & Regression Suites', 'Prompt Injection Defenses', 'Cost & Token Controls', 'Audit Trails'
+      ]
     }
   };
 
